@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clogo hub</title>
+<style>
+  :root {
+    --bg: #f6f6f7; --card: #fff; --text: #18181b; --muted: #71717a; --line: #e4e4e7;
+    --green: #16a34a; --amber: #d97706; --red: #dc2626; --blue: #2563eb; --bar: #e4e4e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0b0d; --card: #17171a; --text: #f4f4f5; --muted: #a1a1aa; --line: #2a2a2e; --bar: #2a2a2e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  header h1 { font-size: 18px; margin: 0; }
+  .env { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--line); }
+  .env.prod { background: var(--red); color: #fff; }
+  header .right { margin-left: auto; display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 12px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .tile, section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .tile { padding: 14px 16px; }
+  .tile .label { color: var(--muted); font-size: 12px; }
+  .tile .value { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .sub { color: var(--muted); font-size: 12px; }
+  section { padding: 16px; margin-bottom: 16px; }
+  section h2 { font-size: 14px; margin: 0 0 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid2 section { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; padding: 0 8px 6px 0; }
+  td { padding: 7px 8px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .muted { color: var(--muted); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--muted); }
+  .dot.on { background: var(--green); }
+  .step { display: grid; grid-template-columns: 170px 1fr 220px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .step:first-of-type { border-top: 0; }
+  .step .who { color: var(--muted); font-size: 12px; }
+  .bar { height: 8px; background: var(--bar); border-radius: 99px; overflow: hidden; display: flex; }
+  .bar i { display: block; height: 100%; }
+  .bar .doing { background: var(--blue); }
+  .bar .ready { background: var(--amber); }
+  .bar .failed { background: var(--red); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); }
+  .err { font-size: 12px; word-break: break-word; }
+  .gate { max-width: 360px; margin: 80px auto; }
+  .gate input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); margin: 10px 0; }
+  .bad { color: var(--red); }
+  @media (max-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } .step { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+</head>
+<body>
+<main id="root"></main>
+<script>
+// The hub's key stays in this browser only; every call sends it as the admin API asks.
+var KEY_STORE = 'clogo-hub-key';
+var root = document.getElementById('root');
+var host = location.hostname;
+var envName = host.indexOf('staging') >= 0 ? 'staging' : host.indexOf('localhost') >= 0 || host.indexOf('127.') === 0 ? 'local' : 'production';
+
+var STEPS = [
+  { step: 'gate', name: 'Kiểm AccessTrade', who: 'hub tự làm' },
+  { step: 'pdp', name: 'Đọc sản phẩm mới', who: 'máy + Chrome' },
+  { step: 'images', name: 'Chọn ảnh gốc', who: 'máy có bộ AI ảnh' },
+  { step: 'render', name: 'AI vẽ ảnh sạch', who: 'máy có Codex + Claude' },
+  { step: 'tryon', name: 'Cắt đồ theo size', who: 'máy có Claude' }
+];
+var STATES = [
+  ['active', 'Đang trên app'],
+  ['out_of_stock', 'Hết hàng (ẩn)'],
+  ['needs_review', 'Chờ người xem'],
+  ['rejected', 'Bị loại'],
+  ['removed', 'Đã gỡ khỏi TikTok']
+];
+var KIND = { search: 'Tìm', pdp: 'Đọc', refresh: 'Cập nhật', images: 'Ảnh gốc', render: 'Vẽ', tryon: 'Size' };
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+function n(x) { return Number(x || 0).toLocaleString('vi-VN'); }
+function ago(iso) {
+  if (!iso) return 'chưa bao giờ';
+  var s = Math.round((Date.now() - Date.parse(iso)) / 1000);
+  if (s < 60) return 'vừa xong';
+  if (s < 3600) return Math.floor(s / 60) + ' phút trước';
+  if (s < 86400) return Math.floor(s / 3600) + ' giờ trước';
+  return Math.floor(s / 86400) + ' ngày trước';
+}
+function when(iso) {
+  if (!iso) return '–';
+  return new Date(iso).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+}
+
+function gate(message) {
+  root.innerHTML =
+    '<div class="gate"><section><h2>Clogo hub · ' + esc(envName) + '</h2>' +
+    '<div class="muted">Nhập key của hub (HUB_KEY). Key chỉ lưu trong trình duyệt này.</div>' +
+    '<input id="key" type="password" autocomplete="off" placeholder="HUB_KEY">' +
+    (message ? '<div class="bad">' + esc(message) + '</div>' : '') +
+    '<button class="primary" id="go">Vào</button></section></div>';
+  var go = () => {
+    var v = document.getElementById('key').value.trim();
+    if (!v) return;
+    localStorage.setItem(KEY_STORE, v);
+    load();
+  };
+  document.getElementById('go').onclick = go;
+  document.getElementById('key').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  document.getElementById('key').focus();
+}
+
+function render(d) {
+  var byStep = {};
+  var byState = {};
+  var waiting = 0;
+  d.items.forEach((r) => {
+    byState[r.itemState] = (byState[r.itemState] || 0) + r.n;
+    if (r.itemState !== 'candidate') return;
+    var s = byStep[r.step] || (byStep[r.step] = { ready: 0, leased: 0, failed: 0, idle: 0 });
+    s[r.status] = (s[r.status] || 0) + r.n;
+    if (r.status === 'ready') waiting += r.n;
+  });
+  var online = d.agents.filter((a) => a.online).length;
+  var active = d.agents.filter((a) => a.isActive).length;
+  var b = d.budget;
+  var budgetState = b.state === 'hard' ? 'đã dừng giao việc' : b.state === 'soft' ? 'chỉ giao việc cập nhật' : 'bình thường';
+
+  var html = '';
+  html += '<header><h1>Clogo hub</h1><span class="env ' + (envName === 'production' ? 'prod' : '') + '">' + esc(envName) + '</span>' +
+    '<div class="right"><span>Cập nhật ' + new Date(d.now).toLocaleTimeString('vi-VN') + ' · tự làm mới mỗi phút</span>' +
+    '<button id="refresh">Làm mới</button><button id="logout">Đổi key</button></div></header>';
+
+  html += '<div class="tiles">' +
+    tile('Máy đang chạy', online + ' / ' + active, 'máy đã kết nối') +
+    tile('Đang trên app', n(byState.active), n(d.changedToday) + ' món đổi hôm nay') +
+    tile('Việc đang chờ', n(waiting), 'sản phẩm chờ ở các bước') +
+    tile('D1 ghi hôm nay', n(b.rowsWritten), 'ngưỡng ' + n(b.soft) + ' · ' + budgetState) +
+    '</div>';
+
+  html += '<section><h2>Máy kết nối</h2>';
+  if (!d.agents.length) html += '<div class="muted">Chưa có máy nào.</div>';
+  else {
+    html += '<table><tr><th>Máy</th><th>Lần cuối</th><th>Mạng</th><th>Nhận việc</th><th>Bản</th></tr>';
+    d.agents.forEach((a) => {
+      html += '<tr' + (a.isActive ? '' : ' class="muted"') + '><td><span class="dot' + (a.online ? ' on' : '') + '"></span>' + esc(a.name) +
+        (a.isActive ? '' : ' (đã thu hồi)') + '</td><td>' + ago(a.lastSeenAt) + '</td><td>' + esc(a.network || '–') + '</td><td><div class="chips">' +
+        (a.kinds || []).map((k) => '<span class="chip">' + esc(KIND[k] || k) + '</span>').join('') +
+        '</div></td><td>' + esc(a.version || '–') + '</td></tr>';
+    });
+    html += '</table>';
+  }
+  html += '</section>';
+
+  var most = 1;
+  STEPS.forEach((s) => { var c = byStep[s.step]; if (c) most = Math.max(most, c.ready + c.leased + c.failed); });
+  html += '<section><h2>Sản phẩm đang đi qua các bước</h2>';
+  STEPS.forEach((s) => {
+    var c = byStep[s.step] || { ready: 0, leased: 0, failed: 0 };
+    var w = (x) => (x / most * 100).toFixed(2) + '%';
+    html += '<div class="step"><div><div>' + s.name + '</div><div class="who">' + s.who + '</div></div>' +
+      '<div class="bar"><i class="doing" style="width:' + w(c.leased) + '"></i><i class="ready" style="width:' + w(c.ready) + '"></i><i class="failed" style="width:' + w(c.failed) + '"></i></div>' +
+      '<div class="num"><b>' + n(c.ready) + '</b> chờ · ' + n(c.leased) + ' đang làm' + (c.failed ? ' · <span class="bad">' + n(c.failed) + ' hỏng</span>' : '') + '</div></div>';
+  });
+  html += '<div class="legend"><span><i style="background:var(--blue)"></i>Máy đang làm</span><span><i style="background:var(--amber)"></i>Đang chờ</span><span><i style="background:var(--red)"></i>Hỏng nhiều lần, cần người xem</span></div>';
+  html += '</section>';
+
+  html += '<div class="grid2"><section><h2>Kết quả</h2><table>';
+  STATES.forEach((s) => { html += '<tr><td>' + s[1] + '</td><td class="num">' + n(byState[s[0]]) + '</td></tr>'; });
+  html += '<tr><td>Đang xử lý</td><td class="num">' + n(byState.candidate) + '</td></tr></table></section>';
+
+  html += '<section><h2>Lịch</h2><table>' +
+    '<tr><td>Từ khoá</td><td class="num">' + n(d.keywords.total) + '</td></tr>' +
+    '<tr><td>Từ khoá đang chờ tìm</td><td class="num">' + n(d.keywords.waiting) + '</td></tr>' +
+    '<tr><td>Lượt tìm kế tiếp</td><td class="num">' + (d.keywords.waiting ? 'ngay' : when(d.keywords.nextDueAt)) + '</td></tr>' +
+    '<tr><td>Lượt cập nhật kế tiếp</td><td class="num">' + when(d.nextRefreshAt) + '</td></tr>' +
+    '</table></section></div>';
+
+  html += '<section style="margin-top:16px"><h2>Lỗi gần đây</h2>';
+  if (!d.errors.length) html += '<div class="muted">Không có lỗi.</div>';
+  else {
+    html += '<table><tr><th>Sản phẩm</th><th>Bước</th><th>Lỗi</th><th>Lúc</th></tr>';
+    d.errors.forEach((e) => {
+      var step = STEPS.filter((s) => s.step === e.step)[0];
+      html += '<tr><td class="num" style="text-align:left">' + esc(e.itemId) + '</td><td>' + esc(step ? step.name : e.step) +
+        (e.status === 'failed' ? ' <span class="bad">(hỏng)</span>' : '') + '</td><td class="err">' + esc(String(e.lastError).slice(0, 220)) +
+        '</td><td class="muted">' + ago(e.updatedAt) + '</td></tr>';
+    });
+    html += '</table>';
+  }
+  html += '</section>';
+
+  root.innerHTML = html;
+  document.getElementById('refresh').onclick = load;
+  document.getElementById('logout').onclick = () => { localStorage.removeItem(KEY_STORE); gate(); };
+}
+
+function tile(label, value, sub) {
+  return '<div class="tile"><div class="label">' + label + '</div><div class="value">' + value + '</div><div class="sub">' + sub + '</div></div>';
+}
+
+var loading = false;
+function load() {
+  var key = localStorage.getItem(KEY_STORE);
+  if (!key) return gate();
+  if (loading) return;
+  loading = true;
+  fetch('/admin/overview', { headers: { authorization: 'Bearer ' + key } })
+    .then((res) => {
+      if (res.status === 401) { localStorage.removeItem(KEY_STORE); gate('Key không đúng.'); return null; }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then((d) => { if (d) render(d); })
+    .catch((err) => {
+      var note = document.getElementById('refresh');
+      if (note) note.textContent = 'Lỗi, thử lại';
+      else gate('Không tải được: ' + err.message);
+    })
+    .finally(() => { loading = false; });
+}
+
+// Each look reads a few thousand D1 rows: once a minute, and only while the page is in front.
+setInterval(() => { if (!document.hidden && localStorage.getItem(KEY_STORE)) load(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load();
+</script>
+</body>
+</html>

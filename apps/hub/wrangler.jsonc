@@ -1,0 +1,127 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Top level is for `wrangler dev` only (no deploy script). `env.staging` and `env.production` are the two deployed
+  // hubs, each with its own D1, R2 bucket and agents; staging is where a hub change or migration runs first. Same
+  // Cloudflare account as the app's backend, so both share its free D1 and request limits with the app (see the budget
+  // below). Setting one up: docs/design.md §12.
+  "name": "clogo-crawler-hub-local",
+  "main": "src/index.ts",
+  "account_id": "32d45cc5e170776418d4052d8e4f3afd",
+  // Must not be newer than what the pinned wrangler's workerd supports, or `wrangler dev` refuses to start.
+  "compatibility_date": "2026-10-20",
+  "observability": { "logs": { "enabled": true, "invocation_logs": true } },
+  // Secrets (.dev.vars locally, .secrets.<env> on deploy): HUB_KEY, 32+ random characters, different per env. An
+  // agent joins with it once (and keeps only a token of its own); admin calls send it as `Authorization: Bearer`; file
+  // URLs are signed with a key derived from it. Changing it keeps the agents already connected.
+  // EXPORT_KEY: the app's backend pulls with it (GET /export/items…), 32+ random characters, different per env.
+  "secrets": { "required": ["HUB_KEY", "EXPORT_KEY"] },
+  // Vars are not inherited, so each env sets its own.
+  // CRAWL_PHASE: "build" before the app has users (the free quota goes to crawling many products; the AI draws only
+  // each product's main colour), "serve" once it has them (the app's users come first). docs/design.md §12.
+  // WRITE_BUDGET_SOFT / _HARD: D1 rows written a UTC day by the whole account (the app's databases too; the free plan
+  // stops every query past 100,000). Past soft the hub only refreshes what the app shows, past hard it hands out
+  // nothing. Read by the cron from Cloudflare's analytics when the optional secret CF_ANALYTICS_TOKEN (Account
+  // Analytics: Read) is set; without it there is no guard.
+  "vars": {
+    "CF_ACCOUNT_ID": "32d45cc5e170776418d4052d8e4f3afd",
+    "WRITE_BUDGET_SOFT": "60000",
+    "WRITE_BUDGET_HARD": "80000",
+    // "on": a product a search finds waits at the AccessTrade gate (cron) before its page is crawled; needs the
+    // optional secret ACCESSTRADE_KEY. "off" locally, so a crawl runs without the key.
+    "CRAWL_PHASE": "build",
+    "ACCESSTRADE_GATE": "off",
+    // "hub": file URLs point at the hub (/files/…), bytes through the Worker, works with local R2. "r2": presigned
+    // R2 URLs, needs the optional secrets R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY (an R2 token for R2_BUCKET).
+    "FILES_MODE": "hub",
+    "R2_BUCKET": "crawl-pool-files-local"
+  },
+  // Requests per minute from one IP to what anyone may call (connecting an agent): the key cannot be guessed at speed,
+  // and a flood cannot spend the account's D1 writes, which the app needs too. Counted per Cloudflare location. Namespace ids are account-wide: 1000-3001 are the app's API, so the hub's start at 4100.
+  "ratelimits": [{ "name": "OPEN_LIMIT", "namespace_id": "4100", "simple": { "limit": 20, "period": 60 } }],
+  // What one step hands the next: product pages, cutouts, drawings, try-on pictures (items/<region>/<mp>/<itemId>/…).
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "crawl-pool-files-local" }],
+  // Every 5 minutes: wake what is due, give up leases that ran out on their last attempt, read today's D1 usage.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "crawl-pool-local",
+      // Only keys the local copy in .wrangler/state; there is no remote database at the top level.
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Bindings, vars, crons and required secrets are not inherited, so each env lists its own. Deployed hubs also need
+  // what is optional locally: CF_ANALYTICS_TOKEN (without it there is no D1 budget guard), ACCESSTRADE_KEY (the gate
+  // is on) and the R2 token (FILES_MODE "r2": files go straight to R2, not through the Worker's daily requests).
+  "env": {
+    "staging": {
+      "name": "clogo-crawler-hub-staging",
+      "secrets": {
+        "required": [
+          "HUB_KEY",
+          "EXPORT_KEY",
+          "CF_ANALYTICS_TOKEN",
+          "ACCESSTRADE_KEY",
+          "R2_ACCESS_KEY_ID",
+          "R2_SECRET_ACCESS_KEY"
+        ]
+      },
+      // The budget is the whole account's D1 writes. Before the app has users staging may take nearly all of it; once
+      // it has them, staging stops well before production does, so a test crawl never takes what the app needs.
+      "vars": {
+        "CF_ACCOUNT_ID": "32d45cc5e170776418d4052d8e4f3afd",
+        "WRITE_BUDGET_SOFT": "85000",
+        "WRITE_BUDGET_HARD": "90000",
+        "CRAWL_PHASE": "build",
+        "ACCESSTRADE_GATE": "on",
+        "FILES_MODE": "r2",
+        "R2_BUCKET": "crawl-pool-files-staging"
+      },
+      "ratelimits": [{ "name": "OPEN_LIMIT", "namespace_id": "4200", "simple": { "limit": 20, "period": 60 } }],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "crawl-pool-files-staging" }],
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "crawl-pool-staging",
+          "database_id": "fa732c00-5354-4a7b-b4a7-168b1f50ad54",
+          "migrations_dir": "migrations"
+        }
+      ]
+    },
+    "production": {
+      "name": "clogo-crawler-hub",
+      "secrets": {
+        "required": [
+          "HUB_KEY",
+          "EXPORT_KEY",
+          "CF_ANALYTICS_TOKEN",
+          "ACCESSTRADE_KEY",
+          "R2_ACCESS_KEY_ID",
+          "R2_SECRET_ACCESS_KEY"
+        ]
+      },
+      "vars": {
+        "CF_ACCOUNT_ID": "32d45cc5e170776418d4052d8e4f3afd",
+        "WRITE_BUDGET_SOFT": "60000",
+        "WRITE_BUDGET_HARD": "80000",
+        "CRAWL_PHASE": "build",
+        "ACCESSTRADE_GATE": "on",
+        "FILES_MODE": "r2",
+        "R2_BUCKET": "crawl-pool-files-production"
+      },
+      "ratelimits": [{ "name": "OPEN_LIMIT", "namespace_id": "4300", "simple": { "limit": 20, "period": 60 } }],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "crawl-pool-files-production" }],
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "crawl-pool-production",
+          "database_id": "d7e02a06-69fc-4266-9401-23a312068005",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}

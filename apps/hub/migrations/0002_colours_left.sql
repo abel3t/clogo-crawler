@@ -1,0 +1,1 @@
+ALTER TABLE `CrawlItems` ADD `coloursLeft` text;

@@ -1,0 +1,24 @@
+{
+  "name": "@clogo-crawler/agent",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "agent": "node --no-warnings --import tsx src/cli.ts",
+    "service": "node --no-warnings --import tsx src/service.ts",
+    "typecheck": "tsc -p .",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "dependencies": {
+    "@clogo-crawler/agent-core": "workspace:*",
+    "@clogo-crawler/pipeline": "workspace:*",
+    "@clogo-crawler/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "esbuild": "0.25.12",
+    "tsx": "4.23.15"
+  }
+}

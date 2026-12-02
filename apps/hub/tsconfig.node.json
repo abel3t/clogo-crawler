@@ -1,0 +1,11 @@
+// Node-side code (tests on a local SQLite, drizzle config); src/ is checked against Workers types by tsconfig.json,
+// and so is the test that loads the whole Worker (src/index.ts).
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["test", "scripts", "drizzle.config.ts"],
+  "exclude": ["test/routes.test.ts"]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "clogo-crawler",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "dev:hub": "pnpm --filter @clogo-crawler/hub dev",
+    "dev:agent-app": "pnpm --filter @clogo-crawler/desktop tauri dev",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.2",
+    "@types/node": "22.20.5",
+    "lefthook": "2.2.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
+  }
+}

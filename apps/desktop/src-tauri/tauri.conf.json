@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Clogo Agent",
+  "version": "0.3.0",
+  "identifier": "com.tofu.clogo.agent",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1430",
+    "beforeBuildCommand": "pnpm build && pnpm --filter @clogo-crawler/agent bundle",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Clogo Agent",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 860,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "resources": {
+      "../../agent/dist/agent.mjs": "agent/dist/agent.mjs",
+      "../../agent/dist/pictures/": "agent/dist/pictures/",
+      "../../../packages/pipeline/reference/taxonomy.yaml": "agent/reference/taxonomy.yaml",
+      "../../extension/": "extension/"
+    },
+    "macOS": {
+      "signingIdentity": "-",
+      "minimumSystemVersion": null
+    }
+  }
+}

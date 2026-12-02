@@ -1,0 +1,2590 @@
+{
+  "loaderData": {
+    "(product_name_slug$)/(product_id)/page": {
+      "route_info": {
+        "canonical_url": "https://shop.tiktok.com/view/product/1730546873389976032",
+        "enter_method": "",
+        "first_entrance": "",
+        "first_entrance_position": "",
+        "first_entrance_tt_scene": "internal_platform",
+        "has_ttwid": true,
+        "is_api": false,
+        "previous_page": "",
+        "query_source": "",
+        "query_traffic_type": "internal_platform",
+        "app_platform": 0,
+        "referer": "",
+        "referer_type": "",
+        "request_url": "https://shop.tiktok.com/view/product/1730546873389976032?region=VN&local=vi",
+        "route_page_name": "product",
+        "route_product_id": "1730546873389976032",
+        "route_product_name_slug": "",
+        "host": "shop.tiktok.com",
+        "path_region": "GLOBAL",
+        "page_name": "product_detail",
+        "page_version_tag": "5",
+        "page_module": "view"
+      },
+      "page_config": {
+        "components_map": [
+          { "component_type": "page_header", "component_name": "page_header", "fe_config": { "disable_search": true } },
+          {
+            "component_type": "call_app_bottom_popup",
+            "component_name": "call_app_bottom_popup",
+            "fe_config": { "target": "wrapper_pdp" }
+          },
+          { "component_type": "coupon_popup", "component_name": "coupon_popup", "fe_config": {} },
+          {
+            "component_type": "product_detail",
+            "component_name": "product_detail",
+            "fe_config": { "data_source": { "skip_data_return": true } }
+          },
+          {
+            "component_type": "product_info",
+            "component_name": "product_info",
+            "fe_config": {
+              "show_protections_policy": true,
+              "show_empty_page": true,
+              "is_pay_supported": false,
+              "data_source": {
+                "has_pre_dependency": true,
+                "pre_dependency_modules": ["product_detail", "category_info"]
+              }
+            },
+            "component_data": {
+              "error_code": 0,
+              "error_message": "success",
+              "product_info": {
+                "status": 1,
+                "biz_code": 0,
+                "biz_type": 0,
+                "sold_count": "261440",
+                "product_id": "1730546873389976032",
+                "seller_id": "7494796491373382112",
+                "title": "(Có Bigsize) Quần Âu Nam Sidetab Vải Chéo Hàn Điều Chỉnh Độ Rộng Vòng Eo  Form Dáng Baggy Phong Cách Hàn Quốc Co Giãn Menswear Nhung Pants thông thường Đen",
+                "sold_count_note": {
+                  "title": "Items sold",
+                  "text": "The number of items sold globally since this item was listed on TikTok Shop excluding items that have been returned."
+                },
+                "images": [
+                  {
+                    "width": 800,
+                    "height": 800,
+                    "uri": "tos-maliva-i-o3syd03w52-us/617ad6e134724f0ca2c314f4924df711",
+                    "url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/617ad6e134724f0ca2c314f4924df711~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/617ad6e134724f0ca2c314f4924df711~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ],
+                    "thumb_uri": "tos-maliva-i-o3syd03w52-us/617ad6e134724f0ca2c314f4924df711",
+                    "thumb_url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/617ad6e134724f0ca2c314f4924df711~tplv-o3syd03w52-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/617ad6e134724f0ca2c314f4924df711~tplv-o3syd03w52-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ]
+                  },
+                  {
+                    "width": 800,
+                    "height": 800,
+                    "uri": "tos-maliva-i-o3syd03w52-us/86bbbfe023cc4f849f02318f12a97697",
+                    "url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/86bbbfe023cc4f849f02318f12a97697~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/86bbbfe023cc4f849f02318f12a97697~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ],
+                    "thumb_uri": "tos-maliva-i-o3syd03w52-us/86bbbfe023cc4f849f02318f12a97697",
+                    "thumb_url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/86bbbfe023cc4f849f02318f12a97697~tplv-o3syd03w52-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/86bbbfe023cc4f849f02318f12a97697~tplv-o3syd03w52-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ]
+                  },
+                  {
+                    "width": 800,
+                    "height": 800,
+                    "uri": "tos-alisg-i-aphluv4xwc-sg/cc7ff08cd4124d1284a4b7478c5ce300",
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cc7ff08cd4124d1284a4b7478c5ce300~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cc7ff08cd4124d1284a4b7478c5ce300~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ],
+                    "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/cc7ff08cd4124d1284a4b7478c5ce300",
+                    "thumb_url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cc7ff08cd4124d1284a4b7478c5ce300~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cc7ff08cd4124d1284a4b7478c5ce300~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ]
+                  }
+                ],
+                "specifications": [
+                  { "name": "Địa chỉ tổ chức chịu trách nhiệm hàng hóa", "value": "Hà Nội" },
+                  { "name": "Tên tổ chức chịu trách nhiệm hàng hóa", "value": "E Core" },
+                  { "name": "Loại khóa", "value": "Khóa kéo" },
+                  { "name": "Size type", "value": "Thường" },
+                  { "name": "Thiết kế", "value": "Đan chéo" },
+                  { "name": "Loại quần áo", "value": "Quần ống thường" },
+                  { "name": "Chiều dài lai", "value": "Dưới gối" },
+                  { "name": "Chiều cao vòng eo", "value": "Eo cao" },
+                  { "name": "Hướng dẫn rửa", "value": "Có thể giặt máy" },
+                  { "name": "Vừa vặn", "value": "Vừa vặn" },
+                  {
+                    "name": "Phong cách",
+                    "value": "Dễ thương,Sang trọng,Thanh lịch,Hàn Quốc,Tối giản,Gợi cảm,đường phố"
+                  },
+                  { "name": "Mùa", "value": "Bốn mùa" },
+                  { "name": "Dịp", "value": "Thông thường" },
+                  { "name": "Mẫu", "value": "Trơn" },
+                  { "name": "Chất liệu", "value": "Cotton Vitex" },
+                  { "name": "Quốc gia xuất xứ", "value": "Việt Nam" }
+                ],
+                "desc_blocks": [
+                  {
+                    "type": "text",
+                    "text": "(Có Bigsize) Quần Âu Nam Sidetab Vải Chéo Hàn Điều Chỉnh Độ Rộng Vòng Eo Form Dáng Baggy Phong Cách Hàn Quốc Co Giãn Menswear Nhung Pants thông thường Đen quana unam",
+                    "rich_text": {
+                      "text_alignment": 1,
+                      "template": "{{KEPDs_0}}",
+                      "arguments": {
+                        "{{KEPDs_0}}": {
+                          "text_attribute": {
+                            "text": "(Có Bigsize) Quần Âu Nam Sidetab Vải Chéo Hàn Điều Chỉnh Độ Rộng Vòng Eo Form Dáng Baggy Phong Cách Hàn Quốc Co Giãn Menswear Nhung Pants thông thường Đen quana unam",
+                            "font": { "font_weight": 1, "font_class": 5 }
+                          }
+                        }
+                      },
+                      "text_attribute": {
+                        "font": { "font_weight": 1, "font_class": 4 },
+                        "font_color": { "color": "#FF202020" }
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "Bạn ngại mặc quần âu/quần tây vì điều gì? ",
+                    "rich_text": {
+                      "text_alignment": 1,
+                      "template": "{{QuG6o_0}}",
+                      "arguments": {
+                        "{{QuG6o_0}}": {
+                          "text_attribute": {
+                            "text": "Bạn ngại mặc quần âu/quần tây vì điều gì? ",
+                            "font": { "font_weight": 1, "font_class": 5 }
+                          }
+                        }
+                      },
+                      "text_attribute": {
+                        "font": { "font_weight": 1, "font_class": 4 },
+                        "font_color": { "color": "#FF202020" }
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "- Công việc đòi hỏi ngồi trong nhiều giờ ngày qua ngày khiến bạn tích tụ mỡ phần bụng làm việc chọn quần vừa cạp trở nên thật khó khăn ?",
+                    "rich_text": {
+                      "text_alignment": 1,
+                      "template": "{{LSBDw_0}}",
+                      "arguments": {
+                        "{{LSBDw_0}}": {
+                          "text_attribute": {
+                            "text": "- Công việc đòi hỏi ngồi trong nhiều giờ ngày qua ngày khiến bạn tích tụ mỡ phần bụng làm việc chọn quần vừa cạp trở nên thật khó khăn ?",
+                            "font": { "font_weight": 1, "font_class": 5 }
+                          }
+                        }
+                      },
+                      "text_attribute": {
+                        "font": { "font_weight": 1, "font_class": 4 },
+                        "font_color": { "color": "#FF202020" }
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "- Quần âu mặc ống vừa nhưng cạp thì lại quá rộng khiến bạn phải dùng thắt lưng liên tục khiến cạp co bất thường ảnh hưởng đến dáng quần ",
+                    "rich_text": {
+                      "text_alignment": 1,
+                      "template": "{{LSBRd_0}}",
+                      "arguments": {
+                        "{{LSBRd_0}}": {
+                          "text_attribute": {
+                            "text": "- Quần âu mặc ống vừa nhưng cạp thì lại quá rộng khiến bạn phải dùng thắt lưng liên tục khiến cạp co bất thường ảnh hưởng đến dáng quần ",
+                            "font": { "font_weight": 1, "font_class": 5 }
+                          }
+                        }
+                      },
+                      "text_attribute": {
+                        "font": { "font_weight": 1, "font_class": 4 },
+                        "font_color": { "color": "#FF202020" }
+                      }
+                    }
+                  },
+                  {
+                    "type": "image",
+                    "image": {
+                      "width": 800,
+                      "height": 800,
+                      "uri": "tos-maliva-i-o3syd03w52-us/edee6232ad954924a50fc0074474b5ec",
+                      "url_list": [
+                        "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/edee6232ad954924a50fc0074474b5ec~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                        "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/edee6232ad954924a50fc0074474b5ec~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "image",
+                    "image": {
+                      "width": 800,
+                      "height": 800,
+                      "uri": "tos-maliva-i-o3syd03w52-us/df89f19c4eaa4013948242bd96eda226",
+                      "url_list": [
+                        "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/df89f19c4eaa4013948242bd96eda226~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                        "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/df89f19c4eaa4013948242bd96eda226~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                      ]
+                    }
+                  }
+                ],
+                "price": {
+                  "symbol_position": 0,
+                  "is_interval_price": true,
+                  "real_price": "179.000₫",
+                  "original_price": "350.000₫",
+                  "discount": "Save up to 49%",
+                  "currency": "VND",
+                  "currency_symbol": "₫",
+                  "min_sku_price": "179.000",
+                  "max_sku_price": "239.000",
+                  "min_sku_original_price": "350.000"
+                },
+                "size_guide": {
+                  "image": {
+                    "width": 1000,
+                    "height": 1000,
+                    "uri": "tos-maliva-i-o3syd03w52-us/2f9d982c39f543d8a60acfcdca874217",
+                    "url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/2f9d982c39f543d8a60acfcdca874217~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/2f9d982c39f543d8a60acfcdca874217~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ],
+                    "thumb_uri": "tos-maliva-i-o3syd03w52-us/2f9d982c39f543d8a60acfcdca874217",
+                    "thumb_url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/2f9d982c39f543d8a60acfcdca874217~tplv-o3syd03w52-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/2f9d982c39f543d8a60acfcdca874217~tplv-o3syd03w52-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ]
+                  },
+                  "title": "Size guide"
+                },
+                "sale_props": [
+                  {
+                    "has_image": true,
+                    "has_extended_images": false,
+                    "prop_id": "100000",
+                    "prop_name": "Màu sắc",
+                    "sale_prop_values": [
+                      {
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen",
+                        "image": {
+                          "width": 800,
+                          "height": 800,
+                          "uri": "tos-alisg-i-aphluv4xwc-sg/0eb1509d84a04830b360d3440126b1d8",
+                          "url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0eb1509d84a04830b360d3440126b1d8~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0eb1509d84a04830b360d3440126b1d8~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ],
+                          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/0eb1509d84a04830b360d3440126b1d8",
+                          "thumb_url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0eb1509d84a04830b360d3440126b1d8~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0eb1509d84a04830b360d3440126b1d8~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ]
+                        }
+                      },
+                      {
+                        "prop_value_id": "7007827221486438145",
+                        "prop_value": "Be",
+                        "image": {
+                          "width": 800,
+                          "height": 800,
+                          "uri": "tos-alisg-i-aphluv4xwc-sg/1a9c238cbd6c453695ad7adcd38d53c8",
+                          "url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/1a9c238cbd6c453695ad7adcd38d53c8~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/1a9c238cbd6c453695ad7adcd38d53c8~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ],
+                          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/1a9c238cbd6c453695ad7adcd38d53c8",
+                          "thumb_url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/1a9c238cbd6c453695ad7adcd38d53c8~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/1a9c238cbd6c453695ad7adcd38d53c8~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ]
+                        }
+                      },
+                      {
+                        "prop_value_id": "7068568303672968965",
+                        "prop_value": "Ghi",
+                        "image": {
+                          "width": 800,
+                          "height": 800,
+                          "uri": "tos-alisg-i-aphluv4xwc-sg/91ed9b38b55440dd8d2cc0e0373ce069",
+                          "url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/91ed9b38b55440dd8d2cc0e0373ce069~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/91ed9b38b55440dd8d2cc0e0373ce069~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ],
+                          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/91ed9b38b55440dd8d2cc0e0373ce069",
+                          "thumb_url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/91ed9b38b55440dd8d2cc0e0373ce069~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/91ed9b38b55440dd8d2cc0e0373ce069~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ]
+                        }
+                      },
+                      {
+                        "prop_value_id": "7051828074681255681",
+                        "prop_value": "Trắng",
+                        "image": {
+                          "width": 800,
+                          "height": 800,
+                          "uri": "tos-alisg-i-aphluv4xwc-sg/cdac7d70baf742c99d52023ec091125b",
+                          "url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cdac7d70baf742c99d52023ec091125b~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cdac7d70baf742c99d52023ec091125b~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ],
+                          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/cdac7d70baf742c99d52023ec091125b",
+                          "thumb_url_list": [
+                            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cdac7d70baf742c99d52023ec091125b~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cdac7d70baf742c99d52023ec091125b~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "has_image": false,
+                    "has_extended_images": false,
+                    "prop_id": "100007",
+                    "prop_name": "Kích cỡ",
+                    "sale_prop_values": [
+                      { "prop_value_id": "7681597722825213704", "prop_value": "27-(45-50kg)" },
+                      { "prop_value_id": "7681597722825230088", "prop_value": "28-(50-55kg)" },
+                      { "prop_value_id": "7633352890786285329", "prop_value": "29-(55-60kg)" },
+                      { "prop_value_id": "7633352890786301713", "prop_value": "30-(60-65kg)" },
+                      { "prop_value_id": "7633352890786318097", "prop_value": "31-(65-70kg)" },
+                      { "prop_value_id": "7633352890786334481", "prop_value": "32-(70-75kg)" },
+                      { "prop_value_id": "7633352890786350865", "prop_value": "33-(75-80kg)" },
+                      { "prop_value_id": "7541327887539029780", "prop_value": "34-(80-85kg)" },
+                      { "prop_value_id": "7681597722825246472", "prop_value": "35-(85-90kg)" },
+                      { "prop_value_id": "7681597722825262856", "prop_value": "36-(90-95kg)" },
+                      { "prop_value_id": "7681597722825279240", "prop_value": "37-(95-100kg)" },
+                      { "prop_value_id": "7681597722825295624", "prop_value": "38-(100-105kg)" },
+                      { "prop_value_id": "7681597722825312008", "prop_value": "39-(105-110kg)" },
+                      { "prop_value_id": "7681597722825328392", "prop_value": "40-(110-115kg)" },
+                      { "prop_value_id": "7638570506899474192", "prop_value": "41-(115-120kg)" }
+                    ]
+                  }
+                ],
+                "skus": [
+                  {
+                    "status": 1,
+                    "stock": 9467,
+                    "purchase_limit": 200,
+                    "sku_id": "1734074880234522080",
+                    "sale_prop_value_ids": "7063750780074968834_7681597722825213704",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7681597722825213704",
+                        "prop_value": "27-(45-50kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "199.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "43%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "199000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.43",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  },
+                  {
+                    "status": 0,
+                    "stock": 7216,
+                    "purchase_limit": 200,
+                    "sku_id": "1730546885795416544",
+                    "sale_prop_value_ids": "7063750780074968834_7681597722825230088",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7681597722825230088",
+                        "prop_value": "28-(50-55kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "199.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "43%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "199000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.43",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  },
+                  {
+                    "status": 0,
+                    "stock": 5862,
+                    "purchase_limit": 200,
+                    "sku_id": "1730546885795482080",
+                    "sale_prop_value_ids": "7063750780074968834_7633352890786285329",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7633352890786285329",
+                        "prop_value": "29-(55-60kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "199.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "43%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "199000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.43",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  },
+                  {
+                    "status": 0,
+                    "stock": 5684,
+                    "purchase_limit": 200,
+                    "sku_id": "1730546885795547616",
+                    "sale_prop_value_ids": "7063750780074968834_7633352890786301713",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7633352890786301713",
+                        "prop_value": "30-(60-65kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "199.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "43%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "199000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.43",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  },
+                  {
+                    "status": 0,
+                    "stock": 6060,
+                    "purchase_limit": 200,
+                    "sku_id": "1730546885795613152",
+                    "sale_prop_value_ids": "7063750780074968834_7633352890786318097",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7633352890786318097",
+                        "prop_value": "31-(65-70kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "199.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "43%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "199000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.43",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  },
+                  {
+                    "status": 0,
+                    "stock": 6996,
+                    "purchase_limit": 200,
+                    "sku_id": "1730546885795678688",
+                    "sale_prop_value_ids": "7063750780074968834_7633352890786334481",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7633352890786334481",
+                        "prop_value": "32-(70-75kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "199.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "43%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "199000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.43",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  },
+                  {
+                    "status": 0,
+                    "stock": 7605,
+                    "purchase_limit": 200,
+                    "sku_id": "1730546885795744224",
+                    "sale_prop_value_ids": "7063750780074968834_7633352890786350865",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7633352890786350865",
+                        "prop_value": "33-(75-80kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "199.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "43%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "199000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.43",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  },
+                  {
+                    "status": 0,
+                    "stock": 8214,
+                    "purchase_limit": 200,
+                    "sku_id": "1730546885795809760",
+                    "sale_prop_value_ids": "7063750780074968834_7541327887539029780",
+                    "sku_sale_props": [
+                      {
+                        "prop_id": "100000",
+                        "prop_name": "Màu sắc",
+                        "prop_value_id": "7063750780074968834",
+                        "prop_value": "Đen"
+                      },
+                      {
+                        "prop_id": "100007",
+                        "prop_name": "Kích cỡ",
+                        "prop_value_id": "7541327887539029780",
+                        "prop_value": "34-(80-85kg)"
+                      }
+                    ],
+                    "price": {
+                      "symbol_position": 0,
+                      "price_type": 0,
+                      "show_currency_space": false,
+                      "sale_price_format": "239.000",
+                      "origin_price_format": "350.000",
+                      "discount_format": "32%",
+                      "currency_symbol": "₫",
+                      "sale_price_decimal": "239000",
+                      "origin_price_decimal": "350000",
+                      "discount_decimal": "0.32",
+                      "currency_name": "VND"
+                    },
+                    "pdp_button_area_id": "default",
+                    "warehouse_id": "7167978841041127173"
+                  }
+                ],
+                "default_sku_id": "1730546888595180000",
+                "logistic": {
+                  "delivery_option": 1,
+                  "is_default": true,
+                  "free_shipping": false,
+                  "reachable": true,
+                  "delivery_min_days": 2,
+                  "delivery_max_days": 4,
+                  "delivery_name": "Standard shipping",
+                  "lead_time": "Nov 15 - Nov 17",
+                  "shipping_fee": { "price_str": "From 35.500₫", "price_val": "35500", "currency": "VND" },
+                  "original_shipping_val": "35500",
+                  "logistics_service_id": "7057025213938009858"
+                },
+                "seller": {
+                  "rating_value": 4.7,
+                  "product_count": "52",
+                  "seller_id": "7494796491373382112",
+                  "name": "E Core Store",
+                  "avatar": {
+                    "width": 300,
+                    "height": 300,
+                    "uri": "tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3",
+                    "url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my2&from=2422056039",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my2&from=2422056039"
+                    ]
+                  },
+                  "shop_link": "aweme://ec/store?custom_params=%7B%22custom_id_type%22%3A0%2C%22decorate_insert_items%22%3A%5B1730546873389976032%5D%7D&sellerId=7494796491373382112&store_page_version=3&url_maker=shop_schema_sdk",
+                  "rating": "4.7"
+                },
+                "review": {
+                  "product_rating": 4.7,
+                  "review_count": "17368",
+                  "product_rating_str": "4.7",
+                  "review_count_str": "17,368"
+                },
+                "legit_warnings": [],
+                "button_area_id": "default",
+                "page_sections": [
+                  "header_image",
+                  "waist_banner",
+                  "lock_up",
+                  "sku_selection_top_divider",
+                  "sku_selection",
+                  "first_screen_bottom_divider",
+                  "promotion_entrance",
+                  "promotion_entrance_bottom_divider",
+                  "logistic",
+                  "logistic_bottom_divider",
+                  "sea_creator_video",
+                  "sea_creator_video_bottom_divider",
+                  "review_group",
+                  "shop_group",
+                  "size_guide_group",
+                  "about_this_product",
+                  "about_this_product_bottom_divider",
+                  "recommendation_ymal"
+                ],
+                "promotion_logos": [
+                  {
+                    "width": 243,
+                    "height": 45,
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                    ]
+                  },
+                  {
+                    "width": 183,
+                    "height": 45,
+                    "uri": "tos-maliva-i-acgf4d7es9-us/top_choice_star_shop.png",
+                    "url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/top_choice_star_shop.png~tplv-o3syd03w52-resize-png:183:45.png?dr=15580&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/top_choice_star_shop.png~tplv-o3syd03w52-resize-png:183:45.png?dr=15580&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+                    ]
+                  }
+                ],
+                "waist_banner": {
+                  "background": {
+                    "width": 1920,
+                    "height": 300,
+                    "uri": "tos-alisg-i-aphluv4xwc-sg/a5f1a2bbecec43b392044aa6f4270d16",
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a5f1a2bbecec43b392044aa6f4270d16~tplv-aphluv4xwc-resize-png:1920:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=6ce186a1&idc=my2&from=3454340299",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a5f1a2bbecec43b392044aa6f4270d16~tplv-aphluv4xwc-resize-png:1920:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=6ce186a1&idc=my2&from=3454340299"
+                    ]
+                  },
+                  "tail": {
+                    "countdown": {
+                      "target_time": "1794589199",
+                      "is_bold": true,
+                      "color": { "color": "#FFFFFF" },
+                      "configs": [
+                        { "time_control_second": "86400", "countdown_type": 4 },
+                        { "time_control_second": "0", "countdown_type": 1 }
+                      ]
+                    }
+                  }
+                }
+              },
+              "vouchers": [],
+              "category_info": {
+                "recommended_categories": [
+                  {
+                    "category_id": "824328",
+                    "category_name": "Menswear & Underwear",
+                    "category_name_en": "menswear-underwear"
+                  },
+                  { "category_id": "840072", "category_name": "Men's Bottoms", "category_name_en": "men-s-bottoms" },
+                  { "category_id": "601218", "category_name": "Men's Pants", "category_name_en": "men-s-pants" }
+                ]
+              },
+              "reviews_info": {
+                "has_more": true,
+                "total_reviews": "17368",
+                "product_reviews": [
+                  {
+                    "review_id": "7588894794787243783",
+                    "product_id": "1730546873389976032",
+                    "sku_id": "1730546885795613152",
+                    "review_rating": 4,
+                    "review_time": "1766927262340",
+                    "is_verified_purchase": true,
+                    "is_incentivized_review": true,
+                    "product_name": "(Có Bigsize) Quần Âu Nam Sidetab Vải Chéo Hàn Điều Chỉnh Độ Rộng Vòng Eo  Form Dáng Baggy Phong Cách Hàn Quốc Co Giãn Menswear Nhung Pants thông thường Đen",
+                    "reviewer_name": "T**n",
+                    "review_text": "quần ok như mình đặt nhầm size trả lại cũng ok",
+                    "display_image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fee965739b864a538e4fc403d851ca0a~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                    "review_images": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fee965739b864a538e4fc403d851ca0a~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c66ff648c73441c48a385e83904d202a~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/ba92ee8451df417ea5bdc8d5ce87e1de~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d82e27c4b81b46ae82987fb7dcd04172~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ],
+                    "sku_specification": "Đen, 31-(62-68kg)",
+                    "review_country": "VN"
+                  },
+                  {
+                    "review_id": "7444759195253458744",
+                    "product_id": "1730546873389976032",
+                    "sku_id": "1730753283722152416",
+                    "reviewer_id": "6831190745463899137",
+                    "review_rating": 4,
+                    "review_time": "1733368075582",
+                    "is_verified_purchase": true,
+                    "is_incentivized_review": false,
+                    "product_name": "(Có Bigsize) Quần Âu Nam Sidetab Vải Chéo Hàn Điều Chỉnh Độ Rộng Vòng Eo  Form Dáng Baggy Phong Cách Hàn Quốc Co Giãn Menswear Nhung Pants thông thường Đen",
+                    "reviewer_name": "M**w S**",
+                    "reviewer_avatar_url": "https://p16-common-sign.tiktokcdn.com/tos-useast2a-avt-0068-aiso/89687bc75c21bfd60694d50b25a0318f~tplv-tiktokx-cropcenter:100:100.jpg?dr=14579&refresh_token=0e3d753e&x-expires=1794708000&x-signature=qdj4TjXx9%2FIOR3xUGO7p4QqO6Cg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=5f8d3399&idc=my2",
+                    "review_text": "sp trong tầm giá, dùng thơi trang chứ đường may hog tốt lắm, nhưng dáng đẹp nếu gym! hinh ảnh mang tính chát nhận su!",
+                    "display_image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-dx0w9n1ysr-us/e9abf1526de549f6b8a033be750a18e1~tplv-o3syd03w52-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                    "review_images": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-dx0w9n1ysr-us/e9abf1526de549f6b8a033be750a18e1~tplv-o3syd03w52-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-dx0w9n1ysr-us/558e0048e2c2493fb88b465da7da1231~tplv-o3syd03w52-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-dx0w9n1ysr-us/14f51bb4d32c4806b7d988907262bf6c~tplv-o3syd03w52-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-dx0w9n1ysr-us/ec1ee063ec664396a433102221b3bdf8~tplv-o3syd03w52-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ],
+                    "sku_specification": "Trắng, 30-(56-62kg)",
+                    "review_country": "VN"
+                  },
+                  {
+                    "review_id": "7560185686012626706",
+                    "product_id": "1730546873389976032",
+                    "sku_id": "1730546885795547616",
+                    "reviewer_id": "6825411345250452481",
+                    "review_rating": 5,
+                    "review_time": "1760242903516",
+                    "is_verified_purchase": true,
+                    "is_incentivized_review": false,
+                    "product_name": "(Có Bigsize) Quần Âu Nam Sidetab Vải Chéo Hàn Điều Chỉnh Độ Rộng Vòng Eo  Form Dáng Baggy Phong Cách Hàn Quốc Co Giãn Menswear Nhung Pants thông thường Đen",
+                    "reviewer_name": "m**n",
+                    "reviewer_avatar_url": "https://p16-common-sign.tiktokcdn.com/musically-maliva-obj/1594805258216454~tplv-tiktokx-cropcenter:100:100.jpg?dr=14579&refresh_token=3b274655&x-expires=1794708000&x-signature=myCyzJc8q%2FzukF1LHkwFTQFSYzE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=5f8d3399&idc=my2",
+                    "review_text": "Chất lượng sản phẩm: Được",
+                    "display_image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/9a5aef06e8da4944a7c635e5cd758d49~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                    "review_images": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/9a5aef06e8da4944a7c635e5cd758d49~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/968424f5fb39449b8bfbce16c5a766f3~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/7f91fa90074949f98b249b7bbdeaca0f~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/9a46a2bea8b54c47a78d037ebf5bbe8d~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/1f7824ed849042359078c60e4343250c~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ],
+                    "sku_specification": "Đen, 30-(56-62kg)",
+                    "review_country": "VN"
+                  }
+                ],
+                "review_ratings": {
+                  "review_count": "17368",
+                  "overall_score": 4.7,
+                  "rating_result": { "1": "582", "2": "159", "3": "565", "4": "1765", "5": "14297" }
+                },
+                "base_resp": { "StatusCode": 0, "StatusMessage": "success" }
+              },
+              "hot_reviews": [],
+              "shop_performance": []
+            }
+          },
+          {
+            "component_type": "category_info",
+            "component_name": "category_info",
+            "fe_config": { "data_source": { "skip_data_return": true } }
+          },
+          {
+            "component_type": "feed_list",
+            "component_name": "feed_list_more_from",
+            "fe_config": {
+              "title": "Explore more from {s_shopName}",
+              "is_horizontal": true,
+              "data_source": {
+                "type": "more_from",
+                "params": { "count": 10, "shop_page": 2, "product_component": 3 },
+                "need_load_more": false,
+                "has_pre_dependency": true,
+                "pre_dependency_modules": ["product_detail"]
+              }
+            },
+            "component_data": {
+              "title": "Explore more from E Core Store",
+              "products": [
+                {
+                  "product_id": "1736792600987731424",
+                  "title": "Áo Gió Nam 2 Lớp Lót Nỉ Nhung Có Mũ – Vải Gió Dày Chống Thấm Nước Nhẹ, Dáng Thể Thao Phối Viền Dễ Phối Đồ",
+                  "image": {
+                    "height": 1000,
+                    "width": 1000,
+                    "uri": "tos-alisg-i-aphluv4xwc-sg/06f69a4c85564d8588e571575b27afc6",
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/06f69a4c85564d8588e571575b27afc6~tplv-aphluv4xwc-crop-webp:1000:1000.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/06f69a4c85564d8588e571575b27afc6~tplv-aphluv4xwc-crop-webp:1000:1000.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ]
+                  },
+                  "product_price_info": {
+                    "sku_id": "1736985104040822240",
+                    "symbol_position": 0,
+                    "show_currency_space": false,
+                    "currency_show_mode": 1,
+                    "currency_name": "VND",
+                    "currency_symbol": "₫",
+                    "sale_price_decimal": "359000",
+                    "origin_price_decimal": "600000",
+                    "sale_price_format": "359.000",
+                    "origin_price_format": "600.000",
+                    "discount_format": "40%",
+                    "discount_decimal": "0.4",
+                    "reduce_price_format": "Saving 241.000₫",
+                    "single_product_price_format": "359.000",
+                    "single_product_price_decimal": "359000",
+                    "sale_price_integer_part_format": "359.000",
+                    "sale_price_decimal_part_format": "",
+                    "decimal_point_symbol": "",
+                    "promotion_deduction_details": {
+                      "seller_subtotal_deduction": "241.000",
+                      "seller_subtotal_deduction_decimal": "241000"
+                    },
+                    "raw_origin_price_decimal": "600000",
+                    "raw_origin_price_format": "600.000"
+                  },
+                  "rate_info": { "score": 0, "review_count": "0" },
+                  "sold_info": { "sold_count": 14436 },
+                  "seller_info": {
+                    "seller_id": "7494796491373382112",
+                    "shop_name": "E Core Store",
+                    "shop_logo": {
+                      "height": 300,
+                      "width": 300,
+                      "uri": "tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3",
+                      "url_list": [
+                        "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+                        "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+                      ]
+                    }
+                  },
+                  "seo_url": {
+                    "updated_at": "0",
+                    "canonical_url": "https://shop.tiktok.com/vn/pdp/1736792600987731424",
+                    "slug": "",
+                    "type": 1,
+                    "version": 2
+                  },
+                  "product_marketing_info": {
+                    "placement_labels": {
+                      "2": [
+                        {
+                          "id": "40",
+                          "type": 40,
+                          "text": "",
+                          "icon": {
+                            "light_icon": {
+                              "height": 48,
+                              "width": 108,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/76d45219f58c4ef68e9c8cfa4e29749e~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/76d45219f58c4ef68e9c8cfa4e29749e~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 48,
+                              "width": 108,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/609318d63c804005b679cefb08e30858~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/609318d63c804005b679cefb08e30858~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "background": {
+                            "bundle_img": {
+                              "light_icon": {
+                                "height": 48,
+                                "width": 108,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/76d45219f58c4ef68e9c8cfa4e29749e~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/76d45219f58c4ef68e9c8cfa4e29749e~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              },
+                              "dark_icon": {
+                                "height": 48,
+                                "width": 108,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/609318d63c804005b679cefb08e30858~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/609318d63c804005b679cefb08e30858~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              }
+                            }
+                          },
+                          "da_info": "{\"promotion_id\":\"7706469650196054279\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\"}",
+                          "feature": [
+                            { "property_name": "promotion_id", "property_value": "D11", "property_type": 1 },
+                            { "property_name": "task_id", "property_value": "7706469650196054279", "property_type": 1 },
+                            { "property_name": "task_priority_level_one", "property_value": "104", "property_type": 1 },
+                            { "property_name": "task_priority_level_two", "property_value": "7", "property_type": 1 },
+                            {
+                              "property_name": "ndid",
+                              "property_value": "nd202611130203267734000000000020461597261627140",
+                              "property_type": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "placement_labels_ui": {
+                      "ui_list": [
+                        {
+                          "placement": 2,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "40",
+                                "da_info": "{\"promotion_id\":\"7706469650196054279\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\"}",
+                                "label_style_id": "185"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "Image",
+                                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/76d45219f58c4ef68e9c8cfa4e29749e~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/609318d63c804005b679cefb08e30858~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                                "styles": "height: 12rpx;max-width: max-content",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": []
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "product_id": "1731010864296200672",
+                  "title": "(Có BigSize) Quần nỉ thể thao Form rộng phủ giày chất liệu nỉ 2 da mềm mịn có dây rút điều chỉnh  Nam Menswear Pants Cotton Sport Ong Tập Gym Tổ Ong Tập Thể Dục",
+                  "image": {
+                    "height": 1200,
+                    "width": 1200,
+                    "uri": "tos-maliva-i-o3syd03w52-us/25a620c1ae8a4829845cb7f01b1f7ee0",
+                    "url_list": [
+                      "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/25a620c1ae8a4829845cb7f01b1f7ee0~tplv-o3syd03w52-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/25a620c1ae8a4829845cb7f01b1f7ee0~tplv-o3syd03w52-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ]
+                  },
+                  "product_price_info": {
+                    "sku_id": "1731630944119065056",
+                    "symbol_position": 0,
+                    "show_currency_space": false,
+                    "currency_show_mode": 1,
+                    "currency_name": "VND",
+                    "currency_symbol": "₫",
+                    "sale_price_decimal": "199000",
+                    "origin_price_decimal": "300000",
+                    "sale_price_format": "199.000",
+                    "origin_price_format": "300.000",
+                    "discount_format": "34%",
+                    "discount_decimal": "0.34",
+                    "reduce_price_format": "Saving 101.000₫",
+                    "single_product_price_format": "199.000",
+                    "single_product_price_decimal": "199000",
+                    "sale_price_integer_part_format": "199.000",
+                    "sale_price_decimal_part_format": "",
+                    "decimal_point_symbol": "",
+                    "promotion_deduction_details": {
+                      "seller_subtotal_deduction": "101.000",
+                      "seller_subtotal_deduction_decimal": "101000"
+                    },
+                    "raw_origin_price_decimal": "300000",
+                    "raw_origin_price_format": "300.000"
+                  },
+                  "rate_info": { "score": 4.8, "review_count": "8692" },
+                  "sold_info": { "sold_count": 112267 },
+                  "seller_info": {
+                    "seller_id": "7494796491373382112",
+                    "shop_name": "E Core Store",
+                    "shop_logo": {
+                      "height": 300,
+                      "width": 300,
+                      "uri": "tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3",
+                      "url_list": [
+                        "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+                        "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+                      ]
+                    }
+                  },
+                  "seo_url": {
+                    "updated_at": "1780116342138",
+                    "canonical_url": "https://shop.tiktok.com/vn/pdp/quan-jogger-the-thao-unisex-vai-ni-cotton-dep-ben/1731010864296200672",
+                    "slug": "quan-jogger-the-thao-unisex-vai-ni-cotton-dep-ben",
+                    "type": 2,
+                    "version": 2
+                  },
+                  "product_marketing_info": {
+                    "placement_labels": {
+                      "2": [
+                        {
+                          "id": "40",
+                          "type": 40,
+                          "text": "",
+                          "icon": {
+                            "light_icon": {
+                              "height": 45,
+                              "width": 243,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 45,
+                              "width": 243,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "background": {
+                            "bundle_img": {
+                              "light_icon": {
+                                "height": 45,
+                                "width": 243,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              },
+                              "dark_icon": {
+                                "height": 45,
+                                "width": 243,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              }
+                            }
+                          },
+                          "da_info": "{\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7706389695597281544\",\"placement\":\"BEFORE_NAME\"}",
+                          "feature": [
+                            { "property_name": "promotion_id", "property_value": "D11", "property_type": 1 },
+                            { "property_name": "task_id", "property_value": "7706389695597281544", "property_type": 1 },
+                            { "property_name": "task_priority_level_one", "property_value": "104", "property_type": 1 },
+                            { "property_name": "task_priority_level_two", "property_value": "10", "property_type": 1 },
+                            {
+                              "property_name": "ndid",
+                              "property_value": "nd202611130203267734000000000020461597261627908",
+                              "property_type": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "placement_labels_ui": {
+                      "ui_list": [
+                        {
+                          "placement": 2,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "40",
+                                "da_info": "{\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7706389695597281544\",\"placement\":\"BEFORE_NAME\"}",
+                                "label_style_id": "185"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "Image",
+                                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                                "styles": "height: 12rpx;max-width: max-content",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": []
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "product_id": "1730488980353485280",
+                  "title": "(Có BigSize) Quần đũi dài nam E Core Store chất liệu đũi xước tổng hợp co giãn nhẹ cạp chun dây rút Pants Menswear Có Túi Đen",
+                  "image": {
+                    "height": 1000,
+                    "width": 1000,
+                    "uri": "tos-alisg-i-aphluv4xwc-sg/fac86fa941164c24b5d01f3d5be8d527",
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fac86fa941164c24b5d01f3d5be8d527~tplv-aphluv4xwc-crop-webp:1000:1000.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fac86fa941164c24b5d01f3d5be8d527~tplv-aphluv4xwc-crop-webp:1000:1000.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ]
+                  },
+                  "product_price_info": {
+                    "sku_id": "1731732960437175776",
+                    "symbol_position": 0,
+                    "show_currency_space": false,
+                    "currency_show_mode": 1,
+                    "currency_name": "VND",
+                    "currency_symbol": "₫",
+                    "sale_price_decimal": "139000",
+                    "origin_price_decimal": "250000",
+                    "sale_price_format": "139.000",
+                    "origin_price_format": "250.000",
+                    "discount_format": "44%",
+                    "discount_decimal": "0.44",
+                    "reduce_price_format": "Saving 111.000₫",
+                    "single_product_price_format": "139.000",
+                    "single_product_price_decimal": "139000",
+                    "sale_price_integer_part_format": "139.000",
+                    "sale_price_decimal_part_format": "",
+                    "decimal_point_symbol": "",
+                    "promotion_deduction_details": {
+                      "seller_subtotal_deduction": "111.000",
+                      "seller_subtotal_deduction_decimal": "111000"
+                    },
+                    "raw_origin_price_decimal": "250000",
+                    "raw_origin_price_format": "250.000"
+                  },
+                  "rate_info": { "score": 4.6, "review_count": "4347" },
+                  "sold_info": { "sold_count": 78839 },
+                  "seller_info": {
+                    "seller_id": "7494796491373382112",
+                    "shop_name": "E Core Store",
+                    "shop_logo": {
+                      "height": 300,
+                      "width": 300,
+                      "uri": "tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3",
+                      "url_list": [
+                        "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+                        "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/793daafc56264117a881cca7e26971d3~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+                      ]
+                    }
+                  },
+                  "seo_url": {
+                    "updated_at": "1780143238343",
+                    "canonical_url": "https://shop.tiktok.com/vn/pdp/quan-dui-nam-e-core-store-chat-lieu-dui-xuoc-co-gian-nhe/1730488980353485280",
+                    "slug": "quan-dui-nam-e-core-store-chat-lieu-dui-xuoc-co-gian-nhe",
+                    "type": 2,
+                    "version": 2
+                  },
+                  "product_marketing_info": {
+                    "placement_labels": {
+                      "1": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\",\"ranking\":\"1\"}"
+                        }
+                      ],
+                      "2": [
+                        {
+                          "id": "40",
+                          "type": 40,
+                          "text": "",
+                          "icon": {
+                            "light_icon": {
+                              "height": 45,
+                              "width": 243,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 45,
+                              "width": 243,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "background": {
+                            "bundle_img": {
+                              "light_icon": {
+                                "height": 45,
+                                "width": 243,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              },
+                              "dark_icon": {
+                                "height": 45,
+                                "width": 243,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              }
+                            }
+                          },
+                          "da_info": "{\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7706389695597281544\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\"}",
+                          "feature": [
+                            { "property_name": "promotion_id", "property_value": "D11", "property_type": 1 },
+                            { "property_name": "task_id", "property_value": "7706389695597281544", "property_type": 1 },
+                            { "property_name": "task_priority_level_one", "property_value": "104", "property_type": 1 },
+                            { "property_name": "task_priority_level_two", "property_value": "10", "property_type": 1 },
+                            {
+                              "property_name": "ndid",
+                              "property_value": "nd202611130203267734000000000020461597261627908",
+                              "property_type": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "10": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\"}"
+                        }
+                      ]
+                    },
+                    "placement_labels_ui": {
+                      "ui_list": [
+                        {
+                          "placement": 2,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "40",
+                                "da_info": "{\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7706389695597281544\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\"}",
+                                "label_style_id": "185"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "Image",
+                                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d5bcea9eeeb84bb7878c8bec02ff8821~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/33cdd61c519e4ac1a7f29d43ba849c21~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                                "styles": "height: 12rpx;max-width: max-content",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": []
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 1,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\",\"ranking\":\"1\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 10,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=678cc231&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "brand_info": { "brand_name": "ct jeans" }
+                }
+              ],
+              "has_more": false,
+              "load_more_params": { "exclude_product_ids": [], "product_id": "1730546873389976032" }
+            }
+          },
+          {
+            "component_type": "feed_list",
+            "component_name": "feed_list_you_may_like",
+            "fe_config": {
+              "title": "You may also like",
+              "data_source": {
+                "type": "recommended_for_you",
+                "params": { "count": 20, "shop_page": 2, "product_component": 9 },
+                "need_load_more": true
+              }
+            },
+            "component_data": {
+              "title": "",
+              "products": [
+                {
+                  "product_id": "1729826106245352241",
+                  "title": "Áo sơ mi nam dài tay LADOS - 779 chất lụa mềm mịn lịch sự phong cách công sở",
+                  "image": {
+                    "height": 2400,
+                    "width": 2400,
+                    "uri": "tos-alisg-i-aphluv4xwc-sg/315a2ee4045a4eeb878affe5ffad53eb",
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/315a2ee4045a4eeb878affe5ffad53eb~tplv-aphluv4xwc-crop-webp:2400:2400.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/315a2ee4045a4eeb878affe5ffad53eb~tplv-aphluv4xwc-crop-webp:2400:2400.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ]
+                  },
+                  "product_price_info": {
+                    "sku_id": "1729826106245810993",
+                    "symbol_position": 0,
+                    "show_currency_space": false,
+                    "currency_show_mode": 1,
+                    "currency_name": "VND",
+                    "currency_symbol": "₫",
+                    "sale_price_decimal": "159000",
+                    "origin_price_decimal": "300000",
+                    "sale_price_format": "159.000",
+                    "origin_price_format": "300.000",
+                    "discount_format": "47%",
+                    "discount_decimal": "0.47",
+                    "reduce_price_format": "Saving 141.000₫",
+                    "single_product_price_format": "159.000",
+                    "single_product_price_decimal": "159000",
+                    "sale_price_integer_part_format": "159.000",
+                    "sale_price_decimal_part_format": "",
+                    "decimal_point_symbol": "",
+                    "promotion_deduction_details": {
+                      "seller_subtotal_deduction": "141.000",
+                      "seller_subtotal_deduction_decimal": "141000"
+                    },
+                    "raw_origin_price_decimal": "300000",
+                    "raw_origin_price_format": "300.000"
+                  },
+                  "rate_info": { "score": 4.8, "review_count": "37410" },
+                  "sold_info": { "sold_count": 395352 },
+                  "seller_info": {
+                    "seller_id": "7494749929521253169",
+                    "shop_name": "LADOS",
+                    "shop_logo": {
+                      "height": 300,
+                      "width": 300,
+                      "uri": "tos-alisg-i-aphluv4xwc-sg/449ceb5d606442d7804d6860f5ab0fb5",
+                      "url_list": [
+                        "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/449ceb5d606442d7804d6860f5ab0fb5~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+                        "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/449ceb5d606442d7804d6860f5ab0fb5~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+                      ]
+                    }
+                  },
+                  "seo_url": {
+                    "updated_at": "1754839174884",
+                    "canonical_url": "https://shop.tiktok.com/vn/pdp/ao-so-mi-nam-dai-tay-lados-779-vai-kate-mem-mai-phong-cach-cong-so/1729826106245352241",
+                    "slug": "ao-so-mi-nam-dai-tay-lados-779-vai-kate-mem-mai-phong-cach-cong-so",
+                    "type": 2,
+                    "version": 2
+                  },
+                  "product_marketing_info": {
+                    "placement_labels": {
+                      "1": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\"}"
+                        }
+                      ],
+                      "2": [
+                        {
+                          "id": "40",
+                          "type": 40,
+                          "text": "",
+                          "icon": {
+                            "light_icon": {
+                              "height": 48,
+                              "width": 126,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/94a9368563a946378c0f7c9b078d00b0~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/94a9368563a946378c0f7c9b078d00b0~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 48,
+                              "width": 126,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/aff9cc0c73d940ba9d21888c56018b8a~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/aff9cc0c73d940ba9d21888c56018b8a~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "background": {
+                            "bundle_img": {
+                              "light_icon": {
+                                "height": 48,
+                                "width": 126,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/94a9368563a946378c0f7c9b078d00b0~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/94a9368563a946378c0f7c9b078d00b0~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              },
+                              "dark_icon": {
+                                "height": 48,
+                                "width": 126,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/aff9cc0c73d940ba9d21888c56018b8a~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/aff9cc0c73d940ba9d21888c56018b8a~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              }
+                            }
+                          },
+                          "da_info": "{\"is_big_sale_label\":\"1\",\"promotion_id\":\"7699388150455845128\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\"}",
+                          "feature": [
+                            { "property_name": "promotion_id", "property_value": "D11", "property_type": 1 },
+                            { "property_name": "task_id", "property_value": "7699388150455845128", "property_type": 1 },
+                            { "property_name": "task_priority_level_one", "property_value": "104", "property_type": 1 },
+                            { "property_name": "task_priority_level_two", "property_value": "8", "property_type": 1 },
+                            {
+                              "property_name": "ndid",
+                              "property_value": "nd202611130203264144000000000020470410937692676",
+                              "property_type": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "10": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT_SPLIT_ONE\"}"
+                        },
+                        {
+                          "id": "7706731200026560276",
+                          "default_style": 12,
+                          "is_show_icon": true,
+                          "type": 4,
+                          "text": "Flash sale",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-5i1jvf5urr-us/flash_sale_icon.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/flash_sale_icon.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=db194308&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/flash_sale_icon.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=db194308&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-5i1jvf5urr-us/flash_sale_dark.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/flash_sale_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=db194308&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/flash_sale_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=db194308&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "countdown": { "start_time": "1794416400000", "end_time": "1794675540000" },
+                          "status": 102,
+                          "da_info": "{\"label_has_countdown\":\"1\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"activity_name\":\"4\",\"has_icon\":\"true\",\"promotion_id\":\"7706731200026560276\",\"flash_sale_cost_role\":\"2\",\"ranking\":\"2\",\"label_type\":\"FLASH_SALE\"}",
+                          "feature": [
+                            { "property_name": "seller_non_live_flash_sale", "property_value": "true" },
+                            { "property_name": "countdown", "property_value": "140134" },
+                            { "property_name": "countdown_start_time", "property_value": "1794416400000" },
+                            { "property_name": "countdown_end_time", "property_value": "1794675540000" },
+                            { "property_name": "metric_custom", "property_value": "seller_flash_sale" },
+                            { "property_name": "activity_price", "property_value": "" },
+                            { "property_name": "is_seller_flash_sale", "property_value": "1" }
+                          ]
+                        }
+                      ]
+                    },
+                    "placement_labels_ui": {
+                      "ui_list": [
+                        {
+                          "placement": 10,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT_SPLIT_ONE\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "meta": {
+                                "label_type": "4",
+                                "da_info": "{\"label_has_countdown\":\"1\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"activity_name\":\"4\",\"has_icon\":\"true\",\"promotion_id\":\"7706731200026560276\",\"flash_sale_cost_role\":\"2\",\"ranking\":\"2\",\"label_type\":\"FLASH_SALE\"}",
+                                "label_style_id": "191"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:1rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/flash_sale_icon.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=db194308&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/flash_sale_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=db194308&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Flash sale",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;word-break:keep-all;white-space:nowrap;text-overflow:ellipsis;line-height:1;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 2,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "40",
+                                "da_info": "{\"is_big_sale_label\":\"1\",\"promotion_id\":\"7699388150455845128\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\"}",
+                                "label_style_id": "185"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "Image",
+                                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/94a9368563a946378c0f7c9b078d00b0~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/aff9cc0c73d940ba9d21888c56018b8a~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                                "styles": "height: 12rpx;max-width: max-content",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": []
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 1,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "product_id": "1729625497274910757",
+                  "title": "HTmen Áo Sơ Mi Lụa Dài Tay Nam Full Hộp Trắng/Đen/+6 Màu Chất Liệu Mềm Mại Thoáng Khí Chống Nhăn Tặng Sịp Đùi Nam",
+                  "image": {
+                    "height": 1200,
+                    "width": 1200,
+                    "uri": "tos-alisg-i-aphluv4xwc-sg/eceb1d007a124fbbb3900513c11c57df",
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/eceb1d007a124fbbb3900513c11c57df~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/eceb1d007a124fbbb3900513c11c57df~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ]
+                  },
+                  "product_price_info": {
+                    "sku_id": "1733192031067866149",
+                    "symbol_position": 0,
+                    "show_currency_space": false,
+                    "currency_show_mode": 1,
+                    "currency_name": "VND",
+                    "currency_symbol": "₫",
+                    "sale_price_decimal": "149000",
+                    "origin_price_decimal": "276000",
+                    "sale_price_format": "149.000",
+                    "origin_price_format": "276.000",
+                    "discount_format": "46%",
+                    "discount_decimal": "0.46",
+                    "reduce_price_format": "Saving 127.000₫",
+                    "single_product_price_format": "149.000",
+                    "single_product_price_decimal": "149000",
+                    "sale_price_integer_part_format": "149.000",
+                    "sale_price_decimal_part_format": "",
+                    "decimal_point_symbol": "",
+                    "promotion_deduction_details": {
+                      "seller_subtotal_deduction": "127.000",
+                      "seller_subtotal_deduction_decimal": "127000"
+                    },
+                    "raw_origin_price_decimal": "276000",
+                    "raw_origin_price_format": "276.000"
+                  },
+                  "rate_info": { "score": 4.7, "review_count": "17823" },
+                  "sold_info": { "sold_count": 161725 },
+                  "seller_info": {
+                    "seller_id": "7494613951845140517",
+                    "shop_name": "Htmen",
+                    "shop_logo": {
+                      "height": 300,
+                      "width": 300,
+                      "uri": "tos-maliva-i-o3syd03w52-us/9dfdc4e8ac984b14ad0fb5929f15d65b",
+                      "url_list": [
+                        "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/9dfdc4e8ac984b14ad0fb5929f15d65b~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+                        "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/9dfdc4e8ac984b14ad0fb5929f15d65b~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+                      ]
+                    }
+                  },
+                  "seo_url": {
+                    "updated_at": "1780136024188",
+                    "canonical_url": "https://shop.tiktok.com/vn/pdp/ao-so-mi-lua-dai-tay-nam-htmen-chat-lieu-thoang-khi-chong-nhan-tang-dui/1729625497274910757",
+                    "slug": "ao-so-mi-lua-dai-tay-nam-htmen-chat-lieu-thoang-khi-chong-nhan-tang-dui",
+                    "type": 2,
+                    "version": 2
+                  },
+                  "product_marketing_info": {
+                    "placement_labels": {
+                      "1": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\",\"ranking\":\"1\"}"
+                        }
+                      ],
+                      "2": [
+                        {
+                          "id": "40",
+                          "type": 40,
+                          "text": "",
+                          "icon": {
+                            "light_icon": {
+                              "height": 39,
+                              "width": 141,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 39,
+                              "width": 141,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "background": {
+                            "bundle_img": {
+                              "light_icon": {
+                                "height": 39,
+                                "width": 141,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              },
+                              "dark_icon": {
+                                "height": 39,
+                                "width": 141,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              }
+                            }
+                          },
+                          "da_info": "{\"is_big_sale_label\":\"1\",\"promotion_id\":\"7487934620533702928\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\"}",
+                          "feature": [
+                            { "property_name": "promotion_id", "property_value": "CSRBUYLOCAL", "property_type": 1 },
+                            { "property_name": "task_id", "property_value": "7487934620533702928", "property_type": 1 },
+                            { "property_name": "task_priority_level_one", "property_value": "103", "property_type": 1 },
+                            { "property_name": "task_priority_level_two", "property_value": "10", "property_type": 1 },
+                            {
+                              "property_name": "ndid",
+                              "property_value": "nd202611130203264187000000000020464602135503620",
+                              "property_type": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "10": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT_SPLIT_ONE\"}"
+                        }
+                      ]
+                    },
+                    "placement_labels_ui": {
+                      "ui_list": [
+                        {
+                          "placement": 2,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "40",
+                                "da_info": "{\"is_big_sale_label\":\"1\",\"promotion_id\":\"7487934620533702928\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\"}",
+                                "label_style_id": "185"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "Image",
+                                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                                "styles": "height: 12rpx;max-width: max-content",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": []
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 1,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\",\"ranking\":\"1\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 10,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT_SPLIT_ONE\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "brand_info": { "brand_name": "HTMEN" }
+                },
+                {
+                  "product_id": "1729690291597641765",
+                  "title": "Áo sơ mi nam dài tay chất vải lụa thiết kế che cúc 12 màu thời trang nam HTMEN Shirt Trắng [mua 2 áo tặng 1 sịp nam]",
+                  "image": {
+                    "height": 1200,
+                    "width": 1200,
+                    "uri": "tos-alisg-i-aphluv4xwc-sg/f986c99e53524c5b9efb6b68a29e0a52",
+                    "url_list": [
+                      "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/f986c99e53524c5b9efb6b68a29e0a52~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839",
+                      "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/f986c99e53524c5b9efb6b68a29e0a52~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my2&from=2378011839"
+                    ]
+                  },
+                  "product_price_info": {
+                    "sku_id": "1733192170213835813",
+                    "symbol_position": 0,
+                    "show_currency_space": false,
+                    "currency_show_mode": 1,
+                    "currency_name": "VND",
+                    "currency_symbol": "₫",
+                    "sale_price_decimal": "58999",
+                    "origin_price_decimal": "198000",
+                    "sale_price_format": "58.999",
+                    "origin_price_format": "198.000",
+                    "discount_format": "70%",
+                    "discount_decimal": "0.7",
+                    "reduce_price_format": "Saving 139.001₫",
+                    "single_product_price_format": "58.999",
+                    "single_product_price_decimal": "58999",
+                    "sale_price_integer_part_format": "58.999",
+                    "sale_price_decimal_part_format": "",
+                    "decimal_point_symbol": "",
+                    "promotion_deduction_details": {
+                      "seller_subtotal_deduction": "139.001",
+                      "seller_subtotal_deduction_decimal": "139001"
+                    },
+                    "raw_origin_price_decimal": "198000",
+                    "raw_origin_price_format": "198.000"
+                  },
+                  "rate_info": { "score": 4.6, "review_count": "17023" },
+                  "sold_info": { "sold_count": 140254 },
+                  "seller_info": {
+                    "seller_id": "7494613951845140517",
+                    "shop_name": "Htmen",
+                    "shop_logo": {
+                      "height": 300,
+                      "width": 300,
+                      "uri": "tos-maliva-i-o3syd03w52-us/9dfdc4e8ac984b14ad0fb5929f15d65b",
+                      "url_list": [
+                        "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/9dfdc4e8ac984b14ad0fb5929f15d65b~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+                        "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/9dfdc4e8ac984b14ad0fb5929f15d65b~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+                      ]
+                    }
+                  },
+                  "seo_url": {
+                    "updated_at": "1768250705390",
+                    "canonical_url": "https://shop.tiktok.com/vn/pdp/ao-so-mi-nam-dai-tay-chat-vai-lua-han-quoc-thiet-ke-che-cuc/1729690291597641765",
+                    "slug": "ao-so-mi-nam-dai-tay-chat-vai-lua-han-quoc-thiet-ke-che-cuc",
+                    "type": 2,
+                    "version": 2
+                  },
+                  "product_marketing_info": {
+                    "placement_labels": {
+                      "1": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\"}"
+                        }
+                      ],
+                      "2": [
+                        {
+                          "id": "40",
+                          "type": 40,
+                          "text": "",
+                          "icon": {
+                            "light_icon": {
+                              "height": 39,
+                              "width": 141,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 39,
+                              "width": 141,
+                              "url_list": [
+                                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "background": {
+                            "bundle_img": {
+                              "light_icon": {
+                                "height": 39,
+                                "width": 141,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              },
+                              "dark_icon": {
+                                "height": 39,
+                                "width": 141,
+                                "url_list": [
+                                  "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                                  "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                                ]
+                              }
+                            }
+                          },
+                          "da_info": "{\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7487934620533702928\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\"}",
+                          "feature": [
+                            { "property_name": "promotion_id", "property_value": "CSRBUYLOCAL", "property_type": 1 },
+                            { "property_name": "task_id", "property_value": "7487934620533702928", "property_type": 1 },
+                            { "property_name": "task_priority_level_one", "property_value": "103", "property_type": 1 },
+                            { "property_name": "task_priority_level_two", "property_value": "10", "property_type": 1 },
+                            {
+                              "property_name": "ndid",
+                              "property_value": "nd202611130203264243000000000020461887333625860",
+                              "property_type": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "10": [
+                        {
+                          "id": "7690845131104093958",
+                          "default_style": 7,
+                          "type": 1,
+                          "text": "Deal",
+                          "icon": {
+                            "light_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            },
+                            "dark_icon": {
+                              "height": 800,
+                              "width": 800,
+                              "minetype": "",
+                              "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+                              "url_list": [
+                                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+                              ]
+                            }
+                          },
+                          "da_info": "{\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}"
+                        }
+                      ]
+                    },
+                    "placement_labels_ui": {
+                      "ui_list": [
+                        {
+                          "placement": 10,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 2,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "40",
+                                "da_info": "{\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7487934620533702928\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\"}",
+                                "label_style_id": "185"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "Image",
+                                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/751625e8194f455cb1ce639b4f9dff2c~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a94f9fa9562c46ebbc3faa79f8bd81da~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                                "styles": "height: 12rpx;max-width: max-content",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": []
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        },
+                        {
+                          "placement": 1,
+                          "labels": [
+                            {
+                              "meta": {
+                                "label_type": "1",
+                                "da_info": "{\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7690845131104093958\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\"}",
+                                "label_style_id": "195"
+                              },
+                              "lom": {
+                                "hidden": false,
+                                "type": "View",
+                                "value": "",
+                                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                                "click_event": { "type": "", "arguments": { "schema": "" } },
+                                "extra": "",
+                                "strictMode": "",
+                                "visibilityScript": "",
+                                "children": [
+                                  {
+                                    "hidden": false,
+                                    "type": "Image",
+                                    "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                                    "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  },
+                                  {
+                                    "hidden": false,
+                                    "type": "Text",
+                                    "value": "Deal",
+                                    "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                                    "click_event": { "type": "", "arguments": { "schema": "" } },
+                                    "extra": "",
+                                    "strictMode": "",
+                                    "visibilityScript": "",
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "divider": {
+                            "value": "",
+                            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "has_more": true,
+              "load_more_params": { "exclude_product_ids": [], "product_id": "1730546873389976032" }
+            }
+          },
+          {
+            "component_type": "bread_crumbs",
+            "component_name": "bread_crumbs",
+            "fe_config": { "data_source": { "has_pre_dependency": true, "pre_dependency_modules": ["category_info"] } },
+            "component_data": {
+              "bread_crumbs": [
+                { "name": "TikTok Shop", "link": "https://shop.tiktok.com/vn" },
+                { "name": "Menswear & Underwear", "link": "https://shop.tiktok.com/vn/c/menswear-underwear/824328" },
+                { "name": "Men's Bottoms", "link": "https://shop.tiktok.com/vn/c/men-s-bottoms/840072" },
+                { "name": "Men's Pants", "link": "https://shop.tiktok.com/vn/c/men-s-pants/601218" }
+              ]
+            }
+          },
+          {
+            "component_type": "page_footer",
+            "component_name": "page_footer",
+            "fe_config": { "need_expose_pool": true }
+          },
+          { "component_type": "call_app", "component_name": "call_app", "fe_config": { "data_source": {} } },
+          {
+            "component_type": "bottom_button",
+            "component_name": "bottom_button",
+            "fe_config": { "is_pay_supported": false }
+          },
+          {
+            "component_type": "reviews",
+            "component_name": "reviews",
+            "fe_config": { "data_source": { "skip_data_return": true } }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+packages:
+  - packages/*
+  - apps/*
+
+# pnpm 10 skips install scripts unless allowed: wrangler needs esbuild and workerd, the pipeline's models
+# onnxruntime-node and sharp.
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - lefthook
+  - sharp
+  - onnxruntime-node
+
+# @huggingface/transformers imports onnxruntime-common without declaring it.
+packageExtensions:
+  "@huggingface/transformers":
+    dependencies:
+      onnxruntime-common: 1.30.0

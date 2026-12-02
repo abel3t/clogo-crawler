@@ -1,0 +1,408 @@
+# FaClother controlled vocabulary (Product & Image Quality Requirements §2). The single source of truth: the
+# pipeline, the tag classifier and the app all read this file. New values need the content lead's approval, then a
+# version bump here — never a code change.
+#
+# Every product carries one value at each required level: region → season (weather bands) → age band → gender →
+# occasion, plus a garment slot and up to 5 style tags. `keywords` are lowercase Vietnamese (and common English) words
+# found in titles; they are one vote among several (src/profile.ts), never the only one.
+#
+# Fields of a value:
+#   keywords  words in the title that name it (whole words, case ignored)
+#   en        English description for FashionSigLIP, which looks at the photos (its text side reads English only)
+#   image     how much the photo's vote counts, 0–1 (0: the photo cannot tell, e.g. Tết or a temple visit). Default 0.4.
+
+version: 2
+
+region:
+  required: true
+  max: 1
+  values:
+    - key: vn
+      label: Vietnam
+      stage: 1
+    - key: us
+      label: United States
+      stage: 2
+    - key: jp
+      label: Japan
+      stage: 2
+
+# A weather band, not a calendar season (§2): which bands a product suits. Worked out from how much the garment covers
+# (sleeve, leg, hem) and how heavy its fabric is (reference/attributes.yaml, src/profile.ts seasonBands), plus the season
+# words below when the title says them. The band of a place and month comes from reference/climate_vn.csv (QCVN
+# 02:2022/BXD monthly normals): the app shows what suits the user's weather today. Spring/Summer/Autumn/Winter are
+# display only.
+season:
+  required: true
+  min: 1
+  max: 5
+  # The crawl requirements' temp_band (30/11/2026): ret < 12, lạnh 12–18, mát 18–24, ấm 24–30, nóng > 30. Keys stay
+  # English; freezing came last in the bit order (src/itemStatic.ts), coldest first here.
+  values:
+    - key: freezing
+      label: Rét (dưới 12°C)
+      range_c: [null, 12]
+      keywords: [chống rét, giá rét, rét đậm, lông vũ]
+    - key: cold
+      label: Lạnh (12–18°C)
+      range_c: [12, 18]
+      keywords: [mùa đông, đồ đông, áo đông, giữ ấm, chống lạnh, siêu ấm, ấm áp, winter]
+    - key: cool
+      label: Mát (18–24°C)
+      range_c: [18, 24]
+      keywords: [thu đông, mùa thu, se lạnh, đồ thu, autumn, fall]
+    - key: warm
+      label: Ấm (24–30°C)
+      range_c: [24, 30]
+      keywords: [xuân hè, mùa xuân, xuân thu, spring]
+    - key: hot
+      label: Nóng (trên 30°C)
+      range_c: [30, null]
+      keywords: [mùa hè, hè, đồ hè, chống nắng, summer, mát mẻ]
+  flags:
+    - key: rain
+      label: Đi mưa
+      keywords: [chống nước, trượt nước, kháng nước, chống thấm, nhanh khô, quick dry, vải dù, áo gió, quần gió]
+
+age_band:
+  required: true
+  min: 1
+  max: 2
+  # Inferred (model age in listing imagery, brand positioning, style), never shown to users. Not tagged yet.
+  values:
+    - key: "16-22"
+      label: 16–22
+    - key: "23-29"
+      label: 23–29
+    - key: "30-39"
+      label: 30–39
+    - key: "40+"
+      label: 40+
+
+gender:
+  required: true
+  max: 1
+  # "việt nam", "miền nam" are places, not men: src/classify.ts drops them before counting.
+  values:
+    - key: women
+      label: Nữ
+      keywords: [nữ, women, woman, girl, girls, cô gái, phụ nữ, nàng, ladies]
+      en: womenswear, clothing for women
+    - key: men
+      label: Nam
+      keywords: [nam, men, man, boy, boys, đàn ông, quý ông, mens]
+      en: menswear, clothing for men
+    - key: unisex
+      label: Unisex
+      keywords: [unisex, nam nữ, nữ nam, nam và nữ, nam & nữ, cặp đôi, đồ đôi, couple]
+
+# Where and when the garment is worn. A product gets 1–5, each with a score (src/profile.ts): the title's words, the
+# garment type (reference/garment_types.yaml `occasions`), the marketplace's category and specs, and the photo all vote.
+occasion:
+  required: true
+  min: 1
+  max: 5
+  values:
+    # Thường ngày
+    - key: daily
+      label: Hằng ngày
+      keywords: [hằng ngày, hàng ngày, thường ngày, mặc thường ngày, everyday, daily]
+      en: casual everyday clothing
+    - key: hangout
+      label: Đi chơi, dạo phố
+      keywords: [đi chơi, dạo phố, đi phố, xuống phố, đi mall, đi dạo, hangout, đi chơi tết]
+      en: a casual outfit for hanging out with friends in the city
+    - key: school
+      label: Đi học
+      keywords: [đi học, học sinh, sinh viên, school, đến trường]
+      en: a neat casual outfit for a student going to class
+      image: 0.2
+    - key: cafe
+      label: Cà phê, brunch
+      # Not "cafe" alone: S.Cafe and "sợi cà phê" are fabrics.
+      keywords: [đi cafe, đi cà phê, quán cafe, quán cà phê, brunch, coffee date, cafe sáng]
+      en: a stylish casual outfit for a cafe or brunch
+      image: 0.3
+    - key: photo
+      label: Chụp ảnh, sống ảo
+      keywords: [chụp ảnh, chụp hình, sống ảo, lên hình, check in, check-in, lên ảnh]
+      en: a photogenic eye-catching outfit for taking photos
+      image: 0.3
+    - key: home
+      label: Mặc nhà
+      keywords: [mặc nhà, ở nhà, đồ bộ ở nhà, homewear, loungewear]
+      en: comfortable loungewear to wear at home
+      image: 0.3
+    # Công việc
+    - key: work
+      label: Công sở
+      keywords: [công sở, văn phòng, đi làm, office, nơi làm việc, công việc]
+      en: smart clothing to wear to the office
+    - key: business
+      label: Phỏng vấn, gặp đối tác
+      keywords: [phỏng vấn, gặp đối tác, đối tác, thuyết trình, hội họp, đi họp, business, doanh nhân, lịch lãm]
+      en: a formal business outfit for a job interview or an important meeting
+      image: 0.3
+    # Hẹn hò, gặp gỡ
+    - key: date
+      label: Hẹn hò
+      keywords: [hẹn hò, date, đi date, valentine, lãng mạn]
+      en: a pretty outfit for a romantic date
+    - key: family
+      label: Gặp gia đình, về quê
+      keywords: [ra mắt, gặp gia đình, về quê, thăm nhà, gặp bố mẹ, gặp phụ huynh, họp mặt]
+      en: a modest neat outfit for meeting the family
+      image: 0.15
+    # Tiệc, sự kiện
+    - key: party
+      label: Tiệc, đi bar
+      keywords: [dự tiệc, đi tiệc, tiệc, party, đi bar, bar, club, quẩy, sinh nhật, tiệc tùng]
+      en: a glamorous outfit for a party or a night out
+    - key: wedding
+      label: Đi đám cưới
+      keywords: [đám cưới, đi ăn cưới, ăn cưới, dự cưới, phù dâu, phù rể, wedding]
+      en: an elegant outfit for a wedding guest
+      image: 0.3
+    - key: gala
+      label: Sự kiện, dạ hội
+      keywords: [sự kiện, dạ hội, gala, event, trang trọng, lễ phục, prom, dạ tiệc]
+      en: an elegant formal evening outfit for a gala
+      image: 0.3
+    - key: graduation
+      label: Kỷ yếu, tốt nghiệp
+      keywords: [kỷ yếu, tốt nghiệp, lễ tốt nghiệp, graduation, chụp kỷ yếu]
+      en: a neat uniform-like outfit for a graduation ceremony
+      image: 0.15
+    - key: concert
+      label: Concert, lễ hội âm nhạc
+      keywords: [concert, đi concert, festival, lễ hội âm nhạc, xem ca nhạc, fan meeting, đi bão, đi quẩy]
+      en: a trendy bold outfit for a music festival
+      image: 0.3
+    # Lễ, Tết
+    - key: tet
+      label: Tết, du xuân
+      keywords: [tết, du xuân, năm mới, chụp tết, đồ tết, áo tết, new year]
+      en: a festive traditional outfit for lunar new year
+      image: 0.15
+    - key: noel
+      label: Giáng sinh
+      keywords: [noel, giáng sinh, christmas, xmas]
+      en: a festive red christmas outfit
+      image: 0.15
+    - key: temple
+      label: Đi chùa, đi lễ
+      keywords: [đi chùa, đi lễ, lễ chùa, đi nhà thờ, lễ phật, kín đáo]
+      en: a modest simple outfit for visiting a temple
+      image: 0.15
+    # Đi xa, ngoài trời
+    - key: travel
+      label: Du lịch
+      keywords: [du lịch, travel, vacation, đi chơi xa, phượt, nghỉ dưỡng, resort, đi xa]
+      en: comfortable clothing for travelling
+    - key: beach
+      label: Đi biển
+      keywords: [đi biển, biển, bãi biển, beach, hawaii, summer vibe, đảo]
+      en: clothing for the beach or a summer vacation
+    - key: outdoor
+      label: Dã ngoại, cắm trại
+      keywords: [dã ngoại, cắm trại, picnic, camping, glamping, outdoor, ngoài trời]
+      en: practical outdoor clothing for camping or a picnic
+      image: 0.3
+    - key: hiking
+      label: Leo núi, trekking
+      keywords: [leo núi, trekking, hiking, trek, săn mây, đi rừng]
+      en: hiking clothing for mountain trekking
+      image: 0.3
+    # Thể thao
+    - key: gym
+      label: Tập gym
+      keywords: [tập gym, gym, phòng tập, workout, tập luyện, fitness, thể hình]
+      en: workout clothing for the gym
+    - key: running
+      label: Chạy bộ
+      keywords: [chạy bộ, running, marathon, jogging, runner, chạy địa hình]
+      en: running clothing
+    - key: yoga
+      label: Yoga, pilates
+      keywords: [yoga, pilates, aerobic, zumba, tập nhảy, dance]
+      en: yoga clothing
+    - key: court
+      label: Tennis, pickleball, cầu lông
+      keywords: [tennis, pickleball, cầu lông, bóng bàn, bóng chuyền, badminton]
+      en: a sporty outfit for tennis or pickleball
+    - key: football
+      label: Đá bóng, bóng rổ
+      keywords: [đá bóng, bóng đá, bóng rổ, đá banh, futsal, football, basketball, jersey]
+      en: a football jersey and sports shorts
+    - key: golf
+      label: Golf
+      keywords: [golf, đánh golf]
+      en: a polo shirt and trousers for playing golf
+      image: 0.3
+
+# The look. A product gets up to 5, each with a score, by the same votes as occasions.
+style:
+  required: false
+  max: 5
+  values:
+    - key: basic
+      label: Basic
+      keywords: [basic, cơ bản, essential, essentials]
+      en: a plain basic everyday essential garment
+    - key: minimal
+      label: Tối giản
+      keywords: [tối giản, minimal, minimalism, minimalist, đơn giản]
+      en: a minimalist clean simple garment
+    - key: elegant
+      label: Thanh lịch, sang trọng
+      keywords: [thanh lịch, sang trọng, trang nhã, quý phái, lịch sự, elegant, cao cấp sang]
+      en: elegant sophisticated clothing
+    - key: old_money
+      label: Old money, sang thầm
+      keywords: [old money, oldmoney, quiet luxury, sang thầm]
+      en: old money quiet luxury classic clothing
+    - key: korean
+      label: Hàn Quốc
+      keywords: [hàn quốc, ulzzang, korean, kiểu hàn, phong cách hàn, korea]
+      en: korean fashion style clothing
+    - key: japanese
+      label: Nhật Bản, city boy
+      keywords: [nhật bản, kiểu nhật, phong cách nhật, japan, city boy, cityboy, harajuku]
+      en: japanese city boy style loose layered clothing
+    - key: douyin
+      label: Style Trung Quốc, Douyin
+      keywords: [douyin, trung hoa, sườn xám, cổ tàu, style trung quốc, phong cách trung quốc]
+      en: trendy chinese douyin style clothing
+      image: 0.3
+    - key: french
+      label: Kiểu Pháp
+      keywords: [kiểu pháp, phong cách pháp, french, parisian]
+      en: french chic parisian style clothing
+      image: 0.3
+    - key: feminine
+      label: Nữ tính, tiểu thư
+      keywords: [tiểu thư, nữ tính, bánh bèo, điệu đà, công chúa, dịu dàng, thướt tha]
+      en: romantic feminine style clothing with ruffles or lace
+    - key: cute
+      label: Dễ thương
+      keywords: [dễ thương, cute, kawaii, hoạt hình, đáng yêu, gấu]
+      en: cute playful clothing with cartoon prints
+    - key: alluring
+      label: Sexy, quyến rũ
+      keywords: [quyến rũ, sexy, gợi cảm, hở lưng, khoét eo, xẻ tà, cut out, cutout, xẻ đùi]
+      en: alluring bodycon clothing that shows some skin
+    - key: streetwear
+      label: Streetwear
+      keywords: [streetwear, street style, streetstyle, đường phố, hiphop, hip hop, skater, swag]
+      en: streetwear urban oversized style clothing
+    - key: edgy
+      label: Cá tính, ngầu
+      keywords: [cá tính, ngầu, chất chơi, bụi bặm, punk, rock, grunge, nổi loạn, gothic]
+      en: edgy grunge rock style clothing
+    - key: y2k
+      label: Y2K
+      keywords: [y2k, 2000s]
+      en: y2k trendy colorful early 2000s style clothing
+    - key: vintage
+      label: Vintage, cổ điển
+      keywords: [vintage, retro, cổ điển, hoài cổ, 90s, thập niên]
+      en: vintage retro style clothing
+    - key: preppy
+      label: Preppy, học đường
+      keywords: [preppy, học đường, nữ sinh, school girl, schoolgirl]
+      en: preppy collegiate style clothing
+    - key: boho
+      label: Boho
+      keywords: [boho, bohemian, du mục, thổ cẩm]
+      en: bohemian boho style clothing
+    - key: athleisure
+      label: Thể thao năng động
+      keywords: [thể thao, năng động, sporty, athleisure, active]
+      en: sporty athletic style clothing
+    - key: techwear
+      label: Gorpcore, dã ngoại
+      keywords: [techwear, gorpcore, utility, chiến thuật, tactical]
+      en: technical outdoor utility clothing with many pockets
+      image: 0.3
+    - key: traditional
+      label: Áo dài, cách tân
+      keywords: [áo dài, bà ba, cách tân, truyền thống, gấm, áo yếm]
+      en: traditional vietnamese ao dai inspired clothing
+      image: 0.3
+    - key: couple
+      label: Đồ đôi
+      keywords: [cặp đôi, đồ đôi, áo đôi, couple]
+      en: matching couple clothing
+      image: 0
+
+# Tagged at the garment level, not the listing level (§2): a listing with a dress and a cardigan is two products.
+# Order matters for title matching: the first slot whose keywords match wins, so outerwear comes before top.
+slot:
+  required: true
+  max: 1
+  values:
+    - key: outerwear
+      label: Outerwear
+      # The requirements' lop_ngoai (30/11 §5): a layer worn over a top. Sweaters, hoodies and sweatshirts are tops
+      # (roi_tren): worn on their own, in the top's frame.
+      keywords:
+        [
+          áo khoác,
+          cardigan,
+          áo cardigan,
+          blazer,
+          áo blazer,
+          măng tô,
+          áo măng tô,
+          áo vest,
+          áo gió,
+          áo phao,
+          áo dù,
+          bomber,
+          áo bomber,
+          jacket,
+          áo jacket,
+        ]
+    - key: dress
+      label: Dress / One-piece
+      keywords: [váy, đầm, dress, jumpsuit, yếm, áo dài]
+    - key: bottom
+      label: Bottom
+      keywords: [quần, chân váy, jogger, legging, culottes, short]
+    - key: top
+      label: Top
+      keywords: [áo, polo, croptop, babydoll, tank top, sơ mi]
+    - key: shoes
+      label: Shoes
+      keywords: [giày, dép, sandal, sneaker, boot, bốt, guốc, cao gót, loafer, giầy]
+    - key: bag
+      label: Bag
+      keywords: [túi, balo, ba lô, ví, bag, clutch, tote]
+    - key: accessory
+      label: Accessory
+      keywords:
+        [
+          mũ,
+          nón,
+          kính mắt,
+          thắt lưng,
+          dây nịt,
+          khăn,
+          vòng cổ,
+          khuyên tai,
+          bông tai,
+          nhẫn,
+          lắc tay,
+          kẹp tóc,
+          cài tóc,
+          đồng hồ,
+          tất,
+        ]
+    # A matching top and bottom sold together (the app's "Sets" tab). Found by bundle_keywords and src/classify.ts,
+    # not by slot keywords.
+    - key: set
+      label: Set (top + bottom sold together)
+
+# A listing whose title names a set (a matching top and bottom sold together): slot `set`. "combo" is not one: it is
+# usually several of the same garment (src/classify.ts isPack).
+bundle_keywords: [set, sét, set bộ, đồ bộ, bộ đồ, bộ quần áo, bộ thể thao, co-ord, coord, 2 món, 2 mảnh]

@@ -1,0 +1,9 @@
+{
+  "name": "@clogo-crawler/extension",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension (Manifest V3), loaded unpacked: no build step. Its fixed ID (from manifest.json `key`) is the one the agent's bridge accepts: iffgdeohohjfbdngcobdahobcigmoflf.",
+  "scripts": {
+    "typecheck": "echo 'plain JavaScript, no typecheck'"
+  }
+}

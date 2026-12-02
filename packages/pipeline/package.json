@@ -1,0 +1,22 @@
+{
+  "name": "@clogo-crawler/pipeline",
+  "private": true,
+  "type": "module",
+  "description": "What the agent's tasks actually do: read TikTok pages, judge them by the rules, cut out and embed the pictures, redraw them, make the try-on pictures. ./page is light (every crawling machine); ./pictures loads the models and calls ChatGPT and Claude (the machine that draws).",
+  "exports": {
+    "./page": "./src/page.ts",
+    "./pictures": "./src/pictures.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "sharp": "0.35.5",
+    "yaml": "2.8.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5"
+  }
+}
