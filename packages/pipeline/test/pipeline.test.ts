@@ -25,6 +25,7 @@ import {
   worstMiss,
 } from '../src/stages/render.ts';
 import { checkRules } from '../src/stages/rules.ts';
+import { STYLE_SCHEMA, stylePrompt } from '../src/stages/style.ts';
 import { cropCells, groupsFor, kindOf, layoutFor, variantsToDraw } from '../src/stages/variants.ts';
 import { keysOf } from '../src/taxonomy.ts';
 import { Category, type Product } from '../src/types.ts';
@@ -358,6 +359,20 @@ describe('render', () => {
       true,
     );
     assert.deepEqual(REVIEW_SCHEMA.properties.problems.items.required, ['severity', 'text']);
+  });
+});
+
+describe('chấm gu', () => {
+  it('Claude xem ảnh shop, chấm đẹp / hợp app / trend theo file xu hướng; mọi câu trả lời có đủ điểm và lý do', () => {
+    const p = stylePrompt(
+      { title: 'Váy dạ tweed dài tay', price: 516369, category: 'dress', gender: 'women', trends: '- Tweed đang lên' },
+      3,
+    );
+    assert.match(p, /\.\/photo-1\.jpg to \.\/photo-3\.jpg/);
+    assert.match(p, /Product: Váy dạ tweed dài tay/);
+    assert.match(p, /516\.369đ/);
+    assert.match(p, /- Tweed đang lên$/);
+    assert.deepEqual(STYLE_SCHEMA.required, ['looks', 'fit', 'trend', 'functional', 'why']);
   });
 });
 
