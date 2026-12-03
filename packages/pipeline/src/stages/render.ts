@@ -21,8 +21,9 @@ import { gap, type Look, look, rgbHex } from '../ml/fidelity.ts';
 import { readText, textOnFabric } from '../ml/ocr.ts';
 import { backgroundFor, isPlain, mainColour, recolor, recolorable } from '../ml/recolor.ts';
 import { backgroundMask, cutout, type Segmenter, writeCutout } from '../ml/segment.ts';
+import { isWhiteGarment, withShadow } from '../ml/shadow.ts';
 import type { Siglip } from '../ml/siglip.ts';
-import { cutQuality } from '../ml/tryon.ts';
+import { type Cut, cutPieces, cutQuality } from '../ml/tryon.ts';
 import type { Category, Entry } from '../types.ts';
 import { dot } from '../util.ts';
 import type { ImagesData, Photo } from './images.ts';
@@ -135,10 +136,77 @@ export type RenderOut = {
   tokens: number;
 };
 
-// A drawing is shown as drawn, on its own background: trimmed to the garment and its shadow, set on a card of the
-// background's colour (the border's median, so no box shows around the garment). Returns that colour.
+// The card the app shows: the drawing's garment cut out (as the try-on pictures are, contact shadow and all left
+// behind) on white. The drawing's own background is far from the garment so the cut is clean (backgroundFor), and
+// looked dull on the card (grey behind a mint shirt, 04/12); a white or near-white garment gets a shadow hugging its
+// outline instead, so it does not melt into the card. A drawing whose background is not plain cannot be cut cleanly
+// and keeps its own background, as drawn. Returns the card's colour.
 export async function composeDrawing(raw: string, out: string): Promise<string> {
   const { w, h, fill } = RENDER.canvas;
+  const cut = await cutPieces(raw);
+  const card =
+    cut.plain >= RENDER.card.minPlain && cut.pieces.length
+      ? await onWhite(cut, Math.round(w * fill), Math.round(h * fill))
+      : null;
+  const { png, bg } = card
+    ? { png: card.png, bg: RENDER.card.bg }
+    : await asDrawn(raw, Math.round(w * fill), Math.round(h * fill));
+  const composed = sharp({ create: { width: w, height: h, channels: 3, background: bg } })
+    .composite([{ input: png, gravity: 'centre' }])
+    .png();
+  const flat = await composed.toBuffer();
+  await sharp(flat).webp({ quality: 82 }).toFile(out);
+  await sharp(flat)
+    .jpeg({ quality: 90 })
+    .toFile(out.replace(/\.webp$/, '.jpg'));
+  return bg;
+}
+
+// The garment's pieces on transparent, cropped and fitted inside fw×fh, with the hugging shadow when it is white.
+async function onWhite(cut: Cut, fw: number, fh: number): Promise<{ png: Buffer }> {
+  const { w, h } = cut;
+  const keep = new Uint8Array(w * h);
+  for (const p of cut.pieces) for (let i = 0; i < w * h; i++) if (p.mask[i]) keep[i] = 1;
+  // One pixel in from the edge: the drawing's anti-aliased rim is half background, a grey fringe on white.
+  const inner = new Uint8Array(w * h);
+  let [x0, y0, x1, y1] = [w, h, -1, -1];
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (!keep[i] || x === 0 || y === 0 || x === w - 1 || y === h - 1) continue;
+      if (!keep[i - 1] || !keep[i + 1] || !keep[i - w] || !keep[i + w]) continue;
+      inner[i] = 1;
+      x0 = Math.min(x0, x);
+      y0 = Math.min(y0, y);
+      x1 = Math.max(x1, x);
+      y1 = Math.max(y1, y);
+    }
+  const rgba = Buffer.alloc(w * h * 4, 0);
+  for (let i = 0; i < w * h; i++) {
+    if (!inner[i]) continue;
+    cut.rgb.copy(rgba, i * 4, i * 3, i * 3 + 3);
+    rgba[i * 4 + 3] = 255;
+  }
+  const garment = await sharp(rgba, { raw: { width: w, height: h, channels: 4 } })
+    .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
+    .resize(fw, fh, { fit: 'inside', kernel: 'lanczos3' })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const gw = garment.info.width;
+  const gh = garment.info.height;
+  // A soft edge instead of the mask's stair steps.
+  const alpha = await sharp(garment.data).extractChannel(3).blur(0.6).raw().toBuffer();
+  const rgb = await sharp(garment.data).removeAlpha().raw().toBuffer();
+  const soft = await sharp(rgb, { raw: { width: gw, height: gh, channels: 3 } })
+    .joinChannel(alpha, { raw: { width: gw, height: gh, channels: 1 } })
+    .png()
+    .toBuffer();
+  return { png: isWhiteGarment(rgba, w * h) ? await withShadow(soft, RENDER.card.shadowPad) : soft };
+}
+
+// A drawing that cannot be cut, as drawn: trimmed to the garment and its shadow on its own background (the border's
+// median, so no box shows around the garment).
+async function asDrawn(raw: string, fw: number, fh: number) {
   const { data, info } = await sharp(raw)
     .flatten({ background: RENDER.canvas.bg })
     .removeAlpha()
@@ -158,18 +226,7 @@ export async function composeDrawing(raw: string, out: string): Promise<string> 
     .trim({ background: bg, threshold: 12 })
     .png()
     .toBuffer();
-  const fitted = await sharp(trimmed)
-    .resize(Math.round(w * fill), Math.round(h * fill), { fit: 'inside', kernel: 'lanczos3' })
-    .toBuffer();
-  const card = sharp({ create: { width: w, height: h, channels: 3, background: bg } }).composite([
-    { input: fitted, gravity: 'centre' },
-  ]);
-  await card.clone().webp({ quality: 82 }).toFile(out);
-  await card
-    .clone()
-    .jpeg({ quality: 90 })
-    .toFile(out.replace(/\.webp$/, '.jpg'));
-  return bg;
+  return { png: await sharp(trimmed).resize(fw, fh, { fit: 'inside', kernel: 'lanczos3' }).png().toBuffer(), bg };
 }
 
 // The drawing's garment as a cutout, to measure it. Its background is plain, so it is separated by colour (crisp

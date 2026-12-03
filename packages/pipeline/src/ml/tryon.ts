@@ -2,10 +2,12 @@
 // so the garment comes out by colour, crisply; this removes the drawing's contact shadow, splits a set into its
 // pieces, finds where each piece meets the next (neck, waistband, hem) and sets it at TRYON.pxPerCm in its frame.
 // The shop's photos are never used: the app shows no shop photos.
+import { writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { TRYON } from '../config.ts';
 import { deltaE, type Lab, toLab } from './fidelity.ts';
 import { backgroundMask } from './segment.ts';
+import { isWhiteGarment, withShadow } from './shadow.ts';
 
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 export type Piece = { mask: Uint8Array; box: Box; area: number };
@@ -176,6 +178,8 @@ export type Placed = {
   waistY: number | null;
   hemY: number;
   bbox: Box;
+  // A white garment's picture has a shadow hugging it (ml/shadow.ts), so it shows on the app's white card.
+  shadow: boolean;
   problems: string[];
 };
 
@@ -238,10 +242,14 @@ export async function placePiece(
     })
     .png()
     .toBuffer();
-  await sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  const placed = await sharp({
+    create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  })
     .composite([{ input: vis, left: Math.max(0, left), top: Math.max(0, top) }])
     .png()
-    .toFile(out);
+    .toBuffer();
+  const shadow = isWhiteGarment(rgba, bw * bh);
+  writeFileSync(out, shadow ? await withShadow(placed, 0) : placed);
   const y = (v: number) => Math.round(top + (v - p.box.y0) * scale);
   return {
     pxPerCm: TRYON.pxPerCm,
@@ -257,6 +265,7 @@ export async function placePiece(
       x1: Math.min(W, left + sw) - 1,
       y1: Math.min(H, top + sh) - 1,
     },
+    shadow,
     problems,
   };
 }

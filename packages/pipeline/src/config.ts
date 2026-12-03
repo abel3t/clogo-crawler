@@ -126,6 +126,23 @@ export const RENDER = {
   promptVersion: 'render-v4', // style D flat lay; colour variants recoloured here or drawn several to an image
   model: 'codex-image',
   canvas: { w: 960, h: 1280, bg: '#F7F7F8', fill: 0.85 }, // bg: only where a drawing gives none
+  // The card the app shows (composeDrawing): the garment cut out on white, when its drawing's background is this
+  // plain (cutPieces' share of the border). A garment whose median lightness is at least `whiteL` and chroma at most
+  // `whiteChroma` (white, cream, ivory) gets a shadow hugging its outline, from tight to soft, below it.
+  card: {
+    bg: '#ffffff',
+    minPlain: 0.9,
+    whiteL: 86,
+    whiteChroma: 10,
+    shadowRgb: { r: 40, g: 40, b: 48 },
+    shadowPad: 40,
+    // A thin contour all round (the sides of a white sleeve vanished with only a drop shadow, 04/12), then a soft
+    // drop below.
+    shadows: [
+      { blur: 1.2, dy: 0, opacity: 0.4 },
+      { blur: 7, dy: 5, opacity: 0.2 },
+    ],
+  },
   refSize: 1024, // px of the source photo sent to the model
   // The source photo must face the camera: its cutout's outline at least this symmetric (a garment turned sideways
   // or half hidden by an arm scores lower).

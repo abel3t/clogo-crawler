@@ -499,7 +499,7 @@ describe('colour variants', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it('ảnh vẽ giữ nền của nó; ô lưới bị đè ra mép thì bỏ', async () => {
+  it('ảnh hiện lên nền trắng; ô lưới bị đè ra mép thì bỏ', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'cells-'));
     const W = 400;
     const H = 600;
@@ -521,10 +521,42 @@ describe('colour variants', () => {
       ['ok', 'ok', null, null],
     );
     const bg = await composeDrawing(got[0] as string, join(dir, 'card.webp'));
-    assert.equal(bg, '#e8e8e8');
+    assert.equal(bg, '#ffffff');
     const meta = await sharp(join(dir, 'card.jpg')).metadata();
     assert.deepEqual([meta.width, meta.height], [960, 1280]);
     rmSync(dir, { recursive: true, force: true });
+  });
+
+  // A garment of `rgb` on a plain grey drawing, set on the card; the card's pixels just outside its left edge and
+  // under its hem, as lightness.
+  const besideGarment = async (rgb: number[], drawingBg = 0x70) => {
+    const dir = mkdtempSync(join(tmpdir(), 'card-'));
+    const W = 300;
+    const H = 400;
+    const px = Buffer.alloc(W * H * 3, drawingBg);
+    for (let y = 50; y < 350; y++) for (let x = 60; x < 240; x++) px.set(rgb, (y * W + x) * 3);
+    const raw = join(dir, 'drawing.png');
+    await sharp(px, { raw: { width: W, height: H, channels: 3 } })
+      .png()
+      .toFile(raw);
+    const bg = await composeDrawing(raw, join(dir, 'card.webp'));
+    const { data, info } = await sharp(join(dir, 'card.jpg')).raw().toBuffer({ resolveWithObject: true });
+    const at = (x: number, y: number) => data[(y * info.width + x) * 3] as number;
+    // The garment fills 85% of the card's height, centred: 1088 px of 1280, so its left edge at 480 - 1088*0.3.
+    const half = Math.round((1088 * 180) / 300 / 2);
+    const out = { bg, side: at(480 - half - 2, 640), far: at(40, 640), hem: at(480, 640 + 544 + 3) };
+    rmSync(dir, { recursive: true, force: true });
+    return out;
+  };
+
+  it('áo trắng có bóng ôm sát viền trên nền trắng; áo màu khác thì không', async () => {
+    const white = await besideGarment([0xfb, 0xfb, 0xfa]);
+    assert.equal(white.bg, '#ffffff');
+    assert.ok(white.far >= 250, `xa áo vẫn trắng (${white.far})`);
+    assert.ok(white.side < 245, `sát mép áo có bóng (${white.side})`);
+    assert.ok(white.hem < white.side + 10, `dưới gấu áo có bóng (${white.hem})`);
+    const navy = await besideGarment([30, 40, 90], 0xe0);
+    assert.ok(navy.side >= 248, `áo màu không có bóng (${navy.side})`);
   });
 });
 
@@ -649,6 +681,7 @@ describe('try-on pictures', () => {
     assert.equal(top.hemY, 639);
     assert.equal((top.bbox.x0 + top.bbox.x1 + 1) / 2, 320, 'cổ áo ở giữa khung');
     assert.deepEqual(top.problems, []);
+    assert.equal(top.shadow, false, 'áo màu không có bóng');
     const bottom = await placePiece(
       cut,
       cut.pieces[1] as (typeof cut.pieces)[number],
@@ -671,6 +704,35 @@ describe('try-on pictures', () => {
       join(dir, 'long.png'),
     );
     assert.ok(tooLong.problems.includes('over_frame_height'));
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('áo trắng: ảnh try-on có bóng ôm viền, trong khung, không đổi số đo', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tryon-'));
+    const W = 300;
+    const H = 450;
+    const px = Buffer.alloc(W * H * 3, 0x60);
+    for (let y = 40; y < 140; y++) for (let x = 100; x < 200; x++) px.set([0xfa, 0xfa, 0xf9], (y * W + x) * 3);
+    const f = join(dir, 'white.png');
+    await sharp(px, { raw: { width: W, height: H, channels: 3 } })
+      .png()
+      .toFile(f);
+    const cut = await cutPieces(f);
+    const top = await placePiece(
+      cut,
+      cut.pieces[0] as (typeof cut.pieces)[number],
+      'top',
+      'women',
+      60,
+      join(dir, 't.png'),
+    );
+    assert.equal(top.shadow, true);
+    assert.equal(top.bbox.y1, 639, 'gấu vẫn sát đáy khung');
+    const { data, info } = await sharp(join(dir, 't.png')).raw().toBuffer({ resolveWithObject: true });
+    assert.deepEqual([info.width, info.height, info.channels], [640, 640, 4]);
+    const alphaAt = (x: number, y: number) => data[(y * 640 + x) * 4 + 3] as number;
+    assert.ok(alphaAt(top.bbox.x0 - 2, 400) > 0, 'sát mép áo có bóng');
+    assert.equal(alphaAt(10, 10), 0, 'xa áo vẫn trong suốt');
     rmSync(dir, { recursive: true, force: true });
   });
 
