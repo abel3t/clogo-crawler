@@ -756,6 +756,12 @@ describe('try-on pictures', () => {
     assert.equal(defaultLength('Chân váy midi xếp ly', 'bottom', 'women'), 75);
     assert.equal(defaultLength('Quần short nam thể thao', 'bottom', 'men'), 45);
     assert.equal(defaultLength('Quần ống rộng nữ', 'bottom', 'women'), 95);
+    // A set: the shirt's rule is the top's only; its trousers are trousers.
+    const set = 'Bộ đũi xước áo cộc quần dài Nam (VẢI KHÔNG DÀY)Menswear Sơ Mi';
+    assert.equal(defaultLength(set, 'top', 'men'), 75);
+    assert.equal(defaultLength(set, 'bottom', 'men'), 100);
+    assert.equal(defaultLength('Set blazer chân váy ngắn', 'bottom', 'women'), 40);
+    assert.equal(defaultLength('Set croptop quần short', 'bottom', 'women'), 35);
     assert.equal(defaultLength('Áo dài cách tân nam', 'dress', 'men'), 105);
     assert.equal(defaultLength('Áo croptop nữ', 'top', 'women'), 42);
   });

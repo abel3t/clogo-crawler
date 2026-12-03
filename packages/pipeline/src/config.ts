@@ -198,11 +198,13 @@ export const TRYON = {
   // Garment length in cm (size M) when the size chart gives none: the requirements' starting values, to be tuned
   // from real size charts after the first crawl. First match on the title wins.
   defaultLengths: [
-    { re: /croptop|crop top|áo lửng/i, women: 42, men: 55 },
-    { re: /áo dài/i, women: 125, men: 105 },
+    // A rule naming a top only reaches a set's top: the trousers of a "bộ sơ mi quần dài" took the shirt's 75 cm
+    // and stood a quarter too short under it (04/12).
+    { re: /croptop|crop top|áo lửng/i, slot: 'top', women: 42, men: 55 },
+    { re: /áo dài/i, slot: 'top|dress', women: 125, men: 105 },
     { re: /măng tô|khoác dạ dài|dáng dài/i, slot: 'outerwear', women: 95, men: 100 },
-    { re: /blazer|vest/i, women: 68, men: 74 },
-    { re: /sơ mi|somi/i, women: 68, men: 75 },
+    { re: /blazer|vest/i, slot: 'top|outerwear', women: 68, men: 74 },
+    { re: /sơ mi|somi/i, slot: 'top|outerwear', women: 68, men: 75 },
     { re: /áo len|hoodie|sweater|nỉ|cardigan/i, slot: 'top|outerwear', women: 56, men: 70 },
     { re: /chân váy.*(maxi|dài)|maxi/i, slot: 'bottom', women: 90, men: 90 },
     { re: /chân váy.*(midi)/i, slot: 'bottom', women: 75, men: 75 },
