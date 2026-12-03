@@ -3,7 +3,7 @@ export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 // The FILES bucket, as much of R2 as the hub uses.
 export type FileBucket = {
-  get(key: string): Promise<{ body: ReadableStream; httpMetadata?: { contentType?: string } } | null>;
+  get(key: string): Promise<{ body: ReadableStream; size?: number; httpMetadata?: { contentType?: string } } | null>;
   put(
     key: string,
     value: ReadableStream | ArrayBuffer,

@@ -8,7 +8,8 @@
     "build": "vite build",
     "tauri": "tauri",
     "typecheck": "tsc -p .",
-    "build:mac": "CI=true CARGO_TARGET_DIR=\"$PWD/src-tauri/target/dist\" tauri build --target aarch64-apple-darwin"
+    "build:mac": "CI=true CARGO_TARGET_DIR=\"$PWD/src-tauri/target/dist\" tauri build --target aarch64-apple-darwin",
+    "release:mac": "node scripts/release.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",

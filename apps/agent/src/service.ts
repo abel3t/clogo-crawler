@@ -87,6 +87,8 @@ let startedAt: number | null = null;
 // Why the agent stopped on its own (the hub no longer knows this machine, or wants a newer agent), until it starts
 // again or connects again.
 let stopNote: string | null = null;
+// The hub refused this agent as too old (PROTOCOL_OLD): the app updates itself, then takes work again.
+let needsUpdate = false;
 let checks: { at: number; list: Capability[]; tools: Tools } | null = null;
 const recheck = () => {
   const tools = checkTools();
@@ -152,6 +154,7 @@ function state() {
     hubs: HUBS,
     defaultHub: HUBS[DEFAULT_HUB],
     stopNote,
+    needsUpdate,
     extension: {
       id: EXTENSION_ID,
       shipped: SHIPPED,
@@ -254,8 +257,9 @@ async function startRunner() {
         config = saveConfig({ keepRunning: false });
         stopNote = `Hub ${hub} không còn nhận ra máy này (máy bị thu hồi, hoặc hub đã làm lại từ đầu): kết nối lại ở bước 1.`;
       } else if (err.code === 'PROTOCOL_OLD') {
-        config = saveConfig({ keepRunning: false });
-        stopNote = 'Hub cần bản agent mới hơn: cập nhật app rồi mở lại.';
+        // keepRunning stays: the app updates itself (it looks at once) and takes work again on the new version.
+        needsUpdate = true;
+        stopNote = 'Hub cần bản agent mới hơn: app đang tự cập nhật, xong sẽ nhận việc lại.';
       }
     })
     .finally(() => {
@@ -330,6 +334,12 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       case 'GET /ui/logs': {
         const after = Number(url.searchParams.get('after') ?? 0);
         return send(200, { lines: logs.filter((l) => l.seq > after) });
+      }
+      // Where the app looks for its own updates (src-tauri update_check): the hub this machine is connected to, with
+      // its token (the hub hands releases to connected agents only). Null: not connected yet.
+      case 'GET /ui/update/source': {
+        const saved = config.hub ? loadToken(config.hub) : null;
+        return send(200, config.hub && saved ? { hub: config.hub, token: saved.token } : null);
       }
       case 'POST /ui/connect':
         await connect(String(body.hub ?? ''), String(body.name ?? config.name), String(body.key ?? '').trim());

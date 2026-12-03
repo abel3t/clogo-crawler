@@ -26,6 +26,8 @@ import { listExportUseCase } from '#/features/export/usecases/list-export.ts';
 import { takeExportUseCase } from '#/features/export/usecases/take-export.ts';
 import { readFileUseCase } from '#/features/files/usecases/read-file.ts';
 import { writeFileUseCase } from '#/features/files/usecases/write-file.ts';
+import { getLatestReleaseUseCase } from '#/features/releases/usecases/get-latest-release.ts';
+import { readReleaseFileUseCase } from '#/features/releases/usecases/read-release-file.ts';
 import type { WriteBudget } from '#/features/usage/schema.ts';
 import { refreshUsageUseCase } from '#/features/usage/usecases/refresh-usage.ts';
 import type { Drop } from '#/features/work/retention.ts';
@@ -177,6 +179,19 @@ app.post('/export/taken', requireBackend, validate('json', ExportTakenRequest), 
 app.post('/agent/connect', openLimit, validate('json', ConnectRequest), async (c) =>
   c.json(await connectAgentUseCase(dbOf(c.env), c.get('json'), c.env.HUB_KEY)),
 );
+
+// The desktop app updating itself (Tauri updater): the newest release, and its files. Connected agents only.
+app.get('/agent/app/latest', requireAgent, async (c) => {
+  const latest = await getLatestReleaseUseCase(c.env.FILES, new URL(c.req.url).origin);
+  return latest ? c.json(latest) : c.body(null, 204);
+});
+
+app.get('/agent/app/files/:name', requireAgent, async (c) => {
+  const file = await readReleaseFileUseCase(c.env.FILES, c.req.param('name'));
+  const headers: Record<string, string> = { 'content-type': file.contentType };
+  if (file.size !== null) headers['content-length'] = String(file.size);
+  return new Response(file.body, { headers });
+});
 
 app.post('/pool/lease', requireAgent, validate('json', LeaseRequest), async (c) =>
   c.json(

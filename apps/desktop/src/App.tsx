@@ -4,11 +4,11 @@
 import { isPermissionGranted, requestPermission, sendNotification } from '@tauri-apps/plugin-notification';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { Loader2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { type AgentState, restartService, useAgentState } from './api.ts';
+import { type AgentState, type AppUpdate, appUpdate, restartService, useAgentState } from './api.ts';
 import { Activity } from './screens/Activity.tsx';
 import { Settings } from './screens/Settings.tsx';
 import { isSetUp, Setup } from './screens/Setup.tsx';
@@ -31,6 +31,77 @@ function useNeedsYou(waiting: AgentState['extension']['waiting'] | undefined) {
       });
     })();
   }, [waiting]);
+}
+
+const UPDATE_EVERY_MS = 6 * 3_600_000;
+
+// The app's own updates, from the hub this machine is connected to: looked for on opening, every 6 hours, and at once
+// when the hub wants a newer agent; downloaded in the background, then installed as soon as no task runs (the app
+// closes and opens again on the new version, taking work again if it was), or at once when the person asks.
+function useAppUpdate(state: AgentState | null) {
+  const [update, setUpdate] = useState<AppUpdate | null>(null);
+  const [installing, setInstalling] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const connected = !!state?.agentId;
+  const tooOld = !!state?.needsUpdate;
+  useEffect(() => {
+    if (!connected) return;
+    let alive = true;
+    const look = () =>
+      appUpdate
+        .check()
+        .then((u) => {
+          if (!alive) return;
+          setUpdate(u);
+          setError(null);
+        })
+        .catch((err: unknown) => alive && setError(String(err instanceof Error ? err.message : err)));
+    void look();
+    const timer = window.setInterval(look, tooOld ? 10 * 60_000 : UPDATE_EVERY_MS);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [connected, tooOld]);
+  const install = useCallback(async () => {
+    setInstalling(true);
+    try {
+      await appUpdate.install(); // the app closes on success
+    } catch (err) {
+      setError(String(err instanceof Error ? err.message : err));
+      setInstalling(false);
+    }
+  }, []);
+  const idle = !!state && state.tasks.length === 0 && state.pictures.state !== 'installing';
+  useEffect(() => {
+    if (update && idle && !installing && !error) void install();
+  }, [update, idle, installing, error, install]);
+  return { update, installing, error, install };
+}
+
+// A newer version: when it goes in, and a button to put it in now.
+function UpdateNote({ u }: { u: ReturnType<typeof useAppUpdate> }) {
+  if (!u.update) return null;
+  return (
+    <span className="flex items-center gap-2 text-xs" title={u.error ?? u.update.notes ?? undefined}>
+      {u.installing ? (
+        <span className="text-muted-foreground flex items-center gap-1.5">
+          <Loader2 className="size-3.5 animate-spin" /> Đang cập nhật lên {u.update.version}…
+        </span>
+      ) : (
+        <>
+          <span className={u.error ? 'text-destructive' : 'text-muted-foreground'}>
+            {u.error
+              ? `Chưa cập nhật được lên ${u.update.version}`
+              : `Bản mới ${u.update.version}: tự cập nhật khi xong việc`}
+          </span>
+          <Button size="sm" variant="outline" onClick={() => void u.install()}>
+            Cập nhật ngay
+          </Button>
+        </>
+      )}
+    </span>
+  );
 }
 
 // Where the machine is, as a dot and a word: green while it works (pulsing), amber when it needs the person.
@@ -92,6 +163,7 @@ function NodeNeeded({ error }: { error: string }) {
 export function App() {
   const { state, error, refresh } = useAgentState();
   useNeedsYou(state?.extension.waiting);
+  const update = useAppUpdate(state);
   const [screen, setScreen] = useState<Screen>('activity');
   // Opened from Settings ("Làm lại phần thiết lập"); otherwise shown until the machine is set up.
   const [redoSetup, setRedoSetup] = useState(false);
@@ -156,7 +228,9 @@ export function App() {
             </div>
             <div className="flex flex-col leading-tight">
               <span className="text-sm font-semibold">Clogo Agent</span>
-              <span className="text-muted-foreground text-xs">{state.config.name}</span>
+              <span className="text-muted-foreground text-xs">
+                {state.config.name} · {state.version}
+              </span>
             </div>
           </div>
           <nav className="bg-muted inline-flex rounded-lg p-1">
@@ -164,6 +238,7 @@ export function App() {
             {tab('settings', 'Cài đặt')}
           </nav>
           <div className="ml-auto flex items-center gap-3">
+            <UpdateNote u={update} />
             {error && <span className="text-destructive text-xs">Mất kết nối với phần chạy nền</span>}
             <Status state={state} />
           </div>

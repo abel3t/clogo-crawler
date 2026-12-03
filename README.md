@@ -43,6 +43,22 @@ cd apps/desktop && pnpm build:mac   # thư mục build riêng, không đụng b�
 # → src-tauri/target/dist/aarch64-apple-darwin/release/bundle/dmg/Clogo Agent_<bản>_aarch64.dmg (~7 MB)
 ```
 
+**Phát hành bản mới (app tự cập nhật):**
+
+```sh
+cd apps/desktop && pnpm release:mac 0.3.1 --hub staging --notes "điều gì mới"   # --hub production | both
+```
+
+- Ghi số bản (tauri.conf.json, Cargo.toml, `AGENT_VERSION`), build kèm gói cập nhật đã ký, rồi đẩy lên bucket R2 của
+  hub (`releases/<gói>`, rồi `releases/latest.json`). Commit số bản mới sau đó.
+- App hỏi hub nó đang kết nối (`GET /agent/app/latest`, chỉ agent đã kết nối) lúc mở, mỗi 6 giờ, và ngay khi hub báo
+  `PROTOCOL_OLD`; tải bản mới về nền, kiểm chữ ký, rồi cài khi không còn việc đang chạy (hoặc bấm **Cập nhật ngay**) và
+  tự mở lại, nhận việc tiếp. Bản dev (`pnpm dev:agent-app`) không tự cập nhật.
+- Khoá ký: `~/.tauri/clogo-agent.key` (khoá công khai trong `tauri.conf.json` → `plugins.updater.pubkey`). **Mất khoá
+  thì không máy nào nhận bản mới được nữa**: giữ một bản sao ở chỗ an toàn. Chữ ký gắn với số bản
+  (`requireSignedVersion`).
+- Bản trước 0.3.1 chưa có phần tự cập nhật: cài tay một lần bằng DMG.
+
 - App **không mang theo Node**: phần chạy nền được gom thành một file (`apps/agent/scripts/bundle.mjs` →
   `Contents/Resources/agent/dist/agent.mjs`) và chạy bằng Node của máy (cần 22 trở lên). Máy chưa có Node thì app mở
   lên là màn "Cần cài Node.js" với nút tải. App truyền PATH của shell cho agent, để tìm được `npm`, `codex`, `claude`.

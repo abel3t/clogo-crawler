@@ -80,6 +80,8 @@ export type AgentState = {
   lastLog: number;
   // The whole log on disk, rotated (the screen shows the last lines).
   logFile: string;
+  // The hub wants a newer agent (PROTOCOL_OLD): the app looks for its update more often.
+  needsUpdate: boolean;
 };
 
 type Info = { port: number; token: string; error: string | null };
@@ -133,6 +135,17 @@ export function useAgentState() {
   }, []);
   return { state, error, refresh: (s: AgentState) => setState(s) };
 }
+
+// The app updating itself (src-tauri update_check / update_install): asked of the hub this machine is connected to.
+// `check` downloads a newer release before answering; null: none newer, or not connected yet.
+export type AppUpdate = { version: string; notes: string | null };
+export const appUpdate = {
+  check: async () => {
+    const source = await call<{ hub: string; token: string } | null>('GET', '/ui/update/source');
+    return source ? invoke<AppUpdate | null>('update_check', source) : null;
+  },
+  install: () => invoke<void>('update_install'),
+};
 
 // Whether the app opens when the person logs in to this machine (src-tauri/src/lib.rs).
 export const loginItem = {

@@ -6,6 +6,7 @@ use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use tauri::{AppHandle, Manager, RunEvent, State};
 use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
+use tauri_plugin_updater::{Update, UpdaterExt};
 
 const UI_PORT: u16 = 47824;
 
@@ -151,6 +152,72 @@ fn service_restart(service: State<Service>) -> Result<(), String> {
     Ok(())
 }
 
+// --- updating itself ------------------------------------------------------------------------------------------------
+//
+// The hub this machine is connected to hands out the app's releases (apps/hub /agent/app/latest, connected agents
+// only; apps/desktop/scripts/release.mjs puts them there). The screens ask now and then (update_check, with the hub and
+// token the service gives them); a newer release is downloaded at once and its signature checked against the public key
+// in tauri.conf.json, then installed when no task runs (update_install) and the app opens again on it.
+
+// A downloaded release waiting to be installed.
+#[derive(Default)]
+struct Pending(Mutex<Option<(Update, Vec<u8>)>>);
+
+#[derive(serde::Serialize)]
+struct UpdateInfo {
+    version: String,
+    notes: Option<String>,
+}
+
+#[tauri::command]
+async fn update_check(app: AppHandle, hub: String, token: String) -> Result<Option<UpdateInfo>, String> {
+    // A development build is not an installed app: nothing to replace.
+    if cfg!(debug_assertions) {
+        return Ok(None);
+    }
+    let pending = app.state::<Pending>();
+    let endpoint = format!("{}/agent/app/latest", hub.trim_end_matches('/'));
+    let url = endpoint.parse().map_err(|e| format!("địa chỉ hub không hợp lệ: {e}"))?;
+    let update = app
+        .updater_builder()
+        .endpoints(vec![url])
+        .and_then(|b| b.header("Authorization", format!("Bearer {token}")))
+        .map(|b| b.timeout(std::time::Duration::from_secs(300)))
+        .and_then(|b| b.build())
+        .map_err(|e| e.to_string())?
+        .check()
+        .await
+        .map_err(|e| e.to_string())?;
+    let Some(update) = update else { return Ok(None) };
+    let info = UpdateInfo { version: update.version.clone(), notes: update.body.clone() };
+    let have = pending.0.lock().unwrap().as_ref().map(|(u, _)| u.version.clone());
+    if have.as_deref() != Some(update.version.as_str()) {
+        let bytes = update.download(|_, _| {}, || {}).await.map_err(|e| e.to_string())?;
+        *pending.0.lock().unwrap() = Some((update, bytes));
+    }
+    Ok(Some(info))
+}
+
+// Stops the service (what runs is handed back to the hub, and it takes work again when the app opens), puts the new
+// app in place of this one, and opens it.
+#[tauri::command]
+fn update_install(app: AppHandle, service: State<Service>, pending: State<Pending>) -> Result<(), String> {
+    let Some((update, bytes)) = pending.0.lock().unwrap().take() else {
+        return Err("chưa tải xong bản mới".into());
+    };
+    if let Some(child) = service.child.lock().unwrap().as_mut() {
+        stop_service(child);
+    }
+    if let Err(e) = update.install(bytes) {
+        // Not installed: the service comes back as it was.
+        let started = spawn_service(&service.token);
+        *service.error.lock().unwrap() = started.as_ref().err().cloned();
+        *service.child.lock().unwrap() = started.ok();
+        return Err(e.to_string());
+    }
+    app.restart();
+}
+
 // The app opening when the person logs in to this machine (a Launch Agent on macOS), so a machine that restarts takes
 // work again without anyone opening it (the service takes work again on its own if it was when the app closed).
 #[tauri::command]
@@ -179,8 +246,17 @@ pub fn run() {
         .plugin(tauri_plugin_autostart::init(MacosLauncher::LaunchAgent, None))
         // Tells the person when the crawl needs them (a captcha, a TikTok sign-in) while the window is not in view.
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(service)
-        .invoke_handler(tauri::generate_handler![service_info, service_restart, login_item_get, login_item_set])
+        .manage(Pending::default())
+        .invoke_handler(tauri::generate_handler![
+            service_info,
+            service_restart,
+            login_item_get,
+            login_item_set,
+            update_check,
+            update_install
+        ])
         .build(tauri::generate_context!())
         .expect("error while building the app")
         .run(|app, event| {

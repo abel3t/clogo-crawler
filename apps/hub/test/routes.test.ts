@@ -44,6 +44,15 @@ describe('routes', () => {
     }
   });
 
+  it('bản cập nhật app chỉ cho agent đã kết nối', async () => {
+    env = { OPEN_LIMIT: limiter() } as unknown as Env;
+    for (const path of ['/agent/app/latest', '/agent/app/files/Clogo-Agent_0.3.1_aarch64.app.tar.gz']) {
+      const res = await call(path);
+      expect(res.status).toBe(401);
+      expect(await res.json()).toMatchObject({ error: { code: 'AGENT_UNKNOWN' } });
+    }
+  });
+
   it('export chỉ cho backend, bằng key riêng (không phải key của hub)', async () => {
     env = { OPEN_LIMIT: limiter(), HUB_KEY: 'h'.repeat(40), EXPORT_KEY: 'e'.repeat(40) } as unknown as Env;
     const items = (key?: string) => call('/export/items', key ? { headers: { authorization: `Bearer ${key}` } } : {});
