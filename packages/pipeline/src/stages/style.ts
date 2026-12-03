@@ -2,7 +2,7 @@
 // before anything is drawn. The hard filters (rules.ts) only read numbers, so a best-selling thermal hoodie with a face
 // mask passed them and went live (03/12), while a tweed dress was only turned away by its photos. Claude scores; the
 // hub decides what a score means (rules stay at the hub). The app's taste and the season's trends are a text the
-// people who run the catalog keep (reference/trends.md), passed in, not written here.
+// people who run the catalog keep (reference/trends.txt), sent by the hub with the task, not written here.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -31,7 +31,7 @@ export type StyleInput = {
   category: string;
   gender: string | null;
   photos: string[]; // the shop's photos, gallery order; the first few are read
-  trends: string; // reference/trends.md
+  trends: string; // reference/trends.txt
 };
 
 // The first few photos (the shop puts its best first), each at most this many px: enough to judge, few tokens.
@@ -59,7 +59,11 @@ The app's taste and this season's trends (Vietnamese, kept by the catalog's edit
 ${i.trends}`;
 }
 
-export async function judgeStyle(dir: string, i: StyleInput): Promise<{ score: StyleScore | null; tokens: number }> {
+// `log`: what Claude said when it gave no score (out of uses, no connection…), for the caller to tell which.
+export async function judgeStyle(
+  dir: string,
+  i: StyleInput,
+): Promise<{ score: StyleScore | null; tokens: number; log: string }> {
   mkdirSync(dir, { recursive: true });
   const photos = i.photos.slice(0, STYLE_PHOTOS);
   for (const [k, f] of photos.entries())
@@ -70,5 +74,5 @@ export async function judgeStyle(dir: string, i: StyleInput): Promise<{ score: S
       .toFile(join(dir, `photo-${k + 1}.jpg`));
   const r = await runClaude({ dir, prompt: stylePrompt(i, photos.length), schema: STYLE_SCHEMA, timeoutMin: 5 });
   writeFileSync(join(dir, 'answer.json'), JSON.stringify(r.output ?? null, null, 2));
-  return { score: r.ok ? (r.output as StyleScore) : null, tokens: r.tokens ?? 0 };
+  return { score: r.ok ? (r.output as StyleScore) : null, tokens: r.tokens ?? 0, log: r.log };
 }

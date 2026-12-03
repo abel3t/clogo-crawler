@@ -62,6 +62,7 @@ const gated = (env: Env) => env.ACCESSTRADE_GATE === 'on';
 // only each product's main colour (its patterned colours wait for "serve"). "serve": the app's users come first.
 const renderColours = (env: Env) => (env.CRAWL_PHASE === 'serve' ? 'all' : 'plain');
 const keywordsFile = async () => (await import('#/platform/keywords-text.ts')).default;
+const trendsFile = async () => (await import('#/platform/trends-text.ts')).default;
 
 // Files no step or the app needs any more (features/work/retention.ts), deleted once the row no longer names them. One
 // that fails to go only takes storage; it is never handed out again.
@@ -202,6 +203,7 @@ app.post('/pool/lease', requireAgent, validate('json', LeaseRequest), async (c) 
       budgetOf(c.env),
       fileUrlsFor(c.env, new URL(c.req.url).origin),
       renderColours(c.env),
+      await trendsFile(),
     ),
   ),
 );

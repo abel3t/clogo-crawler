@@ -23,6 +23,7 @@ const BUDGET_IDLE_MS = 15 * 60_000;
 
 // Gives the agent up to `free[kind]` tasks of each kind it does, highest priority first, each with download URLs for
 // the product's files that step reads. Past the soft budget only refreshes of what the app shows; past the hard one nothing.
+// `trends`: reference/trends.txt, sent with each images task for the style check (null: no style check).
 export async function leaseWorkUseCase(
   db: Db,
   agent: Agent,
@@ -30,6 +31,7 @@ export async function leaseWorkUseCase(
   budget: WriteBudget,
   files: FileUrls,
   colours: RenderColours,
+  trends: string | null,
   now = Date.now(),
 ): Promise<LeaseResponse> {
   if (input.agent.protocol !== PROTOCOL_VERSION) {
@@ -77,6 +79,7 @@ export async function leaseWorkUseCase(
               dataHash: stored['page.json'] ? r.dataHash : null,
               // Before the app has users only the main colour is drawn by the AI (CRAWL_PHASE).
               ...(kind === 'render' ? { colours } : {}),
+              ...(kind === 'images' && trends ? { style: { trends } } : {}),
             };
       // Only what this step reads, not every file the product has.
       const urls: Record<string, string> = {};

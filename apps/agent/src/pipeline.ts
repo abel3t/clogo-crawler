@@ -4,6 +4,7 @@
 // (PIPELINE_DATA); the models in the agent's folder (HF_CACHE: ~/.clogo-crawler/models).
 import { createRequire } from 'node:module';
 import { homePath } from '@clogo-crawler/agent-core';
+import type { StyleScore } from '@clogo-crawler/protocol';
 import { BUNDLED, picturesModule, picturesStatus } from './pictures-install.ts';
 
 export type Product = {
@@ -22,7 +23,8 @@ export type Product = {
   [field: string]: unknown;
 };
 export type Reason = { code: string; detail?: string };
-export type Photo = { name: string; cutJpg?: string; cut?: string };
+// file: the photo as downloaded (on white); cutJpg, cut: the garment cut out.
+export type Photo = { name: string; file?: string; cutJpg?: string; cut?: string };
 export type ImagesData = { category: string; photos: Photo[]; best?: string; clean: boolean; reasons: Reason[] };
 export type RenderOut = {
   color: string;
@@ -62,6 +64,19 @@ export type Pipeline = {
   analyse(itemId: string, urls: string[], category: string, m: Models, variantUrls: string[]): Promise<ImagesData>;
   // The photo a drawing would start from (render.ts pickSource), or none: then the product cannot be drawn.
   pickSource(m: Models, d: ImagesData): Promise<Photo | undefined>;
+  // The style check (stages/style.ts): Claude's scores of the garment from the shop's photos; null score when it gave
+  // none (`log` says why: out of uses, no connection…).
+  judgeStyle(
+    dir: string,
+    i: {
+      title: string;
+      price: number | null;
+      category: string;
+      gender: string | null;
+      photos: string[];
+      trends: string;
+    },
+  ): Promise<{ score: StyleScore | null; tokens: number; log: string }>;
   renderProduct(
     m: Models,
     e: { key: string; product: Product; hash: string; firstSeenAt: string; lastSeenAt: string },
@@ -133,6 +148,7 @@ export async function loadPipeline(dataDir: string, pictures: boolean): Promise<
           placePiece: pic.placePiece,
           defaultLength: pic.defaultLength,
           pickSource: pic.pickSource,
+          judgeStyle: pic.judgeStyle,
           TRYON: pic.TRYON,
         }
       : {}),

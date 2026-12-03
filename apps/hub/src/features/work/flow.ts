@@ -9,7 +9,7 @@ import type {
   TryonResult,
 } from '@clogo-crawler/protocol';
 import type { CrawlItems, ItemState, Keywords, Step } from '#/db/schema.ts';
-import { judge, recheckAt } from './rules.ts';
+import { judge, recheckAt, styleMisses } from './rules.ts';
 import {
   KEYWORD_REST_MS,
   MAX_ATTEMPTS,
@@ -159,9 +159,16 @@ export function afterPage(
 }
 
 // Photos the product can be drawn from: to the drawing. None (none clean, or no_source: none showing one garment
-// whole and large enough): turned down, looked at again later (the shop may change its photos).
+// whole and large enough): turned down, looked at again later (the shop may change its photos). Short of the style
+// check's bar: turned down before any drawing is paid for (one the app shows leaves it), looked at again later (the
+// photos, or the season's trends, may change). Its scores are kept either way, for the app's order.
 export function afterImages(row: ItemRow, r: ImagesResult, now: number): ItemSet {
-  return r.usable ? toStep('render', now) : reject(row, `images:${r.reason ?? 'unusable'}`, 'far', now);
+  if (!r.usable) return reject(row, `images:${r.reason ?? 'unusable'}`, 'far', now);
+  if (!r.style) return toStep('render', now);
+  const misses = styleMisses(r.style);
+  return misses.length
+    ? { ...reject(row, `style:${misses.join(',')}`, 'far', now), style: r.style }
+    : { ...toStep('render', now), style: r.style };
 }
 
 // A drawing or try-on picture that failed its checks waits for a person rather than being redrawn blindly.

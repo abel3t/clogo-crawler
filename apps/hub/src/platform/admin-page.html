@@ -152,6 +152,9 @@ const ago = (iso) => {
 const when = (iso) =>
   iso ? new Date(iso).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '–';
 
+// The style check's misses (hub work/rules.ts styleMisses), in a person's words.
+const STYLE_MISS = { functional: 'đồ chức năng', looks: 'chưa đẹp', trend: 'không hợp xu hướng' };
+
 // Why a product waits for a person or was turned down, in a person's words.
 function reasonText(r) {
   if (!r) return '';
@@ -166,6 +169,8 @@ function reasonText(r) {
   if (r === 'images:no_source') return 'Không có ảnh gốc dùng được';
   if (r === 'images:no_clean_image') return 'Ảnh nào cũng có chữ hoặc watermark';
   if (r.startsWith('images:')) return `Ảnh không dùng được (${r.slice(7)})`;
+  if (r.startsWith('style:'))
+    return `Chấm gu chưa đạt: ${r.slice(6).split(',').map((x) => STYLE_MISS[x] ?? x).join(', ')}`;
   if (r.startsWith('scope:')) return `Ngoài phạm vi: ${r.slice(6).replace(/(policy_flag|missing_tag): /g, '')}`;
   const rules = r.split(',').map((x) => RULE[x]);
   if (rules.every(Boolean)) return `Không đạt luật lọc: ${rules.join(', ')}`;

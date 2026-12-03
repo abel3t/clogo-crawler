@@ -23,6 +23,7 @@ import {
   MIN,
   NOW,
   setUsage,
+  TRENDS,
 } from './work.ts';
 
 // A stored path without its lease folder: the file's name.
@@ -177,6 +178,48 @@ describe('một sản phẩm đi hết các bước', () => {
     );
     // New pictures: drawn again, while the app keeps showing it with the old ones.
     expect(await itemRow(db, '200001')).toMatchObject({ itemState: 'active', status: 'ready', step: 'images' });
+    await close();
+  });
+
+  it('chấm gu ở cuối bước ảnh: đồ chức năng, chưa đẹp hay lỗi mốt thì loại trước khi vẽ (món đang lên app thì rời app); đạt thì vẽ, điểm được giữ', async () => {
+    const { db, close } = await openTestDb();
+    const a = await connectAgent(db, 'mac');
+    const score = (looks: number, trend: number, functional = false) => ({
+      looks,
+      fit: 3,
+      trend,
+      functional,
+      why: 'Áo polo trơn, dễ phối',
+    });
+    for (const id of ['200101', '200102', '200103', '200104']) await addItem(db, id);
+    for (let i = 0; i < 4; i++)
+      await done(db, a, await leaseOne(db, a, 'pdp'), goodPage(), NOW, { files: ['page.json'] });
+    const tasks = await lease(db, a, 'images', 4);
+    // The hub sends its trends text with each images task: what Claude scores against.
+    expect(tasks).toHaveLength(4);
+    for (const t of tasks) expect(t.input).toMatchObject({ style: { trends: TRENDS } });
+    const results: [string, unknown][] = [
+      ['200101', { ...imagesOk, style: score(3, 3) }],
+      ['200102', { ...imagesOk, style: score(4, 4, true) }],
+      ['200103', { ...imagesOk, style: score(2, 3) }],
+      ['200104', imagesOk],
+    ];
+    for (const [id, result] of results) {
+      const t = tasks.find((x) => x.key.endsWith(`:${id}`));
+      if (!t) throw new Error(`no images task for ${id}`);
+      await done(db, a, t, result, NOW);
+    }
+    expect(await itemRow(db, '200101')).toMatchObject({ step: 'render', status: 'ready', style: score(3, 3) });
+    expect(await itemRow(db, '200102')).toMatchObject({
+      itemState: 'rejected',
+      rejectReason: 'style:functional',
+      status: 'idle',
+      nextDueAt: iso(NOW + 30 * DAY),
+      style: score(4, 4, true),
+    });
+    expect(await itemRow(db, '200103')).toMatchObject({ itemState: 'rejected', rejectReason: 'style:looks' });
+    // An agent that does not score (older than the style check): drawn as before.
+    expect(await itemRow(db, '200104')).toMatchObject({ step: 'render', status: 'ready', style: null });
     await close();
   });
 

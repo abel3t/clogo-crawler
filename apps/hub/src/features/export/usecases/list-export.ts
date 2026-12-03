@@ -1,4 +1,10 @@
-import { EXPORT_FORMAT, type ExportItem, type ExportResponse, type ExportState } from '@clogo-crawler/protocol';
+import {
+  EXPORT_FORMAT,
+  type ExportItem,
+  type ExportResponse,
+  type ExportState,
+  type StyleScore,
+} from '@clogo-crawler/protocol';
 import type { Db } from '#/db/client.ts';
 import type { ItemState } from '#/db/schema.ts';
 import { AppError } from '#/platform/errors.ts';
@@ -41,6 +47,7 @@ export async function listExportUseCase(db: Db, query: ExportQuery): Promise<Exp
       dataHash: r.dataHash,
       pictures: version ? { version, files: Object.keys(files).filter(isPictureFile).sort() } : null,
       coloursLeft: r.coloursLeft ? (JSON.parse(r.coloursLeft) as string[]) : [],
+      style: r.style ? (JSON.parse(r.style) as StyleScore) : null,
       changedAt: r.changedAt,
     };
   });

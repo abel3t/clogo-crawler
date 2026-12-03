@@ -189,10 +189,24 @@ export const EMBED_MODEL = 'Marqo/marqo-fashionSigLIP';
 // images: the photos judged and cut out (files images.tgz, images.json) and the best one's vector (vector.f32). Not
 // usable (`reason`) when no photo can be drawn from: none clean, or none showing one garment whole, facing the camera
 // and large enough (`no_source`), found here before any drawing is paid for.
+// The style check, at the end of images for a product with photos to draw from, when the hub sends `style: { trends }`
+// in the input (reference/trends.txt, the app's taste and the season's trends): Claude's scores of the garment from
+// the shop's photos, 1-5 each (looks, fit for an outfit app, trend), and whether it is functional wear. The hub
+// decides what passes (work/rules.ts), before any drawing is paid for.
+export const StyleScore = z.object({
+  looks: z.number().int().min(1).max(5),
+  fit: z.number().int().min(1).max(5),
+  trend: z.number().int().min(1).max(5),
+  functional: z.boolean(),
+  why: text(600),
+});
+export type StyleScore = z.infer<typeof StyleScore>;
+
 export const ImagesResult = z.object({
   usable: z.boolean(),
   reason: text(200).optional(),
   model: z.literal(EMBED_MODEL),
+  style: StyleScore.optional(),
 });
 export type ImagesResult = z.infer<typeof ImagesResult>;
 
@@ -268,6 +282,8 @@ export const ExportItem = z.object({
   pictures: z.object({ version: z.string(), files: z.array(z.string()) }).nullable(),
   // Colours (variant keys) with no drawing yet: show them from the shop's photo, or not at all, until they come.
   coloursLeft: z.array(z.string()),
+  // The style check's scores (StyleScore), for ordering what the app suggests; null when it was never scored.
+  style: StyleScore.nullable(),
   changedAt: z.iso.datetime(),
 });
 export type ExportItem = z.infer<typeof ExportItem>;

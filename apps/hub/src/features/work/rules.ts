@@ -1,7 +1,7 @@
 // Phú's hard filters (docs/requirements.md §4) and how long a product they turn down waits before it is looked at
 // again: the worse it is, the longer, and every rejection in a row doubles the wait. The hopeless ones (a bad rating
 // from enough reviews, almost no sales) are never crawled again, so a keyword finding them again costs nothing.
-import type { ProductFacts } from '@clogo-crawler/protocol';
+import type { ProductFacts, StyleScore } from '@clogo-crawler/protocol';
 
 export const RULES = { minRating: 4.0, minReviews: 30, minSold: 100, minSizes: 1 } as const;
 
@@ -33,6 +33,21 @@ export function judge(f: ProductFacts): Verdict {
     (f.reviewCount === undefined || f.reviewCount >= NEAR.reviews) &&
     (f.sold === undefined || f.sold >= NEAR.sold);
   return { pass: false, reasons, grade: near ? 'near' : 'far' };
+}
+
+// The style check's bar (StyleScore, 1-5). Set on 03/12/2026 from 39 products the owner labelled keep or drop: with
+// it the AI dropped none they kept (and let 7 of their 14 drops through, all scored 3). The app is worth opening for
+// having the pieces people need, plain basics included, so a good product turned away costs more than a plain one
+// let in. `fit` is not used: it followed `looks` on every product.
+export const STYLE_MIN = { looks: 3, trend: 3 } as const;
+
+// What the style check finds short ('functional', 'looks', 'trend'), empty when it passes.
+export function styleMisses(s: Pick<StyleScore, 'looks' | 'trend' | 'functional'>): string[] {
+  const misses: string[] = [];
+  if (s.functional) misses.push('functional');
+  if (s.looks < STYLE_MIN.looks) misses.push('looks');
+  if (s.trend < STYLE_MIN.trend) misses.push('trend');
+  return misses;
 }
 
 // When a product turned down `rejections` times in a row (this one included) is looked at again; null: never.

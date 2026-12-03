@@ -15,6 +15,7 @@ export type ExportRow = ItemKey & {
   files: string | null;
   takenVersion: string | null;
   coloursLeft: string | null;
+  style: string | null;
   changedAt: string;
 };
 
@@ -29,7 +30,7 @@ export const exportRepository = {
       : sql``;
     return db.all<ExportRow>(sql`
       SELECT region, marketplace, itemId, url, itemState, rejectReason, facts, commissionRate, dataHash,
-             files, takenVersion, coloursLeft, changedAt
+             files, takenVersion, coloursLeft, style, changedAt
       FROM CrawlItems INDEXED BY CrawlItems_changedAt_idx
       WHERE changedAt IS NOT NULL ${from}
       ORDER BY changedAt, region, marketplace, itemId

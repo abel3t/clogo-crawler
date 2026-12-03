@@ -1,8 +1,9 @@
 # Gu và xu hướng cho bước chấm gu
 
-AI đọc file này khi chấm từng món (packages/pipeline/src/stages/style.ts). Sửa thoải mái: thêm kiểu đang lên, bỏ kiểu
-đã cũ. Viết ngắn, mỗi dòng một ý. Cập nhật lần cuối: 03/12/2026 (bản đầu, lấy từ ghi chú tra cứu trong keywords.txt
-và gu chủ app góp ý; cần Phú xem lại).
+AI đọc file này khi chấm từng món ở bước ảnh (packages/pipeline/src/stages/style.ts): hub gửi kèm việc, nên sửa xong
+chỉ cần deploy hub, không cần ra bản app. Sửa thoải mái: thêm kiểu đang lên, bỏ kiểu đã cũ. Viết ngắn, mỗi dòng một
+ý. Món qua được khi không phải đồ chức năng, đẹp ≥ 3 và trend ≥ 3 (apps/hub/src/features/work/rules.ts).
+Cập nhật lần cuối: 03/12/2026 (bản đầu, lấy từ ghi chú tra cứu trong keywords.txt và gu chủ app góp ý).
 
 ## App muốn gì
 

@@ -112,14 +112,17 @@ export function capabilities(opts: { browser?: { ok: boolean; why: string }; too
     viaBrowser('search'),
     viaBrowser('pdp'),
     viaBrowser('refresh'),
+    // Claude too: the style check, at the end of images, is what keeps a product from being drawn for nothing.
     {
       kind: 'images',
-      ok: pictures && mac,
+      ok: pictures && mac && claude.ok,
       why: !pictures
         ? noPictures
-        : mac
-          ? 'SegFormer + FashionSigLIP + Vision (macOS)'
-          : 'đọc chữ trên ảnh cần Vision của macOS',
+        : !mac
+          ? 'đọc chữ trên ảnh cần Vision của macOS'
+          : claude.ok
+            ? 'SegFormer + FashionSigLIP + Vision (macOS), chấm gu bằng Claude'
+            : claude.why,
     },
     {
       kind: 'render',

@@ -7,3 +7,4 @@ export { cutPieces, cutQuality, defaultLength, placePiece, usedPieces } from './
 export { chartLength, readSizeChart } from './sizes.ts';
 export { analyse, type ImagesData, loadModels, type Models, type Photo } from './stages/images.ts';
 export { pickSource, type RenderOut, renderProduct } from './stages/render.ts';
+export { judgeStyle, type StyleScore } from './stages/style.ts';

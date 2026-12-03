@@ -23,6 +23,8 @@ export const DAY = 86_400_000;
 export const BUDGET = { soft: 60_000, hard: 80_000 };
 export const SECRET = 'test-secret-test-secret-test-secret';
 export const HUB = 'https://hub.test';
+// reference/trends.txt as the hub sends it with each images task.
+export const TRENDS = '## Đang lên\n- Tweed';
 export const ALL: AgentKind[] = ['search', 'pdp', 'refresh', 'images', 'render', 'tryon'];
 
 // The agent with its token: each call below reads it again by the token, as every real request does.
@@ -40,7 +42,7 @@ export async function lease(db: Db, agent: TestAgent, kind: AgentKind, n = 1, no
   const files = hubFileUrls(SECRET, HUB, now);
   const request = { agent: info, free: { [kind]: n } };
   // Before the app has users (CRAWL_PHASE build): the AI draws the main colour only.
-  return (await leaseWorkUseCase(db, await fresh(db, agent), request, BUDGET, files, 'plain', now)).tasks;
+  return (await leaseWorkUseCase(db, await fresh(db, agent), request, BUDGET, files, 'plain', TRENDS, now)).tasks;
 }
 
 export async function leaseOne(db: Db, agent: TestAgent, kind: AgentKind, now = NOW): Promise<LeasedTask> {

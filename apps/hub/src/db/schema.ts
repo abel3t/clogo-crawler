@@ -1,6 +1,6 @@
 // The hub's own D1 (`crawl-pool-<env>`), apart from the app's catalog: a crawl bug or migration never touches what the
 // app serves. Change it here, then `pnpm --filter @clogo-crawler/hub db:generate --name=<what_changed>`.
-import { AGENT_KINDS, type AgentKind, NETWORKS } from '@clogo-crawler/protocol';
+import { AGENT_KINDS, type AgentKind, NETWORKS, type StyleScore } from '@clogo-crawler/protocol';
 import { sql } from 'drizzle-orm';
 import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -113,6 +113,9 @@ export const CrawlItems = sqliteTable(
     // Colours (variant keys) not drawn yet: before the app has users only the main colour is drawn by the AI
     // (CRAWL_PHASE build), the patterned ones later.
     coloursLeft: text({ mode: 'json' }).$type<string[]>(),
+    // The style check's scores (protocol StyleScore) from its last images step; null before one, or from an agent
+    // that does not score.
+    style: text({ mode: 'json' }).$type<StyleScore>(),
     ...work,
     firstSeenAt: text().notNull(),
   },
