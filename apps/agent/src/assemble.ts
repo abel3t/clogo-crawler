@@ -14,7 +14,7 @@ import { tryonExecutor } from './executors/tryon.ts';
 import type { NetworkGuard } from './network.ts';
 import { loadPipeline, type Models } from './pipeline.ts';
 
-export const AGENT_VERSION = '0.3.2';
+export const AGENT_VERSION = '0.3.3';
 export const BROWSER_KINDS: AgentKind[] = ['search', 'pdp', 'refresh'];
 
 export const browserNow = (bridge: Bridge, net: NetworkGuard) =>
