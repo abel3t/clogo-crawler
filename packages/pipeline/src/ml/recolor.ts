@@ -6,7 +6,7 @@
 // does not ask for that.
 import sharp from 'sharp';
 import { RENDER } from '../config.ts';
-import { deltaE, fromLab, type Lab, type Look, toLab } from './fidelity.ts';
+import { deltaE, fromLab, type Lab, type Look, rgbHex, toLab } from './fidelity.ts';
 import { backgroundMask } from './segment.ts';
 
 // Shading is not another colour: lightness counts half when telling the garment's colours apart.
@@ -36,13 +36,24 @@ export function mainColour(look: Look): Lab {
   return [0, 1, 2].map((k) => near.reduce((s, c) => s + c.lab[k as 0 | 1 | 2] * c.share, 0) / total) as Lab;
 }
 
+// The plain neutral background for a garment of main colour `garment`: `backgroundGap` L away from it, so neither its
+// shading (a light garment's) nor its highlights (a dark one's) reach the background's colour, where the cut and the
+// recolour's mask would take them for background. Light garments go on a mid or dark grey, the others on light grey.
+export function backgroundFor(garment: Lab): [number, number, number] {
+  const l =
+    garment[0] >= RENDER.lightGarmentL
+      ? Math.max(20, garment[0] - RENDER.backgroundGap)
+      : Math.min(94, Math.max(garment[0] + RENDER.backgroundGap, 90));
+  return fromLab([l, 0, 0]).rgb;
+}
+
 // Whether a drawing of colour `from` can be recoloured to `to`: not much lighter (a dark drawing has no shading).
 export const recolorable = (from: Lab, to: Lab) => to[0] - from[0] <= RENDER.recolorLighterMax;
 
 // Writes `raw` (a drawing on a plain background) with its garment in `target`. The background is kept, shadow and
-// all, unless the new colour would melt into it; then it is moved to a neutral that contrasts. Returns the share of
-// garment pixels whose colour fell outside sRGB (clamped), which the caller checks; null when the background is not
-// plain (no clean mask).
+// all, unless the new colour would come close to it; then it is moved to the garment's own (backgroundFor). Returns
+// the share of garment pixels whose colour fell outside sRGB (clamped), which the caller checks; null when the
+// background is not plain (no clean mask).
 export async function recolor(
   raw: string,
   target: Lab,
@@ -88,7 +99,7 @@ export async function recolor(
       for (const c of [0, 1, 2]) border[c]?.push(data[i * 3 + c] as number);
   const oldBg = border.map((v) => v.sort((a, b) => a - b)[Math.floor(v.length / 2)] as number);
   const melts = deltaE(target, toLab(oldBg[0] as number, oldBg[1] as number, oldBg[2] as number)) < RENDER.minContrast;
-  const newBg = melts ? (target[0] > 60 ? [208, 208, 211] : [247, 247, 248]) : oldBg;
+  const newBg = melts ? backgroundFor(target) : oldBg;
   const shift = [0, 1, 2].map((c) => (newBg[c] as number) - (oldBg[c] as number));
   const oldBgLab = toLab(oldBg[0] as number, oldBg[1] as number, oldBg[2] as number);
 
@@ -115,5 +126,5 @@ export async function recolor(
   await sharp(px, { raw: { width: w, height: h, channels: 3 } })
     .png()
     .toFile(out);
-  return { clipped: clipped / n, background: `#${newBg.map((c) => c.toString(16).padStart(2, '0')).join('')}` };
+  return { clipped: clipped / n, background: rgbHex(newBg) };
 }

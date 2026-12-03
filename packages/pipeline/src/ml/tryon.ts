@@ -5,6 +5,7 @@
 import sharp from 'sharp';
 import { TRYON } from '../config.ts';
 import { deltaE, type Lab, toLab } from './fidelity.ts';
+import { backgroundMask } from './segment.ts';
 
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 export type Piece = { mask: Uint8Array; box: Box; area: number };
@@ -88,6 +89,48 @@ export async function cutPieces(raw: string): Promise<Cut> {
     h,
     pieces: pieces.filter((p) => p.area >= 0.1 * biggest).sort((a, b) => a.box.y0 - b.box.y0),
     plain,
+  };
+}
+
+// The pieces the try-on pictures are made of: a set's top and bottom, else the biggest piece.
+export function usedPieces(cut: Cut, category: string): Piece[] {
+  return category === 'set' ? cut.pieces.slice(0, 2) : [...cut.pieces].sort((a, b) => b.area - a.area).slice(0, 1);
+}
+
+export type CutQuality = { share: number; kept: number; many: boolean };
+
+// Background between the two boxes, at least `gap` px (a shirt cut in two along its placket has its halves touch).
+const apart = (a: Box, b: Box, gap: number) =>
+  a.x1 + gap < b.x0 || b.x1 + gap < a.x0 || a.y1 + gap < b.y0 || b.y1 + gap < a.y0;
+
+// Whether a drawing cuts out whole. `kept`: the used pieces against everything the recolour's mask calls garment
+// (not reached from the border through background-coloured pixels). The two disagree when the garment's shading comes
+// close to the background: the cut takes it for shadow and keeps a ghost or a shred of the garment (a white linen
+// shirt on #d4d4d4, 03/12: 0.47), and the recolour leaves a bite of the old colour at the edge. `many`: a garment drawn
+// more than once (three colours of a tee side by side), so only one of them is kept. Measured on the 366 drawings on
+// staging (03/12): the ones that cut whole kept 0.85 and more, the broken ones 0.47 and less.
+export async function cutQuality(raw: string, category: string, cut?: Cut): Promise<CutQuality> {
+  const c = cut ?? (await cutPieces(raw));
+  const used = usedPieces(c, category).reduce((s, p) => s + p.area, 0);
+  const bg = await backgroundMask(raw, 10);
+  let garment = 0;
+  for (const v of bg.garment) garment += v;
+  const [first, second] = [...c.pieces].sort((a, b) => b.area - a.area);
+  // A background that is not one colour (checked on its own) says nothing about the cut.
+  const keptOf = (area: number) => (bg.plain && garment ? Math.min(1, area / garment) : 1);
+  const all = c.pieces.reduce((s, p) => s + p.area, 0);
+  return {
+    share: used / (c.w * c.h),
+    kept: keptOf(used),
+    // Several garments of a size, apart from each other, that together are whole. The shreds of a garment cut
+    // into pieces lie within its outline, their boxes overlapping.
+    many:
+      category !== 'set' &&
+      !!first &&
+      !!second &&
+      second.area >= TRYON.manyMin * first.area &&
+      apart(first.box, second.box, 0.02 * c.w) &&
+      keptOf(all) >= TRYON.minKept,
   };
 }
 

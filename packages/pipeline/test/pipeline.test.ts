@@ -8,12 +8,12 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, it } from 'vitest';
 import { classifyTitle } from '../src/classify.ts';
-import { RULES } from '../src/config.ts';
+import { RENDER, RULES, TRYON } from '../src/config.ts';
 import { deltaE, toLab } from '../src/ml/fidelity.ts';
 import { hasWatermark } from '../src/ml/ocr.ts';
-import { recolor } from '../src/ml/recolor.ts';
+import { backgroundFor, recolor } from '../src/ml/recolor.ts';
 import { backgroundMask, fillHoles, maskIou } from '../src/ml/segment.ts';
-import { cutPieces, defaultLength, placePiece } from '../src/ml/tryon.ts';
+import { cutPieces, cutQuality, defaultLength, placePiece } from '../src/ml/tryon.ts';
 import { chartLength } from '../src/sizes.ts';
 import { type BrowserPage, fromBrowserPage, fromExtractor } from '../src/sources/normalize.ts';
 import {
@@ -32,6 +32,10 @@ import { slug } from '../src/util.ts';
 
 const EXTRACTOR = fileURLToPath(new URL('../src/sources/tiktok-shop.mjs', import.meta.url));
 const FIXTURE = fileURLToPath(new URL('./fixtures/tiktok-shop-product.json', import.meta.url));
+// A real drawing (staging, 03/12, scaled to 384 px): a white linen shirt the model drew on #d4d4d4. Its shaded
+// shoulder went with the background, so every colour recoloured from it had a bite out of it, and the try-on cut of
+// the white one kept a ghost of the shirt.
+const WHITE_SHIRT = fileURLToPath(new URL('./fixtures/white-shirt-low-contrast.png', import.meta.url));
 
 const product = (over: Partial<Product> = {}): Product => ({
   region: 'vn',
@@ -314,7 +318,12 @@ describe('render', () => {
     );
     assert.equal(
       drawPrompt('top', [], []).split('This item:')[0],
-      drawPrompt('dress', ['title: x'], []).split('This item:')[0],
+      drawPrompt('dress', ['title: x'], [], [], '#939393').split('This item:')[0],
+    );
+    // The background is the item's: a light garment on a darker grey, named in the item's part of the prompt.
+    assert.match(
+      drawPrompt('top', [], [], [], '#939393').split('This item:')[1] as string,
+      /Background: plain #939393/,
     );
     // OCR misreads big script lettering: only confident lines of two words or more go into the prompt.
     const l = (text: string, confidence: number) => ({ text, confidence });
@@ -449,6 +458,18 @@ describe('colour variants', () => {
     assert.ok(deltaE(await labAt(join(dir, 'navy.png'), 5, 5), toLab(0xd0, 0xd0, 0xd0)) < 1);
     const grey = await recolor(raw, toLab(0xd2, 0xd2, 0xd2), join(dir, 'grey.png'));
     assert.notEqual(grey?.background, '#d0d0d0');
+    // Turned white, the shirt would come close to its light grey: the background goes to a darker grey.
+    const white = await recolor(raw, toLab(0xf4, 0xf4, 0xf4), join(dir, 'white2.png'));
+    assert.ok(
+      deltaE(toLab(0xf4, 0xf4, 0xf4), toLab(...(backgroundFor(toLab(0xf4, 0xf4, 0xf4)) as [number, number, number]))) >=
+        30,
+    );
+    assert.equal(
+      white?.background,
+      `#${backgroundFor(toLab(0xf4, 0xf4, 0xf4))
+        .map((c) => c.toString(16).padStart(2, '0'))
+        .join('')}`,
+    );
     rmSync(dir, { recursive: true, force: true });
   });
 
@@ -520,6 +541,59 @@ describe('try-on pictures', () => {
       set.pieces.map((p) => p.box.y0),
       [40, 190],
     );
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('nền mỗi món cách xa độ sáng của món: áo sáng nền xám đậm hơn, áo tối nền xám nhạt', () => {
+    for (let l = 0; l <= 100; l += 5) {
+      const bg = toLab(...(backgroundFor([l, 0, 0]) as [number, number, number]));
+      assert.ok(Math.abs(bg[0] - l) >= RENDER.backgroundGap - 1, `L ${l}: nền L ${bg[0].toFixed(1)}`);
+      assert.ok(Math.abs(bg[1]) < 1 && Math.abs(bg[2]) < 1, 'xám trung tính');
+    }
+    assert.ok(toLab(...(backgroundFor(toLab(0xf6, 0xf6, 0xf6)) as [number, number, number]))[0] < 70, 'áo trắng');
+    assert.ok(toLab(...(backgroundFor([22, 8, -35]) as [number, number, number]))[0] > 85, 'áo navy');
+  });
+
+  it('ảnh cắt phải giữ trọn món: nền gần trùng bóng của áo, hay vẽ nhiều món, thì không đạt', async () => {
+    // The real drawing: the cut keeps under half of the shirt.
+    const real = await cutQuality(WHITE_SHIRT, 'top');
+    assert.ok(real.kept < TRYON.minKept, `kept ${real.kept}`);
+    assert.equal(real.many, false);
+
+    const dir = mkdtempSync(join(tmpdir(), 'cut-'));
+    const W = 300;
+    const H = 450;
+    // A light grey garment shaded from 238 down to 200 on its left, on `bg`, with a soft contact shadow.
+    const shaded = async (bg: number, name: string) => {
+      const px = Buffer.alloc(W * H * 3, bg);
+      for (let y = 60; y < 380; y++)
+        for (let x = 80; x < 220; x++)
+          px.fill(Math.round(200 + ((x - 80) / 140) * 38), (y * W + x) * 3, (y * W + x) * 3 + 3);
+      for (let x = 85; x < 225; x++)
+        for (let y = 380; y < 386; y++) px.fill(bg - 8, (y * W + x) * 3, (y * W + x) * 3 + 3);
+      const f = join(dir, name);
+      await sharp(px, { raw: { width: W, height: H, channels: 3 } })
+        .png()
+        .toFile(f);
+      return f;
+    };
+    assert.ok((await cutQuality(await shaded(0xd4, 'light.png'), 'top')).kept < TRYON.minKept, 'nền xám nhạt');
+    const garment = toLab(219, 219, 219);
+    const bg = backgroundFor(garment)[0];
+    assert.ok((await cutQuality(await shaded(bg, 'contrast.png'), 'top')).kept > 0.95, 'nền theo backgroundFor');
+
+    // Three tees side by side: one is kept, and the drawing is said to show several.
+    const px = Buffer.alloc(W * H * 3, 0xe8);
+    for (const x0 of [20, 115, 210])
+      for (let y = 150; y < 300; y++) for (let x = x0; x < x0 + 70; x++) px.set([30, 40, 90], (y * W + x) * 3);
+    await sharp(px, { raw: { width: W, height: H, channels: 3 } })
+      .png()
+      .toFile(join(dir, 'three.png'));
+    const three = await cutQuality(join(dir, 'three.png'), 'top');
+    assert.ok(three.kept < TRYON.minKept && three.many);
+    // A set is two pieces by design.
+    const set = await cutQuality(join(dir, 'three.png'), 'set');
+    assert.equal(set.many, false);
     rmSync(dir, { recursive: true, force: true });
   });
 

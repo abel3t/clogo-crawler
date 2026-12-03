@@ -150,7 +150,14 @@ export const RENDER = {
   // A recolour may lighten the drawing by this much L at most: a dark drawing turned light comes out flat.
   recolorLighterMax: 30,
   clippedMax: 0.02, // share of recoloured pixels outside sRGB above which the recolour is not trusted
-  minContrast: 12, // ΔE between a recoloured garment and its background below which the background changes
+  // ΔE between a recoloured garment and its background below which the background changes (to backgroundFor). 25,
+  // not 12: a white shirt on #d4d4d4 (ΔE ~9) lost its shaded parts to the background (03/12).
+  minContrast: 25,
+  // The background a garment is drawn on (backgroundFor): a neutral grey this much L away from the garment's main
+  // colour, darker for a garment at least `lightGarmentL`, else light. The model chose light grey for white shirts,
+  // and their shading then reached the background's colour (03/12).
+  backgroundGap: 35,
+  lightGarmentL: 60,
   // Several colours drawn in one image are cropped and enlarged to the card: at most this much (a 2×2 T-shirt grid,
   // ×1.7, looked as sharp as a single drawing on the card; lanczos, Swin2SR gained little for ~1 min a cell).
   layoutScaleMax: 1.75,
@@ -190,6 +197,11 @@ export const TRYON = {
     { re: /./, women: 60, men: 70 }, // áo thun and any other top
   ] as { re: RegExp; slot?: string; women: number; men: number }[],
   minShare: 0.05, // a garment smaller than this share of its drawing is a bad cut: needs review
+  // The cut must keep this much of what the recolour's mask calls garment (ml/tryon.ts cutQuality): whole cuts kept
+  // ≥ 0.85, ghosts and shreds ≤ 0.47 (366 staging drawings, 03/12).
+  minKept: 0.75,
+  // A second piece at least this share of the biggest: the garment is drawn more than once (not a set).
+  manyMin: 0.3,
 };
 
 // ⑥ Enrich.

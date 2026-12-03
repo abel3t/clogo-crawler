@@ -3,7 +3,7 @@
 // and the try-on pieces. Loaded only by an agent that takes those steps.
 export { runClaude } from './claude.ts';
 export { TRYON } from './config.ts';
-export { cutPieces, defaultLength, placePiece } from './ml/tryon.ts';
+export { cutPieces, cutQuality, defaultLength, placePiece, usedPieces } from './ml/tryon.ts';
 export { chartLength, readSizeChart } from './sizes.ts';
 export { analyse, type ImagesData, loadModels, type Models, type Photo } from './stages/images.ts';
 export { pickSource, type RenderOut, renderProduct } from './stages/render.ts';

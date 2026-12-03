@@ -227,7 +227,5 @@ export function fromLab([l, a, b]: Lab): { rgb: [number, number, number]; clippe
   return { rgb, clipped };
 }
 
-export const hex = (lab: Lab) =>
-  `#${fromLab(lab)
-    .rgb.map((c) => c.toString(16).padStart(2, '0'))
-    .join('')}`;
+export const rgbHex = (rgb: readonly number[]) => `#${rgb.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+export const hex = (lab: Lab) => rgbHex(fromLab(lab).rgb);

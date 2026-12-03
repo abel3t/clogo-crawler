@@ -160,7 +160,8 @@ very soft contact shadows, no lines between cells, no text, no person.`;
 }
 
 // One colour redrawn alone from the product's drawing (a cell that failed, or a group of one).
-export function recolourPrompt(name: string): string {
+// `background`: the colour to draw it on (backgroundFor the variant's colour).
+export function recolourPrompt(name: string, background = '#ebebeb'): string {
   return `Call the built-in image_gen tool exactly once to draw ONE portrait image (1024x1536). Then reply with only
 the word: done. Do not run any command, do not read or write any file.
 
@@ -168,8 +169,7 @@ Image 1 is our catalog drawing of a garment; image 2 is the shop's photo of the 
 "${name}" (it may be worn by a person, with jewellery or a watermark: ignore those). Redraw image 1 with every color of
 image 2 in the same places (body, collar, cuffs, trim). Keep everything else identical to image 1: shape, proportions,
 flat-lay framing, neckline, sleeves, hem, fabric, light and shadow. Color exactly as in image 2, no brightening, no hue
-shift. Plain neutral background that contrasts with the garment, very soft contact shadow, photorealistic, sharp. No
-text, no person.`;
+shift. Plain ${background} background, very soft contact shadow, photorealistic, sharp. No text, no person.`;
 }
 
 // The cells of a layout drawing, each saved as its own PNG. A cell whose garment runs into its edge was not drawn

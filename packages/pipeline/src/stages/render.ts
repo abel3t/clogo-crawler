@@ -4,7 +4,7 @@
 //   1. Source: the first gallery photo that has what a drawing needs — the whole garment, one garment, facing the
 //      camera (a symmetric outline), a product shot or the garment worn. Usually the listing's first photo.
 //   2. draw   Codex redraws it as a studio flat lay ("style D", chosen 29/11: pressed, fastened as sold, laid flat
-//      from above, on a plain background that contrasts with it), in its colour, as one image.
+//      from above, on the plain grey backgroundFor gives its colour), in its colour, as one image.
 //   3. Checks (free): colour ΔE and shape similarity against the source photo's own cutout. Claude reviews the
 //      drawing next to the source (~7k tokens) only when the product has a print or a pattern, or the colour is off;
 //      a major problem rejects it.
@@ -17,12 +17,12 @@ import sharp from 'sharp';
 import { runClaude } from '../claude.ts';
 import { runCodex } from '../codex.ts';
 import { dataPath, RENDER, TRYON } from '../config.ts';
-import { gap, type Look, look } from '../ml/fidelity.ts';
+import { gap, type Look, look, rgbHex } from '../ml/fidelity.ts';
 import { readText, textOnFabric } from '../ml/ocr.ts';
-import { isPlain, mainColour, recolor, recolorable } from '../ml/recolor.ts';
+import { backgroundFor, isPlain, mainColour, recolor, recolorable } from '../ml/recolor.ts';
 import { backgroundMask, cutout, type Segmenter, writeCutout } from '../ml/segment.ts';
 import type { Siglip } from '../ml/siglip.ts';
-import { cutPieces } from '../ml/tryon.ts';
+import { cutQuality } from '../ml/tryon.ts';
 import type { Category, Entry } from '../types.ts';
 import { dot } from '../util.ts';
 import type { ImagesData, Photo } from './images.ts';
@@ -56,8 +56,8 @@ Rules:
   buttons, zips, pockets, seams, pleats, prints, stripes, checks, embroidery, printed logos and lettering, fabric look.
   Add or remove nothing. Remove watermarks.
 - Laid perfectly flat, shot straight from above, symmetric, centered, garment about 85% of the image height.
-- Background: one plain neutral color that contrasts with the garment so its edges read clearly; very soft contact
-  shadow; even studio light; photorealistic, sharp. Portrait image, 1024x1536.
+- Background: the one plain neutral color given for this item, exactly, so the garment's edges and its shading
+  stand clear of it; very soft contact shadow; even studio light; photorealistic, sharp. Portrait image, 1024x1536.
 Layout by type:
 - top: sleeves straight down along the sides (short sleeves flat out to the sides); a hood flat behind the collar.
 - bottom: waistband at the top, legs straight, parallel and the same length.
@@ -65,8 +65,15 @@ Layout by type:
 - set: the top laid above the bottom, centered on the same line, with a clear gap of background between them (they
   do not touch or overlap), so each piece can be cut out whole.`;
 
-// `fix`: what Claude found wrong in a first drawing, for the second one.
-export function drawPrompt(category: Category, facts: string[], printLines: string[], fix: string[] = []) {
+// `fix`: what Claude found wrong in a first drawing, for the second one. `background`: the colour to draw it on
+// (backgroundFor), a light grey when not given.
+export function drawPrompt(
+  category: Category,
+  facts: string[],
+  printLines: string[],
+  fix: string[] = [],
+  background = '#ebebeb',
+) {
   return `Call the built-in image_gen tool exactly once to draw ONE portrait image (1024x1536). Then reply with only
 the word: done. Do not run any command, do not read or write any file, do not print, encode or describe the image.
 
@@ -74,6 +81,7 @@ ${STYLE}
 
 This item:
 Type: ${category}${category === 'set' ? ' (a matching top and bottom sold together, drawn together)' : ''}
+Background: plain ${background}
 ${facts.length ? `Listing (Vietnamese): ${facts.join('; ')}\n` : ''}${
   printLines.length
     ? `Small print lines on it (read from the photo): ${printLines.map((t) => `"${t}"`).join(', ')}. Write them exactly like this; copy all other lettering exactly from the photo.\n`
@@ -177,14 +185,20 @@ export async function cutDrawing(m: Models, raw: string, category: Category, out
   return (await cutout(await m.segment(jpg), category, jpg, out)) ? out : null;
 }
 
-// The garment's share of a drawing, cut from its background as the try-on pictures are. Too small: the background
-// does not contrast with the garment (a white tee drawn on near-white, 29/11), so neither a card nor a try-on picture
-// can be cut from it, and a recolour of it only colours the outline.
-export async function garmentShare(raw: string): Promise<number> {
-  const c = await cutPieces(raw);
-  return c.pieces.reduce((s, p) => s + p.area, 0) / (c.w * c.h);
-}
+// What keeps a drawing from being cut out whole, as the try-on pictures are cut (ml/tryon.ts cutQuality): the
+// background too close to the garment (a white tee drawn on near-white, 29/11; a white linen shirt on light grey whose
+// shaded shoulder went with the background, 03/12), or the garment drawn more than once. Such a drawing gives broken
+// try-on pictures, and a recolour of it keeps the lost part in the old colour.
 const NO_CONTRAST = 'Nền gần trùng màu món đồ: không tách được món khỏi nền (nền phải tương phản rõ với món)';
+const MANY = 'Ảnh vẽ có nhiều món: chỉ vẽ đúng một món';
+export async function cutProblems(raw: string, category: Category): Promise<Problem[] | undefined> {
+  const q = await cutQuality(raw, category);
+  if (q.share >= TRYON.minShare && q.kept >= TRYON.minKept) return undefined;
+  return [{ severity: 'major', text: q.many ? MANY : NO_CONTRAST }];
+}
+
+// The background a garment is drawn on, from the colour of its photo's cutout.
+export const backgroundOf = async (cutFile: string) => rgbHex(backgroundFor(mainColour(await look(cutFile))));
 
 // SigLIP similarity of two pictures' shapes, in greyscale so lighting and colour cast count less.
 async function shapeSimilarity(m: Models, a: string, b: string) {
@@ -331,7 +345,8 @@ async function drawFromPhoto(
   const job = join(dir, color || '_', fix.length ? 'retry' : '');
   const ocr = readText([shot.file]).get(shot.file) ?? [];
   const printLines = shot.mask ? smallPrintLines(await textOnFabric(ocr, shot.mask)) : [];
-  const drawn = await drawWith(job, [shot.file], drawPrompt(category, facts, printLines, fix));
+  const background = await backgroundOf(shot.cut);
+  const drawn = await drawWith(job, [shot.file], drawPrompt(category, facts, printLines, fix, background));
   if (!drawn.raw) return null;
   const file = join(dir, `${color || '_'}-${RENDER.promptVersion}.webp`);
   const out: RenderOut = {
@@ -346,8 +361,9 @@ async function drawFromPhoto(
     ok: false,
     tokens: drawn.tokens,
   };
-  if ((await garmentShare(drawn.raw)) < TRYON.minShare) {
-    out.problems = [{ severity: 'major', text: NO_CONTRAST }];
+  const cutProblem = await cutProblems(drawn.raw, category);
+  if (cutProblem) {
+    out.problems = cutProblem;
     return fix.length ? out : retryWith(out);
   }
   const cut = await cutDrawing(m, drawn.raw, category, join(job, 'drawing.cut.png'));
@@ -405,8 +421,9 @@ async function finishColour(
     ok: false,
     tokens,
   };
-  if ((await garmentShare(raw)) < TRYON.minShare) {
-    out.problems = [{ severity: 'major', text: NO_CONTRAST }];
+  const cutProblem = await cutProblems(raw, category);
+  if (cutProblem) {
+    out.problems = cutProblem;
     return out;
   }
   const cut = await cutDrawing(m, raw, category, raw.replace(/\.png$/, '.cut.png'));
@@ -529,7 +546,11 @@ export async function renderColours(
   // that fails is drawn again alone, once.
   const drawnByAi = new Map<string, { v: VariantPhoto; r: RenderOut; cell: boolean }>();
   const alone = async (v: VariantPhoto) => {
-    const drawn = await drawWith(join(base.file, '..', v.key, 'alone'), [base.raw, v.file], recolourPrompt(v.name));
+    const drawn = await drawWith(
+      join(base.file, '..', v.key, 'alone'),
+      [base.raw, v.file],
+      recolourPrompt(v.name, rgbHex(backgroundFor(mainColour(v.look)))),
+    );
     if (drawn.raw)
       drawnByAi.set(v.key, {
         v,

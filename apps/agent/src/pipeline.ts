@@ -73,6 +73,9 @@ export type Pipeline = {
   readSizeChart(dir: string, url: string): Promise<{ chart: SizeChart | null; tokens: number }>;
   chartLength(chart: SizeChart | null, part: 'top' | 'bottom' | 'dress'): { cm: number; size: string } | null;
   cutPieces(raw: string): Promise<Cut>;
+  // The pieces a try-on picture is made of, and whether they are the whole garment (ml/tryon.ts).
+  usedPieces(cut: Cut, category: string): Cut['pieces'];
+  cutQuality(raw: string, category: string, cut?: Cut): Promise<{ share: number; kept: number; many: boolean }>;
   placePiece(
     cut: Cut,
     piece: Cut['pieces'][number],
@@ -82,7 +85,7 @@ export type Pipeline = {
     out: string,
   ): Promise<Placed>;
   defaultLength(title: string, slot: string, gender: 'women' | 'men'): number;
-  TRYON: { frames: Record<string, unknown>; minShare: number };
+  TRYON: { frames: Record<string, unknown>; minShare: number; minKept: number };
 };
 
 // Whether this install has the picture steps' code and libraries: the repository's packages, or (the app's bundle)
@@ -125,6 +128,8 @@ export async function loadPipeline(dataDir: string, pictures: boolean): Promise<
           readSizeChart: pic.readSizeChart,
           chartLength: pic.chartLength,
           cutPieces: pic.cutPieces,
+          usedPieces: pic.usedPieces,
+          cutQuality: pic.cutQuality,
           placePiece: pic.placePiece,
           defaultLength: pic.defaultLength,
           pickSource: pic.pickSource,

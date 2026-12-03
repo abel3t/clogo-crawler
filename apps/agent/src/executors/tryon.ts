@@ -37,7 +37,11 @@ export function tryonExecutor(p: Pipeline): Executor {
       const problems: string[] = [];
       if (cut.plain < 0.9) problems.push('background_not_plain');
       if (category === 'set' && cut.pieces.length !== 2) problems.push(`set_pieces_${cut.pieces.length}`);
-      const pieces = category === 'set' ? cut.pieces.slice(0, 2) : [[...cut.pieces].sort((a, b) => b.area - a.area)[0]];
+      // A cut that lost part of the garment (its shading went with a background too close to it) or kept one of
+      // several drawn garments: every picture from it is checked by a person.
+      const quality = await p.cutQuality(r.raw, category, cut);
+      if (quality.kept < p.TRYON.minKept) problems.push(quality.many ? 'cut_many' : 'cut_partial');
+      const pieces = p.usedPieces(cut, category);
       for (const [k, piece] of pieces.entries()) {
         const group = groups[k] as string;
         if (!piece || !(group in p.TRYON.frames)) continue;
