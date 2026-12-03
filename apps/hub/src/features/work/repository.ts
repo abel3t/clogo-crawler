@@ -21,6 +21,24 @@ function target(key: WorkKey): { t: typeof CrawlItems; where: SQL | undefined } 
   };
 }
 
+// A product as the admin page's list shows it (listItems).
+export type ListedItem = {
+  region: string;
+  marketplace: string;
+  itemId: string;
+  url: string;
+  itemState: ItemState;
+  step: Step;
+  status: string;
+  rejectReason: string | null;
+  lastError: string | null;
+  facts: string | null;
+  commissionRate: number | null;
+  files: string | null;
+  updatedAt: string;
+  changedAt: string | null;
+};
+
 const TABLE = { item: 'CrawlItems', keyword: 'Keywords' } as const;
 type Table = keyof typeof TABLE;
 const workIndex = (table: Table) => sql.raw(`${TABLE[table]} INDEXED BY ${TABLE[table]}_step_priority_notBefore_idx`);
@@ -518,6 +536,58 @@ export const workRepository = {
     return db.all<{ itemId: string; step: Step; status: string; lastError: string; updatedAt: string }>(sql`
       SELECT itemId, step, status, lastError, updatedAt FROM CrawlItems
       WHERE lastError IS NOT NULL AND lastError NOT LIKE 'stopped:%' ORDER BY updatedAt DESC LIMIT ${limit}`);
+  },
+
+  // The admin page's product list: one state, newest first, from a cursor (updatedAt, itemId) on.
+  async listItems(
+    db: Db,
+    states: ItemState[],
+    limit: number,
+    after: { at: string; itemId: string } | null,
+  ): Promise<ListedItem[]> {
+    return db.all<ListedItem>(sql`
+      SELECT region, marketplace, itemId, url, itemState, step, status, rejectReason, lastError, facts, commissionRate,
+        files, updatedAt, changedAt
+      FROM CrawlItems
+      WHERE itemState IN (${sql.join(
+        states.map((s) => sql`${s}`),
+        sql`, `,
+      )})
+        ${after ? sql`AND (updatedAt, itemId) < (${after.at}, ${after.itemId})` : sql``}
+      ORDER BY updatedAt DESC, itemId DESC LIMIT ${limit}`);
+  },
+
+  async itemForReview(db: Db, region: string, marketplace: string, itemId: string) {
+    const [row] = await db
+      .select()
+      .from(CrawlItems)
+      .where(
+        and(eq(CrawlItems.region, region), eq(CrawlItems.marketplace, marketplace), eq(CrawlItems.itemId, itemId)),
+      );
+    return row ?? null;
+  },
+
+  // The person's decision, only on the row as they saw it (unchanged since, and no agent working on it).
+  async applyReview(
+    db: Db,
+    key: { region: string; marketplace: string; itemId: string },
+    seenAt: string,
+    set: ItemSet,
+  ) {
+    const rows = await db
+      .update(CrawlItems)
+      .set(set)
+      .where(
+        and(
+          eq(CrawlItems.region, key.region),
+          eq(CrawlItems.marketplace, key.marketplace),
+          eq(CrawlItems.itemId, key.itemId),
+          eq(CrawlItems.updatedAt, seenAt),
+          sql`${CrawlItems.status} <> 'leased'`,
+        ),
+      )
+      .returning({ itemId: CrawlItems.itemId });
+    return rows.length > 0;
   },
 
   async openCounts(db: Db, table: Table) {

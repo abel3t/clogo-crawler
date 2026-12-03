@@ -10,6 +10,7 @@ import type { ImagesData, Models, Pipeline } from '../pipeline.ts';
 import {
   keepPicture,
   local,
+  NO_CONNECTION,
   OUT_OF_USES,
   pack,
   packOnly,
@@ -33,10 +34,14 @@ export function renderExecutor(p: Pipeline, models: () => Promise<Models>): Exec
       .renderProduct(await models(), e, d, [], { ai: colours === 'all' })
       .catch((err: unknown) => {
         // Codex out of uses is the person's plan, not the product: `quota` rests this step until the plan refills.
+        // Codex unable to reach OpenAI is this machine's network: `network` rests it a few minutes.
         tidy(p, `renders/${product.itemId}`);
         const said = String(err instanceof Error ? err.message : err);
         if (!said.startsWith('codex')) throw err;
-        throw new AgentFailure(OUT_OF_USES.test(said) ? 'quota' : 'error', said.slice(0, 400));
+        throw new AgentFailure(
+          OUT_OF_USES.test(said) ? 'quota' : NO_CONNECTION.test(said) ? 'network' : 'error',
+          said.slice(0, 400),
+        );
       })
       .finally(() => tidy(p, `images/${product.itemId}`));
     if (!out) return { result: { ok: false, reason: 'no_source', left: [] } satisfies RenderResult };

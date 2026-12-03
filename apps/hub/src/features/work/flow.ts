@@ -255,3 +255,38 @@ export function afterFailure(reason: FailReason, attempts: number, detail: strin
     uncount: false,
   };
 }
+
+// A person's decision on the admin page. approve: a try-on picture set the checks doubted goes on the app as it is.
+// retry: the step that stopped is done again (drawing, or cutting to size). drop: off the catalog for good, also off the
+// app if it was shown. Null: not possible in the state the product is in (an approve needs pictures to show; a product
+// with no usable photo cannot be drawn again).
+export type ReviewAction = 'approve' | 'retry' | 'drop';
+export function afterReview(
+  row: ItemRow & { rejectReason: string | null },
+  action: ReviewAction,
+  now: number,
+): ItemSet | null {
+  const waiting = row.itemState === 'needs_review';
+  if (action === 'approve') {
+    return waiting && row.step === 'tryon'
+      ? {
+          ...idle('refresh', refreshDueAt(now)),
+          itemState: 'active',
+          priority: REFRESH_PRIORITY,
+          rejectReason: null,
+        }
+      : null;
+  }
+  if (action === 'retry') {
+    if (!waiting || (row.step !== 'render' && row.step !== 'tryon')) return null;
+    if (row.rejectReason === 'render:no_source') return null;
+    return { ...toStep(row.step, now), itemState: 'candidate', rejectReason: null };
+  }
+  if (row.itemState === 'rejected' && row.rejectReason === 'review:dropped') return null;
+  return {
+    ...idle('refresh', null),
+    itemState: 'rejected',
+    rejectReason: 'review:dropped',
+    rejections: row.rejections + 1,
+  };
+}

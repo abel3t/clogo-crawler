@@ -163,6 +163,35 @@ describe('runner', () => {
     expect(leases.at(-1)?.agent.kinds).toEqual(['images']);
   });
 
+  it('không kết nối được dịch vụ (Codex qua VPN bị từ chối): báo network, nghỉ loại đó một lúc', async () => {
+    const { hub, failed } = fakeHub([task('render', 'r1'), task('tryon', 't1'), task('images', 'i1')]);
+    const runner = new Runner({
+      hub,
+      info,
+      slots: { render: 1, tryon: 1, images: 1 },
+      executors: {
+        render: async () => {
+          throw new AgentFailure('network', 'workspace routing discovery failed');
+        },
+        // An upload that never reached storage: Node's fetch says only "fetch failed".
+        tryon: async () => {
+          throw new TypeError('fetch failed');
+        },
+        images: async () => ({ result: { usable: true }, files: {} }),
+      },
+      workDir: workDir(),
+      log: () => {},
+      minIdleMs: 5,
+      maxIdleMs: 20,
+    });
+    const running = runner.run();
+    await until(() => failed.length === 2);
+    runner.stop();
+    await running;
+    expect(failed.map((f) => f.reason)).toEqual(['network', 'network']);
+    expect(runner.kinds()).toEqual(['images']);
+  });
+
   it('mất lease giữa chừng: bỏ việc, không trả gì; mất mạng lúc trả: giữ lại và gửi lại sau', async () => {
     let online = false;
     const { hub, done } = fakeHub([task('images', 'lost'), task('render', 'later')], {

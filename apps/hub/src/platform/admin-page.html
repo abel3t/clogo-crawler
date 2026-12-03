@@ -7,22 +7,28 @@
 <title>Clogo hub</title>
 <style>
   :root {
-    --bg: #f6f6f7; --card: #fff; --text: #18181b; --muted: #71717a; --line: #e4e4e7;
+    --bg: #f6f6f7; --card: #fff; --text: #18181b; --muted: #71717a; --line: #e4e4e7; --soft: #f4f4f5;
     --green: #16a34a; --amber: #d97706; --red: #dc2626; --blue: #2563eb; --bar: #e4e4e7;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b0b0d; --card: #17171a; --text: #f4f4f5; --muted: #a1a1aa; --line: #2a2a2e; --bar: #2a2a2e; }
+    :root { --bg: #0b0b0d; --card: #17171a; --text: #f4f4f5; --muted: #a1a1aa; --line: #2a2a2e; --soft: #202024; --bar: #2a2a2e; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
-  header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
   header h1 { font-size: 18px; margin: 0; }
   .env { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--line); }
   .env.prod { background: var(--red); color: #fff; }
-  header .right { margin-left: auto; display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 12px; }
+  header .right { margin-left: auto; display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 12px; }
   button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
   button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  button.good { background: var(--green); color: #fff; border-color: var(--green); }
+  button.danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, var(--line)); }
+  .tabs { display: inline-flex; background: var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
+  .tabs button { border: 0; background: transparent; padding: 5px 14px; border-radius: 8px; color: var(--muted); }
+  .tabs button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
   .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
   .tile, section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .tile { padding: 14px 16px; }
@@ -31,13 +37,14 @@
   .tile .sub { color: var(--muted); font-size: 12px; }
   section { padding: 16px; margin-bottom: 16px; }
   section h2 { font-size: 14px; margin: 0 0 12px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
   .grid2 section { margin-bottom: 0; }
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; padding: 0 8px 6px 0; }
   td { padding: 7px 8px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .muted { color: var(--muted); }
+  .small { font-size: 12px; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--muted); }
   .dot.on { background: var(--green); }
   .step { display: grid; grid-template-columns: 170px 1fr 220px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -45,194 +52,464 @@
   .step .who { color: var(--muted); font-size: 12px; }
   .bar { height: 8px; background: var(--bar); border-radius: 99px; overflow: hidden; display: flex; }
   .bar i { display: block; height: 100%; }
-  .bar .doing { background: var(--blue); }
-  .bar .ready { background: var(--amber); }
-  .bar .failed { background: var(--red); }
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); }
   .err { font-size: 12px; word-break: break-word; }
   .gate { max-width: 360px; margin: 80px auto; }
   .gate input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); margin: 10px 0; }
   .bad { color: var(--red); }
+  .good-text { color: var(--green); }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; text-align: left; padding: 0; }
+  .card:hover { border-color: var(--muted); }
+  .thumb { aspect-ratio: 1; background: var(--soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .card .title { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
+  .card .price { font-weight: 650; }
+  .reason { font-size: 12px; color: var(--amber); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { display: flex; justify-content: center; margin-top: 16px; }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  dialog { border: 0; border-radius: 14px; padding: 0; width: min(980px, 94vw); max-height: 90vh; background: var(--card); color: var(--text); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  .dlg-head { position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start; z-index: 1; }
+  .dlg-head h3 { margin: 0; font-size: 15px; flex: 1; }
+  .dlg-body { padding: 16px 18px 8px; }
+  .dlg-foot { position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 18px; display: flex; gap: 8px; align-items: center; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 12px; }
+  .facts b { font-variant-numeric: tabular-nums; }
+  .pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .pics figure { margin: 0; background: var(--soft); border-radius: 8px; overflow: hidden; }
+  .pics img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+  .pics figcaption { font-size: 11px; color: var(--muted); padding: 4px 6px; word-break: break-all; }
+  h4 { font-size: 13px; margin: 0 0 8px; }
+  .problems { margin: 0 0 16px; padding-left: 18px; font-size: 13px; }
+  .note { background: var(--soft); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 14px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 13px; z-index: 10; }
   @media (max-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } .step { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
 <body>
 <main id="root"></main>
+<dialog id="dlg"></dialog>
 <script>
 // The hub's key stays in this browser only; every call sends it as the admin API asks.
-var KEY_STORE = 'clogo-hub-key';
-var root = document.getElementById('root');
-var host = location.hostname;
-var envName = host.indexOf('staging') >= 0 ? 'staging' : host.indexOf('localhost') >= 0 || host.indexOf('127.') === 0 ? 'local' : 'production';
+const KEY_STORE = 'clogo-hub-key';
+const root = document.getElementById('root');
+const dlg = document.getElementById('dlg');
+const host = location.hostname;
+const envName = host.includes('staging') ? 'staging' : host.includes('localhost') || host.startsWith('127.') ? 'local' : 'production';
 
-var STEPS = [
+const STEPS = [
   { step: 'gate', name: 'Kiểm AccessTrade', who: 'hub tự làm' },
   { step: 'pdp', name: 'Đọc sản phẩm mới', who: 'máy + Chrome' },
   { step: 'images', name: 'Chọn ảnh gốc', who: 'máy có bộ AI ảnh' },
   { step: 'render', name: 'AI vẽ ảnh sạch', who: 'máy có Codex + Claude' },
-  { step: 'tryon', name: 'Cắt đồ theo size', who: 'máy có Claude' }
+  { step: 'tryon', name: 'Cắt đồ theo size', who: 'máy có Claude' },
 ];
-var STATES = [
+const STATES = [
   ['active', 'Đang trên app'],
   ['out_of_stock', 'Hết hàng (ẩn)'],
   ['needs_review', 'Chờ người xem'],
   ['rejected', 'Bị loại'],
-  ['removed', 'Đã gỡ khỏi TikTok']
+  ['removed', 'Đã gỡ khỏi TikTok'],
 ];
-var KIND = { search: 'Tìm', pdp: 'Đọc', refresh: 'Cập nhật', images: 'Ảnh gốc', render: 'Vẽ', tryon: 'Size' };
+const KIND = { search: 'Tìm', pdp: 'Đọc', refresh: 'Cập nhật', images: 'Ảnh gốc', render: 'Vẽ', tryon: 'Size' };
+const ITEM_TABS = [
+  ['shown', 'Đang trên app', ['active', 'out_of_stock']],
+  ['review', 'Chờ người xem', ['needs_review']],
+  ['rejected', 'Bị loại', ['rejected', 'removed']],
+];
+const CATEGORY = { top: 'Áo', bottom: 'Quần, chân váy', dress: 'Váy, đầm', outerwear: 'Áo khoác', set: 'Set' };
+const GENDER = { women: 'Nữ', men: 'Nam', unisex: 'Unisex' };
+const RULE = { rating: 'sao thấp', reviews: 'ít đánh giá', sold: 'bán ít', sizes: 'hết size' };
+const TRYON_PROBLEM = {
+  background_not_plain: 'nền bản vẽ chưa trơn',
+  cut_small: 'món đồ quá nhỏ trong ảnh',
+  over_frame_width: 'rộng quá khung người',
+  over_frame_height: 'dài quá khung người',
+};
+const tryonProblem = (p) => TRYON_PROBLEM[p] || (p.startsWith('set_pieces_') ? `set tách ra ${p.slice(11)} mảnh (cần 2)` : p);
 
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-}
-function n(x) { return Number(x || 0).toLocaleString('vi-VN'); }
-function ago(iso) {
+const state = { view: 'overview', overview: null, tab: 'review', list: [], next: null, loadingList: false };
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const n = (x) => Number(x || 0).toLocaleString('vi-VN');
+const money = (x) => (x ? `${n(x)}₫` : '–');
+const ago = (iso) => {
   if (!iso) return 'chưa bao giờ';
-  var s = Math.round((Date.now() - Date.parse(iso)) / 1000);
+  const s = Math.round((Date.now() - Date.parse(iso)) / 1000);
   if (s < 60) return 'vừa xong';
-  if (s < 3600) return Math.floor(s / 60) + ' phút trước';
-  if (s < 86400) return Math.floor(s / 3600) + ' giờ trước';
-  return Math.floor(s / 86400) + ' ngày trước';
+  if (s < 3600) return `${Math.floor(s / 60)} phút trước`;
+  if (s < 86400) return `${Math.floor(s / 3600)} giờ trước`;
+  return `${Math.floor(s / 86400)} ngày trước`;
+};
+const when = (iso) =>
+  iso ? new Date(iso).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '–';
+
+// Why a product waits for a person or was turned down, in a person's words.
+function reasonText(r) {
+  if (!r) return '';
+  if (r === 'tryon') return 'Ảnh cắt theo size bị nghi có vấn đề';
+  if (r === 'render:no_source') return 'Không có ảnh gốc đủ tốt để vẽ';
+  if (r === 'render:failed') return 'AI vẽ lỗi, chưa có bản vẽ';
+  if (r === 'render:quota') return 'Hết lượt AI giữa chừng';
+  if (r.startsWith('render:')) return `Bản vẽ khác ảnh thật: ${r.slice(7)}`;
+  if (r === 'review:dropped') return 'Bạn đã bỏ';
+  if (r === 'gate') return 'Không có trong AccessTrade';
+  if (r === 'gate:left_feed') return 'Đã rời AccessTrade';
+  if (r === 'images:no_source') return 'Không có ảnh gốc dùng được';
+  if (r === 'images:no_clean_image') return 'Ảnh nào cũng có chữ hoặc watermark';
+  if (r.startsWith('images:')) return `Ảnh không dùng được (${r.slice(7)})`;
+  if (r.startsWith('scope:')) return `Ngoài phạm vi: ${r.slice(6).replace(/(policy_flag|missing_tag): /g, '')}`;
+  const rules = r.split(',').map((x) => RULE[x]);
+  if (rules.every(Boolean)) return `Không đạt luật lọc: ${rules.join(', ')}`;
+  return r;
 }
-function when(iso) {
-  if (!iso) return '–';
-  return new Date(iso).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+
+const api = async (path, init = {}) => {
+  const key = localStorage.getItem(KEY_STORE);
+  const res = await fetch(path, {
+    ...init,
+    headers: { authorization: `Bearer ${key}`, ...(init.body ? { 'content-type': 'application/json' } : {}) },
+  });
+  if (res.status === 401) {
+    localStorage.removeItem(KEY_STORE);
+    gate('Key không đúng.');
+    throw new Error('key');
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(body.error?.message || `HTTP ${res.status}`), { code: body.error?.code });
+  return body;
+};
+
+function toast(text) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = text;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
 }
 
 function gate(message) {
-  root.innerHTML =
-    '<div class="gate"><section><h2>Clogo hub · ' + esc(envName) + '</h2>' +
-    '<div class="muted">Nhập key của hub (HUB_KEY). Key chỉ lưu trong trình duyệt này.</div>' +
-    '<input id="key" type="password" autocomplete="off" placeholder="HUB_KEY">' +
-    (message ? '<div class="bad">' + esc(message) + '</div>' : '') +
-    '<button class="primary" id="go">Vào</button></section></div>';
-  var go = () => {
-    var v = document.getElementById('key').value.trim();
+  root.innerHTML = `<div class="gate"><section><h2>Clogo hub · ${esc(envName)}</h2>
+    <div class="muted">Nhập key của hub (HUB_KEY). Key chỉ lưu trong trình duyệt này.</div>
+    <input id="key" type="password" autocomplete="off" placeholder="HUB_KEY">
+    ${message ? `<div class="bad">${esc(message)}</div>` : ''}
+    <button class="primary" id="go">Vào</button></section></div>`;
+  const go = () => {
+    const v = document.getElementById('key').value.trim();
     if (!v) return;
     localStorage.setItem(KEY_STORE, v);
-    load();
+    start();
   };
   document.getElementById('go').onclick = go;
-  document.getElementById('key').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  document.getElementById('key').onkeydown = (e) => {
+    if (e.key === 'Enter') go();
+  };
   document.getElementById('key').focus();
 }
 
-function render(d) {
-  var byStep = {};
-  var byState = {};
-  var waiting = 0;
-  d.items.forEach((r) => {
+// --- the page around both tabs ------------------------------------------------------------------------------------
+
+function counts(d) {
+  const byStep = {};
+  const byState = {};
+  let waiting = 0;
+  for (const r of d.items) {
     byState[r.itemState] = (byState[r.itemState] || 0) + r.n;
-    if (r.itemState !== 'candidate') return;
-    var s = byStep[r.step] || (byStep[r.step] = { ready: 0, leased: 0, failed: 0, idle: 0 });
-    s[r.status] = (s[r.status] || 0) + r.n;
+    if (r.itemState !== 'candidate') continue;
+    byStep[r.step] ??= { ready: 0, leased: 0, failed: 0, idle: 0 };
+    byStep[r.step][r.status] = (byStep[r.step][r.status] || 0) + r.n;
     if (r.status === 'ready') waiting += r.n;
-  });
-  var online = d.agents.filter((a) => a.online).length;
-  var active = d.agents.filter((a) => a.isActive).length;
-  var b = d.budget;
-  var budgetState = b.state === 'hard' ? 'đã dừng giao việc' : b.state === 'soft' ? 'chỉ giao việc cập nhật' : 'bình thường';
+  }
+  return { byStep, byState, waiting };
+}
 
-  var html = '';
-  html += '<header><h1>Clogo hub</h1><span class="env ' + (envName === 'production' ? 'prod' : '') + '">' + esc(envName) + '</span>' +
-    '<div class="right"><span>Cập nhật ' + new Date(d.now).toLocaleTimeString('vi-VN') + ' · tự làm mới mỗi phút</span>' +
-    '<button id="refresh">Làm mới</button><button id="logout">Đổi key</button></div></header>';
+function draw() {
+  const d = state.overview;
+  const head = `<header><h1>Clogo hub</h1><span class="env ${envName === 'production' ? 'prod' : ''}">${esc(envName)}</span>
+    <div class="tabs"><button data-view="overview" class="${state.view === 'overview' ? 'on' : ''}">Tổng quan</button>
+    <button data-view="items" class="${state.view === 'items' ? 'on' : ''}">Sản phẩm</button></div>
+    <div class="right">${d ? `<span>Cập nhật ${new Date(d.now).toLocaleTimeString('vi-VN')}</span>` : ''}
+    <button id="refresh">Làm mới</button><button id="logout">Đổi key</button></div></header>`;
+  root.innerHTML = head + (state.view === 'overview' ? overviewHtml() : itemsHtml());
+  for (const b of root.querySelectorAll('[data-view]')) {
+    b.onclick = () => {
+      state.view = b.dataset.view;
+      if (state.view === 'items' && !state.list.length) loadList(true);
+      draw();
+    };
+  }
+  document.getElementById('refresh').onclick = () => {
+    loadOverview();
+    if (state.view === 'items') loadList(true);
+  };
+  document.getElementById('logout').onclick = () => {
+    localStorage.removeItem(KEY_STORE);
+    gate();
+  };
+  if (state.view === 'items') bindItems();
+}
 
-  html += '<div class="tiles">' +
-    tile('Máy đang chạy', online + ' / ' + active, 'máy đã kết nối') +
-    tile('Đang trên app', n(byState.active), n(d.changedToday) + ' món đổi hôm nay') +
-    tile('Việc đang chờ', n(waiting), 'sản phẩm chờ ở các bước') +
-    tile('D1 ghi hôm nay', n(b.rowsWritten), 'ngưỡng ' + n(b.soft) + ' · ' + budgetState) +
-    '</div>';
+// --- overview -----------------------------------------------------------------------------------------------------
+
+const tile = (label, value, sub) =>
+  `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`;
+
+function overviewHtml() {
+  const d = state.overview;
+  if (!d) return '<div class="empty">Đang tải…</div>';
+  const { byStep, byState, waiting } = counts(d);
+  const online = d.agents.filter((a) => a.online).length;
+  const active = d.agents.filter((a) => a.isActive).length;
+  const b = d.budget;
+  const budgetState = b.state === 'hard' ? 'đã dừng giao việc' : b.state === 'soft' ? 'chỉ giao việc cập nhật' : 'bình thường';
+  let html = `<div class="tiles">
+    ${tile('Máy đang chạy', `${online} / ${active}`, 'máy đã kết nối')}
+    ${tile('Đang trên app', n(byState.active), `${n(d.changedToday)} món đổi hôm nay`)}
+    ${tile('Việc đang chờ', n(waiting), 'sản phẩm chờ ở các bước')}
+    ${tile('D1 ghi hôm nay', n(b.rowsWritten), `ngưỡng ${n(b.soft)} · ${budgetState}`)}</div>`;
 
   html += '<section><h2>Máy kết nối</h2>';
   if (!d.agents.length) html += '<div class="muted">Chưa có máy nào.</div>';
   else {
     html += '<table><tr><th>Máy</th><th>Lần cuối</th><th>Mạng</th><th>Nhận việc</th><th>Bản</th></tr>';
-    d.agents.forEach((a) => {
-      html += '<tr' + (a.isActive ? '' : ' class="muted"') + '><td><span class="dot' + (a.online ? ' on' : '') + '"></span>' + esc(a.name) +
-        (a.isActive ? '' : ' (đã thu hồi)') + '</td><td>' + ago(a.lastSeenAt) + '</td><td>' + esc(a.network || '–') + '</td><td><div class="chips">' +
-        (a.kinds || []).map((k) => '<span class="chip">' + esc(KIND[k] || k) + '</span>').join('') +
-        '</div></td><td>' + esc(a.version || '–') + '</td></tr>';
-    });
+    for (const a of d.agents) {
+      html += `<tr${a.isActive ? '' : ' class="muted"'}><td><span class="dot${a.online ? ' on' : ''}"></span>${esc(a.name)}${a.isActive ? '' : ' (đã thu hồi)'}</td>
+        <td>${ago(a.lastSeenAt)}</td><td>${esc(a.network || '–')}</td>
+        <td><div class="chips">${(a.kinds || []).map((k) => `<span class="chip">${esc(KIND[k] || k)}</span>`).join('')}</div></td>
+        <td>${esc(a.version || '–')}</td></tr>`;
+    }
     html += '</table>';
   }
   html += '</section>';
 
-  var most = 1;
-  STEPS.forEach((s) => { var c = byStep[s.step]; if (c) most = Math.max(most, c.ready + c.leased + c.failed); });
+  let most = 1;
+  for (const s of STEPS) {
+    const c = byStep[s.step];
+    if (c) most = Math.max(most, c.ready + c.leased + c.failed);
+  }
+  const w = (x) => `${((x / most) * 100).toFixed(2)}%`;
   html += '<section><h2>Sản phẩm đang đi qua các bước</h2>';
-  STEPS.forEach((s) => {
-    var c = byStep[s.step] || { ready: 0, leased: 0, failed: 0 };
-    var w = (x) => (x / most * 100).toFixed(2) + '%';
-    html += '<div class="step"><div><div>' + s.name + '</div><div class="who">' + s.who + '</div></div>' +
-      '<div class="bar"><i class="doing" style="width:' + w(c.leased) + '"></i><i class="ready" style="width:' + w(c.ready) + '"></i><i class="failed" style="width:' + w(c.failed) + '"></i></div>' +
-      '<div class="num"><b>' + n(c.ready) + '</b> chờ · ' + n(c.leased) + ' đang làm' + (c.failed ? ' · <span class="bad">' + n(c.failed) + ' hỏng</span>' : '') + '</div></div>';
-  });
-  html += '<div class="legend"><span><i style="background:var(--blue)"></i>Máy đang làm</span><span><i style="background:var(--amber)"></i>Đang chờ</span><span><i style="background:var(--red)"></i>Hỏng nhiều lần, cần người xem</span></div>';
-  html += '</section>';
+  for (const s of STEPS) {
+    const c = byStep[s.step] || { ready: 0, leased: 0, failed: 0 };
+    html += `<div class="step"><div><div>${s.name}</div><div class="who">${s.who}</div></div>
+      <div class="bar"><i style="width:${w(c.leased)};background:var(--blue)"></i><i style="width:${w(c.ready)};background:var(--amber)"></i><i style="width:${w(c.failed)};background:var(--red)"></i></div>
+      <div class="num"><b>${n(c.ready)}</b> chờ · ${n(c.leased)} đang làm${c.failed ? ` · <span class="bad">${n(c.failed)} hỏng</span>` : ''}</div></div>`;
+  }
+  html += `<div class="legend"><span><i style="background:var(--blue)"></i>Máy đang làm</span><span><i style="background:var(--amber)"></i>Đang chờ</span><span><i style="background:var(--red)"></i>Hỏng nhiều lần</span></div></section>`;
 
   html += '<div class="grid2"><section><h2>Kết quả</h2><table>';
-  STATES.forEach((s) => { html += '<tr><td>' + s[1] + '</td><td class="num">' + n(byState[s[0]]) + '</td></tr>'; });
-  html += '<tr><td>Đang xử lý</td><td class="num">' + n(byState.candidate) + '</td></tr></table></section>';
+  for (const [k, label] of STATES) html += `<tr><td>${label}</td><td class="num">${n(byState[k])}</td></tr>`;
+  html += `<tr><td>Đang xử lý</td><td class="num">${n(byState.candidate)}</td></tr></table></section>`;
+  html += `<section><h2>Lịch</h2><table>
+    <tr><td>Từ khoá</td><td class="num">${n(d.keywords.total)}</td></tr>
+    <tr><td>Từ khoá đang chờ tìm</td><td class="num">${n(d.keywords.waiting)}</td></tr>
+    <tr><td>Lượt tìm kế tiếp</td><td class="num">${d.keywords.waiting ? 'ngay' : when(d.keywords.nextDueAt)}</td></tr>
+    <tr><td>Lượt cập nhật kế tiếp</td><td class="num">${when(d.nextRefreshAt)}</td></tr></table></section></div>`;
 
-  html += '<section><h2>Lịch</h2><table>' +
-    '<tr><td>Từ khoá</td><td class="num">' + n(d.keywords.total) + '</td></tr>' +
-    '<tr><td>Từ khoá đang chờ tìm</td><td class="num">' + n(d.keywords.waiting) + '</td></tr>' +
-    '<tr><td>Lượt tìm kế tiếp</td><td class="num">' + (d.keywords.waiting ? 'ngay' : when(d.keywords.nextDueAt)) + '</td></tr>' +
-    '<tr><td>Lượt cập nhật kế tiếp</td><td class="num">' + when(d.nextRefreshAt) + '</td></tr>' +
-    '</table></section></div>';
-
-  html += '<section style="margin-top:16px"><h2>Lỗi gần đây</h2>';
+  html += '<section><h2>Lỗi gần đây</h2>';
   if (!d.errors.length) html += '<div class="muted">Không có lỗi.</div>';
   else {
     html += '<table><tr><th>Sản phẩm</th><th>Bước</th><th>Lỗi</th><th>Lúc</th></tr>';
-    d.errors.forEach((e) => {
-      var step = STEPS.filter((s) => s.step === e.step)[0];
-      html += '<tr><td class="num" style="text-align:left">' + esc(e.itemId) + '</td><td>' + esc(step ? step.name : e.step) +
-        (e.status === 'failed' ? ' <span class="bad">(hỏng)</span>' : '') + '</td><td class="err">' + esc(String(e.lastError).slice(0, 220)) +
-        '</td><td class="muted">' + ago(e.updatedAt) + '</td></tr>';
-    });
+    for (const e of d.errors) {
+      const step = STEPS.find((s) => s.step === e.step);
+      html += `<tr><td><a href="#" data-open="${esc(e.itemId)}">${esc(e.itemId)}</a></td><td>${esc(step ? step.name : e.step)}${e.status === 'failed' ? ' <span class="bad">(hỏng)</span>' : ''}</td>
+        <td class="err">${esc(String(e.lastError).slice(0, 220))}</td><td class="muted">${ago(e.updatedAt)}</td></tr>`;
+    }
     html += '</table>';
   }
   html += '</section>';
-
-  root.innerHTML = html;
-  document.getElementById('refresh').onclick = load;
-  document.getElementById('logout').onclick = () => { localStorage.removeItem(KEY_STORE); gate(); };
+  setTimeout(() => {
+    for (const a of root.querySelectorAll('[data-open]')) {
+      a.onclick = (e) => {
+        e.preventDefault();
+        openItem(a.dataset.open);
+      };
+    }
+  });
+  return html;
 }
 
-function tile(label, value, sub) {
-  return '<div class="tile"><div class="label">' + label + '</div><div class="value">' + value + '</div><div class="sub">' + sub + '</div></div>';
+async function loadOverview() {
+  try {
+    state.overview = await api('/admin/overview');
+    draw();
+  } catch (err) {
+    if (err.message !== 'key' && !state.overview) gate(`Không tải được: ${err.message}`);
+  }
 }
 
-var loading = false;
-function load() {
-  var key = localStorage.getItem(KEY_STORE);
-  if (!key) return gate();
-  if (loading) return;
-  loading = true;
-  fetch('/admin/overview', { headers: { authorization: 'Bearer ' + key } })
-    .then((res) => {
-      if (res.status === 401) { localStorage.removeItem(KEY_STORE); gate('Key không đúng.'); return null; }
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then((d) => { if (d) render(d); })
-    .catch((err) => {
-      var note = document.getElementById('refresh');
-      if (note) note.textContent = 'Lỗi, thử lại';
-      else gate('Không tải được: ' + err.message);
-    })
-    .finally(() => { loading = false; });
+// --- products -----------------------------------------------------------------------------------------------------
+
+function itemsHtml() {
+  const byState = state.overview ? counts(state.overview).byState : {};
+  let html = '<div class="bar-row"><div class="tabs">';
+  for (const [id, label, states] of ITEM_TABS) {
+    const total = states.reduce((s, k) => s + (byState[k] || 0), 0);
+    html += `<button data-tab="${id}" class="${state.tab === id ? 'on' : ''}">${label} · ${n(total)}</button>`;
+  }
+  html += '</div>';
+  if (state.tab === 'review') html += '<span class="muted small">Bấm vào món để xem ảnh và duyệt, làm lại hoặc bỏ.</span>';
+  html += '</div>';
+  if (!state.list.length) {
+    html += `<div class="empty">${state.loadingList ? 'Đang tải…' : 'Không có món nào.'}</div>`;
+    return html;
+  }
+  html += '<div class="cards">';
+  for (const it of state.list) {
+    const reason = state.tab === 'shown' ? '' : reasonText(it.rejectReason);
+    html += `<button class="card" data-item="${esc(it.itemId)}">
+      <div class="thumb">${it.thumb ? `<img loading="lazy" src="${esc(it.thumb)}" alt="">` : 'Chưa có ảnh vẽ'}</div>
+      <div class="body"><div class="title">${esc(it.title || it.itemId)}</div>
+      <div><span class="price">${money(it.price)}</span> <span class="muted small">· ${n(it.sold)} đã bán</span></div>
+      <div class="muted small">${esc(CATEGORY[it.category] || it.category || '')}${it.gender ? ` · ${esc(GENDER[it.gender] || it.gender)}` : ''}${it.itemState === 'out_of_stock' ? ' · <span class="bad">hết hàng</span>' : ''}</div>
+      ${reason ? `<div class="reason">${esc(reason)}</div>` : `<div class="muted small">${ago(it.changedAt || it.updatedAt)}</div>`}
+      </div></button>`;
+  }
+  html += '</div>';
+  if (state.next) html += `<div class="more"><button id="more" ${state.loadingList ? 'disabled' : ''}>Xem thêm</button></div>`;
+  return html;
 }
 
-// Each look reads a few thousand D1 rows: once a minute, and only while the page is in front.
-setInterval(() => { if (!document.hidden && localStorage.getItem(KEY_STORE)) load(); }, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
-load();
+function bindItems() {
+  for (const b of root.querySelectorAll('[data-tab]')) {
+    b.onclick = () => {
+      state.tab = b.dataset.tab;
+      loadList(true);
+    };
+  }
+  for (const c of root.querySelectorAll('[data-item]')) c.onclick = () => openItem(c.dataset.item);
+  const more = document.getElementById('more');
+  if (more) more.onclick = () => loadList(false);
+}
+
+async function loadList(fresh) {
+  if (state.loadingList) return;
+  state.loadingList = true;
+  if (fresh) {
+    state.list = [];
+    state.next = null;
+  }
+  draw();
+  try {
+    const q = new URLSearchParams({ tab: state.tab, limit: '24', ...(state.next && !fresh ? { after: state.next } : {}) });
+    const r = await api(`/admin/items?${q}`);
+    state.list = fresh ? r.items : state.list.concat(r.items);
+    state.next = r.next;
+  } catch (err) {
+    if (err.message !== 'key') toast(`Không tải được: ${err.message}`);
+  } finally {
+    state.loadingList = false;
+    if (state.view === 'items') draw();
+  }
+}
+
+const pics = (list, caption) =>
+  `<div class="pics">${list.map((p) => `<figure><a href="${esc(p.url)}" target="_blank" rel="noreferrer"><img loading="lazy" src="${esc(p.url)}" alt=""></a>${caption ? `<figcaption>${esc(caption(p))}</figcaption>` : ''}</figure>`).join('')}</div>`;
+
+// What a person may decide for a product in this state (the hub refuses anything else).
+function actions(it) {
+  if (it.itemState === 'active' || it.itemState === 'out_of_stock') return [['drop', 'Bỏ khỏi app', 'danger']];
+  if (it.itemState !== 'needs_review') return [];
+  if (it.step === 'tryon')
+    return [
+      ['approve', 'Duyệt, đưa lên app', 'good'],
+      ['retry', 'Cắt lại', ''],
+      ['drop', 'Bỏ', 'danger'],
+    ];
+  if (it.rejectReason === 'render:no_source') return [['drop', 'Bỏ', 'danger']];
+  return [
+    ['retry', 'Vẽ lại', 'primary'],
+    ['drop', 'Bỏ', 'danger'],
+  ];
+}
+
+async function openItem(itemId) {
+  dlg.innerHTML = '<div class="dlg-body"><div class="empty">Đang tải…</div></div>';
+  if (!dlg.open) dlg.showModal();
+  let it;
+  try {
+    it = await api(`/admin/items/${encodeURIComponent(itemId)}`);
+  } catch (err) {
+    dlg.innerHTML = `<div class="dlg-body"><div class="empty bad">Không tải được: ${esc(err.message)}</div></div>`;
+    return;
+  }
+  const f = it.facts || {};
+  const reason = reasonText(it.rejectReason);
+  const stateName = (STATES.find((s) => s[0] === it.itemState) || [null, 'Đang xử lý'])[1];
+  let body = `<div class="facts">
+    <span>Giá <b>${money(f.price)}</b></span><span>Đã bán <b>${n(f.sold)}</b></span>
+    <span>Sao <b>${f.rating ?? '–'}</b> (${n(f.reviewCount)} đánh giá)</span>
+    <span>Hoa hồng <b>${it.commissionRate != null ? `${(it.commissionRate * 100).toFixed(1)}%` : '–'}</b></span>
+    <span>${esc(CATEGORY[f.category] || f.category || '')} ${f.gender ? `· ${esc(GENDER[f.gender] || f.gender)}` : ''}</span>
+    <span class="muted">${stateName} · cập nhật ${ago(it.updatedAt)}</span></div>`;
+  if (reason) body += `<div class="note">${esc(reason)}</div>`;
+  if (it.lastError) body += `<div class="note err">Lỗi lần cuối: ${esc(it.lastError)}</div>`;
+  if (it.drawingProblems.length) {
+    body += '<h4>Bản vẽ khác ảnh thật ở đâu</h4><ul class="problems">';
+    for (const d of it.drawingProblems) for (const p of d.problems) body += `<li>${d.color ? `<b>${esc(d.color)}:</b> ` : ''}${esc(p)}</li>`;
+    body += '</ul>';
+  }
+  if (it.tryonProblems.length) {
+    body += '<h4>Ảnh cắt theo size bị nghi</h4><ul class="problems">';
+    for (const t of it.tryonProblems) body += `<li>${esc(t.file || '')}: ${esc(t.problems.map(tryonProblem).join(', '))}</li>`;
+    body += '</ul>';
+  }
+  if (it.photos.length) body += `<h4>Ảnh của shop</h4>${pics(it.photos.map((url) => ({ url })))}`;
+  if (it.drawings.length) body += `<h4>Ảnh AI vẽ</h4>${pics(it.drawings, (p) => p.name.replace('render/', '').replace('.webp', ''))}`;
+  if (it.tryon.length) body += `<h4>Ảnh cắt theo size</h4>${pics(it.tryon, (p) => p.name.replace('tryon/', '').replace('.png', ''))}`;
+  const acts = actions(it);
+  dlg.innerHTML = `<div class="dlg-head"><h3>${esc(f.title || it.itemId)}<div class="muted small">#${esc(it.itemId)} · <a href="${esc(it.url)}" target="_blank" rel="noreferrer">Mở trên TikTok</a></div></h3>
+    <button id="close">Đóng</button></div><div class="dlg-body">${body}</div>
+    <div class="dlg-foot">${acts.map(([a, label, cls]) => `<button class="${cls}" data-act="${a}">${label}</button>`).join('')}
+    ${acts.length ? '' : '<span class="muted small">Không có việc gì để quyết cho món này.</span>'}<span id="act-msg" class="small" style="margin-left:auto"></span></div>`;
+  document.getElementById('close').onclick = () => dlg.close();
+  for (const b of dlg.querySelectorAll('[data-act]')) b.onclick = () => decide(it, b.dataset.act, b.textContent);
+}
+
+async function decide(it, action, label) {
+  if (action === 'drop' && !confirm('Bỏ món này? Món bị ẩn khỏi app (nếu đang hiện) và không bao giờ được crawl lại.')) return;
+  for (const b of dlg.querySelectorAll('[data-act]')) b.disabled = true;
+  const msg = document.getElementById('act-msg');
+  msg.textContent = 'Đang lưu…';
+  try {
+    await api(`/admin/items/${encodeURIComponent(it.itemId)}/review`, {
+      method: 'POST',
+      body: JSON.stringify({ action, seenAt: it.updatedAt }),
+    });
+    dlg.close();
+    state.list = state.list.filter((x) => x.itemId !== it.itemId);
+    toast(`${label}: xong`);
+    draw();
+    loadOverview();
+  } catch (err) {
+    msg.className = 'small bad';
+    msg.textContent =
+      err.code === 'ITEM_BUSY' ? 'Món vừa thay đổi hoặc đang có máy làm: đóng rồi mở lại.' : `Không lưu được: ${err.message}`;
+    for (const b of dlg.querySelectorAll('[data-act]')) b.disabled = false;
+  }
+}
+
+dlg.addEventListener('click', (e) => {
+  if (e.target === dlg) dlg.close();
+});
+
+function start() {
+  if (!localStorage.getItem(KEY_STORE)) return gate();
+  draw();
+  loadOverview();
+}
+
+// Each look at the overview reads a few thousand D1 rows: once a minute, only while the page is in front and on that tab.
+setInterval(() => {
+  if (!document.hidden && !dlg.open && state.view === 'overview' && localStorage.getItem(KEY_STORE)) loadOverview();
+}, 60000);
+start();
 </script>
 </body>
 </html>

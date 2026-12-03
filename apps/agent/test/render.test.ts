@@ -64,7 +64,9 @@ function failingPipeline(dataDir: string, said: string) {
 describe('bước vẽ', () => {
   it.each([
     ['You have hit your usage limit', 'quota'],
-    ['stream disconnected', 'error'],
+    ['ERROR: Reconnecting... 5/5 | ERROR: workspace routing discovery failed', 'network'],
+    ['stream disconnected', 'network'],
+    ['the model refused to draw', 'error'],
   ])('Codex không trả ảnh (%s): việc hỏng (%s) để vẽ lại sau, không đưa món đi xem xét', async (said, reason) => {
     const dataDir = mkdtempSync(join(tmpdir(), 'pipe-'));
     const dir = mkdtempSync(join(tmpdir(), 'task-'));

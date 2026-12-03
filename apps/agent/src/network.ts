@@ -105,13 +105,19 @@ async function ownIp(): Promise<string | null> {
   }
 }
 
+// How long browser work rests on a network TikTok refuses, before trying one page again: longer each time it is still
+// refused, then every hour.
+export const BLOCK_WAITS = [15 * 60_000, 30 * 60_000, 60 * 60_000];
+
 export type NetworkStatus = { mode: NetworkMode; ok: boolean; why: string; label: string | null; checkedAt: number };
 
 export class NetworkGuard {
   status: NetworkStatus = { mode: 'none', ok: false, why: 'chưa kiểm', label: null, checkedAt: 0 };
-  // Set after TikTok refused this network a few times in a row ("not available in your country or region"); cleared
-  // by choosing a network again or "Thử lại".
-  blocked: string | null = null;
+  // Set after TikTok refused this network a few times in a row ("not available in your country or region"). Browser
+  // work rests until `until`, then one page tries again: refused again rests longer (BLOCK_WAITS), a page read clears
+  // it. Choosing a network again or "Thử lại" clears it at once.
+  private block: { why: string; until: number } | null = null;
+  private blockRound = 0;
   private home: string | null = null;
   private regionStreak = 0;
   // A page refused for the network (the extension found it not in effect): browser work rests a while, rather than
@@ -148,12 +154,28 @@ export class NetworkGuard {
 
   // Browser work may run now.
   usable(now = Date.now()) {
-    return this.status.ok && !this.blocked && !(this.down && this.down.until > now);
+    return this.status.ok && !this.blockedAt(now) && !(this.down && this.down.until > now);
+  }
+
+  // Why TikTok refuses this network, while browser work rests for it.
+  get blocked() {
+    return this.blockedAt(Date.now());
+  }
+
+  // When browser work tries this network again by itself (null: not blocked).
+  get blockedUntil() {
+    return this.blocked ? (this.block?.until ?? null) : null;
+  }
+
+  private blockedAt(now: number) {
+    return this.block && this.block.until > now ? this.block.why : null;
   }
 
   // Why browser work does not run, for the screens.
   why(now = Date.now()) {
-    if (this.blocked) return this.blocked;
+    const blocked = this.blockedAt(now);
+    if (blocked && this.block)
+      return `${blocked} (tự thử lại sau ${Math.ceil((this.block.until - now) / 60_000)} phút)`;
     if (this.down && this.down.until > now)
       return `${this.down.why} (thử lại sau ${Math.ceil((this.down.until - now) / 1000)} giây)`;
     return this.status.why;
@@ -193,23 +215,35 @@ export class NetworkGuard {
   // `page`: the outcome of a product page (pdp, refresh), not a search. TikTok can refuse a network's product pages
   // while still showing it search results: a search that works must not clear a run of refused product pages, or the
   // guard never trips and the agent keeps opening pages it cannot read.
-  noteOutcome(reason: string | null, detail = '', page = true) {
+  noteOutcome(reason: string | null, detail = '', page = true, now = Date.now()) {
     if (reason === 'network') {
-      this.down = { why: `mạng không có hiệu lực: ${detail}`, until: Date.now() + 2 * 60_000 };
+      this.down = { why: `mạng không có hiệu lực: ${detail}`, until: now + 2 * 60_000 };
       this.log(this.down.why);
     }
     if (reason === 'region_blocked') {
       this.regionStreak++;
-      if (this.regionStreak >= 3 && !this.blocked) {
-        this.blocked =
-          'TikTok không cho mạng này xem trang ("not available in your country or region"): chọn mạng khác';
-        this.log(this.blocked);
+      // A block whose rest is over: this page was the try, and one refusal is enough to rest again.
+      const tried = this.block !== null && this.block.until <= now;
+      if (tried || (this.regionStreak >= 3 && !this.blockedAt(now))) {
+        const wait = BLOCK_WAITS[Math.min(this.blockRound, BLOCK_WAITS.length - 1)] ?? 60 * 60_000;
+        this.blockRound++;
+        this.block = {
+          why: 'TikTok không cho mạng này xem trang ("not available in your country or region"): chọn mạng khác',
+          until: now + wait,
+        };
+        this.log(`${this.block.why}; tự thử lại sau ${wait / 60_000} phút`);
       }
-    } else if (reason === null && page) this.regionStreak = 0;
+    } else if (reason === null && page) {
+      this.regionStreak = 0;
+      if (this.block) this.log('TikTok mở lại trang cho mạng này');
+      this.block = null;
+      this.blockRound = 0;
+    }
   }
 
   retry() {
-    this.blocked = null;
+    this.block = null;
+    this.blockRound = 0;
     this.down = null;
     this.regionStreak = 0;
   }

@@ -146,3 +146,7 @@ export function pageResult(p: Pipeline, product: Product, lastHash: string | nul
 
 // What the plan said when a ChatGPT or Claude call failed for lack of uses.
 export const OUT_OF_USES = /usage limit|rate limit|limit reached|quota|too many requests/i;
+// Codex or Claude could not reach their servers (this machine's network, a VPN they refuse): not the product's fault,
+// so not one of its attempts.
+export const NO_CONNECTION =
+  /reconnecting|workspace routing|stream disconnected|error sending request|connection (reset|refused|closed)|ENOTFOUND|ECONNRESET|ETIMEDOUT|EAI_AGAIN/i;

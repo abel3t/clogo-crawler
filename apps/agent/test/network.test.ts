@@ -80,6 +80,39 @@ describe('mạng cho việc trình duyệt', () => {
     expect(g.usable()).toBe(true);
   });
 
+  it('mạng bị chặn vùng tự thử lại sau 15, 30, rồi 60 phút; một trang đọc được thì gỡ chặn', async () => {
+    const g = guard('direct');
+    await g.check();
+    const t0 = Date.now();
+    const min = 60_000;
+    for (let i = 0; i < 3; i++) g.noteOutcome('region_blocked', '', true, t0);
+    expect(g.usable(t0)).toBe(false);
+    expect(g.why(t0)).toMatch(/tự thử lại sau 15 phút/);
+    expect(g.usable(t0 + 15 * min)).toBe(true);
+    // The try is refused: one page is enough to rest again, longer.
+    g.noteOutcome('region_blocked', '', true, t0 + 15 * min);
+    expect(g.usable(t0 + 15 * min + 1)).toBe(false);
+    expect(g.usable(t0 + 45 * min)).toBe(true);
+    g.noteOutcome('region_blocked', '', true, t0 + 45 * min);
+    expect(g.usable(t0 + 104 * min)).toBe(false);
+    expect(g.usable(t0 + 105 * min)).toBe(true);
+    g.noteOutcome('region_blocked', '', true, t0 + 105 * min);
+    expect(g.usable(t0 + 165 * min), 'then every hour').toBe(true);
+    // Pages refused while it rests (opened before it) do not push the try further away.
+    g.noteOutcome('region_blocked', '', true, t0 + 106 * min);
+    expect(g.usable(t0 + 165 * min)).toBe(true);
+    // A page read: the network works again, and the next block starts at 15 minutes.
+    g.noteOutcome(null, '', true, t0 + 165 * min);
+    expect(g.usable(t0 + 165 * min)).toBe(true);
+    const t1 = t0 + 200 * min;
+    g.noteOutcome('region_blocked', '', true, t1);
+    expect(g.usable(t1), 'three in a row again before it rests').toBe(true);
+    g.noteOutcome('region_blocked', '', true, t1);
+    g.noteOutcome('region_blocked', '', true, t1);
+    expect(g.usable(t1 + 14 * min)).toBe(false);
+    expect(g.usable(t1 + 15 * min)).toBe(true);
+  });
+
   it('trang tìm kiếm vẫn mở được không xoá chuỗi trang sản phẩm bị chặn vùng', async () => {
     const g = guard('warp');
     await g.check();

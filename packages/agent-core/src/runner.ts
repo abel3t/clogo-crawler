@@ -76,6 +76,9 @@ export type RunnerOptions = {
   available?: (kind: AgentKind) => boolean;
   // A plan out of uses (FailReason quota): that kind is not asked for this long.
   quotaPauseMs?: number;
+  // A task that could not reach a service it needs (FailReason network): that kind rests this long, rather than take
+  // and hand back one task after another while the network is down.
+  networkPauseMs?: number;
   // Keep each task's folder after it ends (to look at what an executor did).
   keepTaskDirs?: boolean;
 };
@@ -125,6 +128,11 @@ function unlessGivenUp<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   });
 }
 
+// Node's fetch could not reach the other end at all (an upload or download to storage, the machine's network gone):
+// not the task's fault, so not one of its attempts.
+const unreachable = (err: unknown) =>
+  err instanceof TypeError && /fetch failed|network|ECONN|ETIMEDOUT|ENOTFOUND|EAI_AGAIN/i.test(err.message);
+
 export class Runner {
   private readonly running = new Map<AgentKind, number>();
   private readonly pausedUntil = new Map<AgentKind, number>();
@@ -133,7 +141,10 @@ export class Runner {
   private stopping = false;
   private wake = this.newWake();
   private readonly o: Required<
-    Pick<RunnerOptions, 'heartbeatMs' | 'minIdleMs' | 'maxIdleMs' | 'quotaPauseMs' | 'keepTaskDirs' | 'fileTimeoutMs'>
+    Pick<
+      RunnerOptions,
+      'heartbeatMs' | 'minIdleMs' | 'maxIdleMs' | 'quotaPauseMs' | 'networkPauseMs' | 'keepTaskDirs' | 'fileTimeoutMs'
+    >
   > &
     RunnerOptions;
 
@@ -143,6 +154,7 @@ export class Runner {
       minIdleMs: 5_000,
       maxIdleMs: 60_000,
       quotaPauseMs: 30 * 60_000,
+      networkPauseMs: 3 * 60_000,
       keepTaskDirs: false,
       fileTimeoutMs: 5 * 60_000,
       ...options,
@@ -330,10 +342,21 @@ export class Runner {
         this.o.onEvent?.({ type: 'dropped', kind: task.kind, key: task.key, at: Date.now() });
         return;
       }
-      const reason: FailReason = why === 'stopped' ? 'stopped' : err instanceof AgentFailure ? err.reason : 'error';
+      const reason: FailReason =
+        why === 'stopped'
+          ? 'stopped'
+          : err instanceof AgentFailure
+            ? err.reason
+            : unreachable(err)
+              ? 'network'
+              : 'error';
       if (reason === 'quota') {
         this.pausedUntil.set(task.kind, Date.now() + this.o.quotaPauseMs);
         log(`plan out of uses: no ${task.kind} for ${Math.round(this.o.quotaPauseMs / 60_000)} min`);
+      }
+      if (reason === 'network') {
+        this.pausedUntil.set(task.kind, Date.now() + this.o.networkPauseMs);
+        log(`no connection: no ${task.kind} for ${Math.round(this.o.networkPauseMs / 60_000)} min`);
       }
       const detail =
         reason === 'stopped'

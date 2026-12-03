@@ -34,10 +34,13 @@ import { addKeywordsSchema, addKeywordsUseCase } from '#/features/work/usecases/
 import { completeWorkUseCase } from '#/features/work/usecases/complete-work.ts';
 import { extendLeaseUseCase } from '#/features/work/usecases/extend-lease.ts';
 import { failWorkUseCase } from '#/features/work/usecases/fail-work.ts';
+import { getItemUseCase, itemKeySchema } from '#/features/work/usecases/get-item.ts';
 import { getOverviewUseCase } from '#/features/work/usecases/get-overview.ts';
 import { getUploadUrlsUseCase } from '#/features/work/usecases/get-upload-urls.ts';
 import { getWorkStatsUseCase } from '#/features/work/usecases/get-work-stats.ts';
 import { leaseWorkUseCase } from '#/features/work/usecases/lease-work.ts';
+import { listItemsSchema, listItemsUseCase } from '#/features/work/usecases/list-items.ts';
+import { reviewItemSchema, reviewItemUseCase } from '#/features/work/usecases/review-item.ts';
 import { runGateUseCase } from '#/features/work/usecases/run-gate.ts';
 import { syncKeywordsUseCase } from '#/features/work/usecases/sync-keywords.ts';
 import { tidyReviewUseCase } from '#/features/work/usecases/tidy-review.ts';
@@ -47,7 +50,7 @@ import { accessTradeLookup } from '#/platform/accesstrade.ts';
 import { AppError } from '#/platform/errors.ts';
 import { fileUrlsFor } from '#/platform/files.ts';
 import { sameSecret } from '#/platform/secrets.ts';
-import { validate } from '#/platform/validate.ts';
+import { parseInput, validate } from '#/platform/validate.ts';
 
 type AppEnv = { Bindings: Env; Variables: { agent: Agent } };
 export const app = new Hono<AppEnv>();
@@ -116,6 +119,22 @@ app.get('/health', (c) => c.json({ ok: true, protocol: PROTOCOL_VERSION }));
 app.get('/admin', async (c) => c.html((await import('#/platform/admin-page.ts')).default));
 
 app.get('/admin/overview', requireAdmin, async (c) => c.json(await getOverviewUseCase(dbOf(c.env), budgetOf(c.env))));
+
+// The products tab: a list by state, one product in full, and a person's decision on one.
+app.get('/admin/items', requireAdmin, validate('query', listItemsSchema), async (c) =>
+  c.json(await listItemsUseCase(dbOf(c.env), c.get('query'), fileUrlsFor(c.env, new URL(c.req.url).origin))),
+);
+
+app.get('/admin/items/:itemId', requireAdmin, async (c) => {
+  const key = parseInput(itemKeySchema, { ...c.req.query(), itemId: c.req.param('itemId') }, 'product');
+  const read = async (k: string) => (await c.env.FILES.get(k))?.text() ?? null;
+  return c.json(await getItemUseCase(dbOf(c.env), key, fileUrlsFor(c.env, new URL(c.req.url).origin), read));
+});
+
+app.post('/admin/items/:itemId/review', requireAdmin, validate('json', reviewItemSchema), async (c) => {
+  const key = parseInput(itemKeySchema, { ...c.req.query(), itemId: c.req.param('itemId') }, 'product');
+  return c.json(await reviewItemUseCase(dbOf(c.env), key, c.get('json'), dropFiles(c.env)));
+});
 
 app.get('/admin/agents', requireAdmin, async (c) => c.json(await listAgentsUseCase(dbOf(c.env))));
 

@@ -52,6 +52,8 @@ export type AgentState = {
     label: string | null;
     checkedAt: number;
     blocked: string | null;
+    // When the agent tries the blocked network again by itself (ms).
+    blockedUntil: number | null;
     // Cloudflare WARP is installed on this machine.
     warp: boolean;
   };

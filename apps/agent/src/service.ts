@@ -125,10 +125,13 @@ bridge.plan = () => net.plan();
 bridge.pageGapMs = config.pageGapMs;
 bridge.pace = new Pace(homePath('work', 'pace.json'), config.pagesPerDay);
 // The chosen network, checked every 30 s: a WARP or proxy that stops stops the browser work until it is back.
+// It also wakes the work when a network TikTok refused is due its next try.
+let usableBefore = false;
 const watchNetwork = async () => {
-  const was = net.usable();
   await net.check().catch(() => null);
-  if (!was && net.usable()) runner?.poke();
+  const usable = net.usable();
+  if (usable && !usableBefore) runner?.poke();
+  usableBefore = usable;
 };
 setInterval(() => void watchNetwork(), 30_000);
 void watchNetwork();
@@ -165,7 +168,14 @@ function state() {
       perDay: config.pagesPerDay,
       resting: bridge.pace?.resting() ?? null,
     },
-    network: { ...net.status, ok: net.usable(), why: net.why(), blocked: net.blocked, warp: warpInstalled() },
+    network: {
+      ...net.status,
+      ok: net.usable(),
+      why: net.why(),
+      blocked: net.blocked,
+      blockedUntil: net.blockedUntil,
+      warp: warpInstalled(),
+    },
     checks: list,
     checkedAt: checks.at,
     // What the picture kinds need beyond this machine: the downloaded picture part, Codex and Claude on paid plans.

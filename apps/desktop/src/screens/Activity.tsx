@@ -52,7 +52,7 @@ function Logs({ last }: { last: number }) {
 export function Activity({ state, onChange }: { state: AgentState; onChange: (s: AgentState) => void }) {
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<'recent' | 'log'>('recent');
-  const act = async (path: '/ui/start' | '/ui/stop', body?: { now: boolean }) => {
+  const act = async (path: '/ui/start' | '/ui/stop' | '/ui/network/retry', body?: { now: boolean }) => {
     setError(null);
     try {
       onChange(await call<AgentState>('POST', path, body));
@@ -68,6 +68,9 @@ export function Activity({ state, onChange }: { state: AgentState; onChange: (s:
   // Why no TikTok page opens, in plain words (the technical reason is in the alert's tooltip and the log).
   const netName = { none: 'Mạng', direct: 'Mạng của máy', warp: 'WARP', proxy: 'Proxy' }[state.network.mode];
   const retryIn = state.network.why.match(/thử lại sau (\d+) giây/)?.[1];
+  const blockedFor = state.network.blockedUntil
+    ? Math.max(1, Math.ceil((state.network.blockedUntil - Date.now()) / 60_000))
+    : null;
   const browserProblem = !state.extension.connected
     ? { title: 'Chrome chưa mở', line: 'Mở Chrome (profile có extension Clogo crawler) là máy tự làm tiếp.' }
     : loggedIn
@@ -76,7 +79,10 @@ export function Activity({ state, onChange }: { state: AgentState; onChange: (s:
           line: 'App không mở trang nào để giữ an toàn cho tài khoản. Đăng xuất TikTok trong profile này, hoặc dùng profile riêng.',
         }
       : state.network.blocked
-        ? { title: 'TikTok chặn mạng này', line: 'Đổi mạng ở Cài đặt → Mạng (thử "Mạng của máy").' }
+        ? {
+            title: 'TikTok chặn mạng này',
+            line: `${blockedFor ? `Tự thử lại sau ${blockedFor} phút. ` : ''}Hoặc đổi mạng ở Cài đặt → Mạng (thử "Mạng của máy").`,
+          }
         : {
             title: `${netName} chưa kết nối được`,
             line: retryIn ? `Tự thử lại sau ${retryIn} giây.` : 'Kiểm tra mạng, hoặc đổi ở Cài đặt → Mạng.',
@@ -142,7 +148,17 @@ export function Activity({ state, onChange }: { state: AgentState; onChange: (s:
         <Alert>
           <AlertTriangle />
           <AlertTitle>{browserProblem.title}</AlertTitle>
-          <AlertDescription title={state.network.blocked ?? state.network.why}>{browserProblem.line}</AlertDescription>
+          <AlertDescription
+            title={state.network.blocked ?? state.network.why}
+            className="flex flex-wrap items-center gap-2"
+          >
+            {browserProblem.line}
+            {state.network.blocked && (
+              <Button size="sm" variant="outline" onClick={() => act('/ui/network/retry')}>
+                Thử lại ngay
+              </Button>
+            )}
+          </AlertDescription>
         </Alert>
       )}
 
