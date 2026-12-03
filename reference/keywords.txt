@@ -7,7 +7,8 @@
 #
 # Nhóm theo mùa: [tên: tháng bắt đầu-tháng kết thúc]. Nhóm đang đúng mùa được search trước (theo thứ tự trong file),
 # rồi tới nhóm [quanh năm], nhóm trái mùa để cuối. App tự xoay vòng: từ khoá chưa search bao giờ trước, rồi tới từ
-# khoá search đã lâu nhất; từ khoá vừa search thì nghỉ 3 ngày (để kết quả kịp đổi).
+# khoá search đã lâu nhất; từ khoá vừa search thì nghỉ 3 ngày (để kết quả kịp đổi). Bỏ một từ khoá: chuyển dòng
+# xuống nhóm [bỏ] cuối file (xoá dòng thì hub vẫn search tiếp từ khoá đó).
 
 # Phase 1 (requirements 30/11/2026 §2, topic do_tet): công thức phối đồ Tết, cả nữ, nam, đồ đôi, lớp ngoài cho miền
 # Bắc và vải mát cho miền Nam. Tết Đinh Mùi 6/2/2027; lô đồ Tết cần xong trước 20/12/2026.
@@ -73,8 +74,6 @@ polo đỏ nam
 áo thun dài tay nam
 áo thun dài tay nữ
 áo thun tay dài form rộng
-áo giữ nhiệt nam
-áo giữ nhiệt nữ
 áo cổ lọ nữ
 áo cổ lọ nam
 áo sơ mi dài tay nam
@@ -101,7 +100,6 @@ quần tây nữ thu đông
 quần nhung tăm
 quần nhung nữ
 quần dạ nữ
-quần giữ nhiệt
 quần gió nam
 quần gió nữ
 quần gió ống rộng
@@ -189,9 +187,6 @@ set áo croptop quần short
 áo thun streetwear
 áo thun phong cách hàn quốc
 áo polo old money
-áo tập gym nam
-áo tập gym nữ
-áo chạy bộ nam
 áo thể thao nữ
 quần jean nam
 quần jean nữ
@@ -234,13 +229,8 @@ quần short nữ
 quần short kaki nam
 quần short jean nam
 quần short jean nữ
-quần short thể thao nam
-quần thể thao nam
 quần thể thao nữ
 quần legging nữ
-quần yoga nữ
-quần tập gym nam
-quần tập gym nữ
 đầm body
 đầm suông
 váy công sở
@@ -252,6 +242,23 @@ jumpsuit nữ
 set đồ nữ
 set bộ nữ công sở
 set áo quần nữ đi chơi
-bộ thể thao nam
 set thể thao nữ
 set đồ nam
+
+# Bỏ (03/12/2026): đồ chức năng, không phải đồ để phối (áo giữ nhiệt mặc lót, bộ bó cơ, đồ tập gym, chạy bộ, yoga).
+# Lên app trông lạc lõng giữa đồ thời trang. Dòng trong [bỏ] không bao giờ được search lại, và món nó tìm được mà
+# chưa crawl trang thì bị loại theo. Muốn search lại thì chuyển dòng lên nhóm khác. Jogger, nỉ, quần gió ống rộng,
+# set thể thao nữ vẫn giữ (đồ mặc thường ngày, phối được).
+[bỏ]
+áo giữ nhiệt nam
+áo giữ nhiệt nữ
+quần giữ nhiệt
+áo tập gym nam
+áo tập gym nữ
+áo chạy bộ nam
+quần tập gym nam
+quần tập gym nữ
+quần yoga nữ
+bộ thể thao nam
+quần short thể thao nam
+quần thể thao nam

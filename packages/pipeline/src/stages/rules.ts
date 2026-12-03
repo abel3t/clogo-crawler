@@ -15,6 +15,12 @@ export const PROHIBITED =
 export const OUT_OF_SCOPE =
   /((?<!\p{L})(tã|bỉm)(?!\p{L})|cho bé|bé yêu|bé trai|bé gái|trẻ em|mẹ và bé|mẹ và con|mẹ con|bố con|bố và con|cho con|cả nhà|gia đình|^\s*vải(?!\p{L})|miếng dán|dán ngực|đồ ngủ|váy ngủ|đầm ngủ|mặc ngủ|đi ngủ|pijama|pyjama|độn mông|độn hông|độn ngực|gen nịt|nịt bụng|định hình|mặc trong váy|quần mặc váy|quần bầu|đầm bầu|váy bầu|thẻ bảo hành|bảo hành vip|hỗ trợ sau bán|quà tặng|thẻ sản phẩm|the san pha?m|chốt live|chot live|link live|đơn live|áo tắm|áo bơi|bikini|đồ bơi|áo mưa|áo choàng|áo điều hòa|áo điều hoà|búp bê|labubu|dàn áo|tay áo chống nắng|tay áo đạp xe|ống tay thể thao|ống tay chống nắng|ống tay đạp xe|mẹ bầu|bà bầu|cho bầu|lửng bầu|legging bầu|mặc nhà|ở nhà|váy cưới|đầm cưới|cosplay|hóa trang|hoá trang)/iu;
 
+// Clothes for a function, not for an outfit (03/12: a thermal hoodie with a face mask and a gym compression set went
+// live and looked out of place among the fashion): a face mask built in, compression wear. Narrow on purpose: "áo
+// giữ nhiệt" is also a fashion turtleneck (lace collar, rabbit-fur knit) and a jogger's title may say "tập gym";
+// whether those look right is the style check's call, not a word's.
+export const FUNCTIONAL = /(khẩu trang|bó cơ|compression|pro ?combat|combat ?pro)/iu;
+
 // `unknown`: a hard filter the page gave no data for (no shop rating, no review dates). Not a rejection, but counted
 // in the run report so a gap in the extractor shows.
 export type RulesData = { gender?: string; category?: string; reasons: Reason[]; unknown: string[] };
@@ -39,6 +45,7 @@ export function checkRules(p: Product): RulesData {
   const cls = classifyProduct(p.title, p.categories);
   if (PROHIBITED.test(p.title)) reasons.push(reason('policy_flag', 'tiêu đề có từ bị cấm'));
   if (OUT_OF_SCOPE.test(p.title)) reasons.push(reason('missing_tag', 'không thuộc slot nào của catalog'));
+  if (FUNCTIONAL.test(p.title)) reasons.push(reason('missing_tag', 'đồ chức năng (khẩu trang liền áo, bó cơ)'));
   if (!cls) reasons.push(reason('missing_tag', 'không xếp được slot (hoặc là set nhiều món)'));
   else if (!MVP.slots.includes(cls.category) || MVP.exclude?.test(p.title))
     reasons.push(

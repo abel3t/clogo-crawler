@@ -384,10 +384,17 @@ export const workRepository = {
         .values(rows.slice(i, i + INSERT_CHUNK))
         .onConflictDoUpdate({
           target: [k.region, k.marketplace, k.keyword],
+          // Into [bỏ]: idle and never due (a lease running keeps going). Out of it: ready again.
           set: {
             keywordGroup: sql`excluded.keywordGroup`,
             priority: sql`excluded.priority`,
             updatedAt: sql`excluded.updatedAt`,
+            status: sql`CASE WHEN ${k.status} = 'leased' THEN ${k.status} WHEN excluded.status = 'idle' THEN 'idle'
+              WHEN ${k.status} = 'idle' AND ${k.nextDueAt} IS NULL THEN 'ready' ELSE ${k.status} END`,
+            nextDueAt: sql`CASE WHEN excluded.status = 'idle' AND ${k.status} != 'leased' THEN NULL
+              ELSE ${k.nextDueAt} END`,
+            notBefore: sql`CASE WHEN ${k.status} = 'idle' AND ${k.nextDueAt} IS NULL THEN excluded.notBefore
+              ELSE ${k.notBefore} END`,
           },
           setWhere: sql`${k.keywordGroup} != excluded.keywordGroup OR ${k.priority} != excluded.priority`,
         })
@@ -395,6 +402,38 @@ export const workRepository = {
       written += done.length;
     }
     return { changed: written };
+  },
+
+  // Products `keywords` found that wait for their first page (at the AccessTrade gate or the page step): turned down
+  // for good, as a keyword taken off the list (keywords.txt [bỏ]). Products already crawled go by their own rules.
+  async dropFoundBy(db: Db, region: string, marketplace: string, keywords: string[], now: string) {
+    const t = CrawlItems;
+    let dropped = 0;
+    // D1 takes at most 100 parameters a statement.
+    for (let i = 0; i < keywords.length; i += 90) {
+      const done = await db
+        .update(t)
+        .set({
+          itemState: 'rejected',
+          rejectReason: 'keyword',
+          status: 'idle',
+          nextDueAt: null,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(t.region, region),
+            eq(t.marketplace, marketplace),
+            inArray(t.keyword, keywords.slice(i, i + 90)),
+            eq(t.itemState, 'candidate'),
+            inArray(t.step, ['gate', 'pdp']),
+            eq(t.status, 'ready'),
+          ),
+        )
+        .returning({ itemId: t.itemId });
+      dropped += done.length;
+    }
+    return dropped;
   },
 
   async insertItems(db: Db, rows: (typeof CrawlItems.$inferInsert)[]) {

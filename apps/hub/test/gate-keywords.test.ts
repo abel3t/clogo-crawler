@@ -69,6 +69,7 @@ describe('từ khoá từ reference/keywords.txt', () => {
       ['thu đông', [9, 2]],
       ['xuân hè', [3, 8]],
       ['quanh năm', null],
+      ['bỏ', null],
     ]);
     expect(groups[0]?.keywords).toContain('áo dài cách tân nữ');
     expect(inSeason([11, 2], 1)).toBe(true);
@@ -98,6 +99,38 @@ describe('từ khoá từ reference/keywords.txt', () => {
     expect(march?.changed).toBeGreaterThan(0);
     const [after] = await db.select().from(Keywords).where(eq(Keywords.keyword, 'áo dài cách tân nữ'));
     expect(after?.priority).toBe(0);
+    await close();
+  });
+
+  it('[bỏ]: từ khoá không search nữa, món nó tìm mà chưa crawl trang thì bị loại; chuyển lên lại thì search tiếp', async () => {
+    const { db, close } = await openTestDb();
+    const a = await connectAgent(db, 'mac');
+    const kept = '[quanh năm]\náo len nữ\n';
+    await syncKeywordsUseCase(db, `${kept}áo giữ nhiệt nam\n`, NOW);
+    const search = (await lease(db, a, 'search', 5)).find(
+      (t) => (t.input as { keyword: string }).keyword === 'áo giữ nhiệt nam',
+    );
+    if (!search) throw new Error('search');
+    await done(db, a, search, { items: [card('130001'), card('130002')] }, NOW);
+
+    const retired = await syncKeywordsUseCase(db, `${kept}[bỏ]\náo giữ nhiệt nam\n`, NOW + DAY);
+    expect(retired?.dropped).toBe(2);
+    const [row] = await db.select().from(Keywords).where(eq(Keywords.keyword, 'áo giữ nhiệt nam'));
+    expect(row).toMatchObject({ keywordGroup: 'bỏ', status: 'idle', nextDueAt: null });
+    expect(await itemRow(db, '130001')).toMatchObject({
+      itemState: 'rejected',
+      rejectReason: 'keyword',
+      nextDueAt: null,
+    });
+    // A keyword new to the hub listed under [bỏ] is never searched either.
+    await syncKeywordsUseCase(db, `${kept}[bỏ]\náo giữ nhiệt nam\nđồ tập gym\n`, NOW + DAY);
+    expect((await lease(db, a, 'search', 5)).map((t) => (t.input as { keyword: string }).keyword)).not.toContain(
+      'đồ tập gym',
+    );
+
+    await syncKeywordsUseCase(db, `${kept}áo giữ nhiệt nam\n`, NOW + 2 * DAY);
+    const [back] = await db.select().from(Keywords).where(eq(Keywords.keyword, 'áo giữ nhiệt nam'));
+    expect(back).toMatchObject({ keywordGroup: 'quanh năm', status: 'ready' });
     await close();
   });
 

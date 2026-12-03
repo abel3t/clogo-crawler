@@ -234,6 +234,17 @@ describe('rules', () => {
     assert.deepEqual(codes({ title: 'Áo hoodie nỉ bông form rộng unisex' }), []);
     assert.deepEqual(codes({ title: 'Chân váy chữ A xếp ly dáng dài' }), []);
     assert.deepEqual(codes({ title: 'Giày sneaker trắng nữ đế bằng' }), ['missing_tag']);
+    // Functional wear is not for an outfit; fashion that only says "giữ nhiệt" or "tập gym" goes to the style check.
+    assert.deepEqual(codes({ title: 'Áo Giữ Nhiệt Nam Dài Tay Có Khẩu Trang Liền Mũ Chất Thun Lạnh' }), [
+      'missing_tag',
+    ]);
+    assert.deepEqual(codes({ title: 'Bộ Quần Áo Giữ Nhiệt Nam Áo Giữ Nhiệt Quần Legging Combat Pro' }), [
+      'missing_tag',
+    ]);
+    assert.deepEqual(codes({ title: 'Áo thun giữ nhiệt nam bó cơ tập gym' }), ['missing_tag']);
+    assert.deepEqual(codes({ title: 'Áo Giữ Nhiệt Thun Len Lông Thỏ Nữ Cổ Phối Ren Tay Dài' }), []);
+    assert.deepEqual(codes({ title: 'Quần Dài Jogger Nam Nỉ Co Giãn Phong Cách Thể Thao Sport Tập Gym' }), []);
+    assert.deepEqual(codes({ title: 'Áo phao nữ giữ nhiệt dáng ngắn' }), []);
     // Missing data is not a rejection either.
     const r = checkRules(product({ shop: { id: 's1', name: 'Shop', rating: null }, reviews: [] }));
     assert.deepEqual(r.reasons, []);
