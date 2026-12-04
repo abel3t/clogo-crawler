@@ -2,6 +2,7 @@ import { CLOGO_HOME, connectAgent, homePath, loadToken } from '@clogo-crawler/ag
 import type { AgentKind } from '@clogo-crawler/protocol';
 import { assembleRunner, BROWSER_KINDS, browserNow, machineChecks } from './assemble.ts';
 import { Bridge } from './browser/bridge.ts';
+import { codexCaptchaSolver } from './browser/captcha-solver.ts';
 import { Pace } from './browser/pace.ts';
 import { HUBS, loadConfig } from './config.ts';
 import { NetworkGuard } from './network.ts';
@@ -41,6 +42,7 @@ async function main() {
   }
   let onConnect = () => {};
   const bridge = new Bridge(log, () => onConnect());
+  bridge.solveCaptcha = codexCaptchaSolver(config.workDir, log);
   const net = new NetworkGuard(() => config.network, log);
   bridge.plan = () => net.plan();
   bridge.pageGapMs = config.pageGapMs;

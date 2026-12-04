@@ -128,8 +128,14 @@ export function Activity({ state, onChange }: { state: AgentState; onChange: (s:
       {waiting && (
         <Alert className="border-warning">
           <AlertTriangle className="text-warning" />
-          <AlertTitle>TikTok đang hỏi captcha</AlertTitle>
-          <AlertDescription>Mở Chrome để làm tiếp ({ago(waiting.since)} trước).</AlertDescription>
+          <AlertTitle>
+            {waiting.what === 'captcha_agent' ? 'Agent đang thử giải captcha' : 'Captcha cần bạn giải tay'}
+          </AlertTitle>
+          <AlertDescription>
+            {waiting.what === 'captcha_agent'
+              ? `Lần ${waiting.attempt ?? 1}/3. Không thao tác trong tab này khi agent đang thử.`
+              : `Mở Chrome để giải captcha; xong thì crawler tự chạy tiếp (${ago(waiting.since)} trước).`}
+          </AlertDescription>
         </Alert>
       )}
       {state.stopNote && !state.running && (

@@ -53,7 +53,9 @@ mỗi bước và hỏng khi vượt ngân sách: thêm index hay thêm một l�
 - Chỉ dùng công cụ miễn phí. Workers Free: 10 ms CPU mỗi request; hạn mức D1/request tính chung cả tài khoản.
 - **Mạng:** agent chạy qua WARP hay proxy thì khi mạng đó hỏng phải dừng, không bao giờ tự chuyển sang mạng nhà
   của chủ máy. Mạng trực tiếp chỉ khi chủ máy chọn.
-- Không giả dấu vân tay trình duyệt để lách chống bot; gặp captcha thì dừng cho người giải.
+- Không giả dấu vân tay trình duyệt để lách chống bot. Theo yêu cầu 04/12/2026: gặp captcha thì Codex thử tối đa
+  3 lượt trên đúng tab/IP hiện tại (mỗi lượt tối đa 1 lần kéo, 55 giây), rồi ngắt agent và chờ người giải tay tối đa
+  10 phút. Không mở lại trang hay đổi mạng trong lúc giải. Có `pnpm captcha:test` để thử riêng.
 - **Không bao giờ crawl bằng tài khoản TikTok** (profile Chrome của extension không đăng nhập; đang đăng nhập thì không
   mở trang). Một tài khoản đã bị khoá vì crawl khi đăng nhập. Mở trang chậm, không đều, có giới hạn mỗi ngày (`pace.ts`).
 - Chạy `npx biome check --write`, `pnpm -r typecheck` và `npx vitest run` (ở gốc repo) trước khi xong.

@@ -124,6 +124,8 @@ kết quả tìm kiếm, cần xem lại khi có số đo thật.
 - Captcha: thử lại 3 lần rồi dừng cho người giải; không giả dấu vân tay trình duyệt để lách. ✅
 - Mạng: WARP/proxy hỏng thì dừng, **không bao giờ dùng mạng nhà**; mạng trực tiếp chỉ khi chọn. TikTok chặn IP WARP
   như VPN ("not available in your country or region") → dừng và báo, không tự đổi mạng. ✅
+- Captcha (chốt 04/12): Codex thử tối đa 3 lượt trong tab/IP hiện tại, mỗi lượt 55 giây và 1 lần kéo; chưa qua thì
+  dừng agent và đưa người dùng giải tay tối đa 10 phút, xong thì crawler tiếp tục. Huỷ việc/lỗi mạng thì dừng ngay.
 - Chỉ công cụ miễn phí; vẽ và kiểm tra ảnh dùng gói ChatGPT/Claude đang có, không API tính tiền. ✅
 - Mỗi bản ghi có `source_url`, `crawled_at`, trạng thái đọc. ✅
 - Rà điều khoản TikTok và luật trước khi chạy production. 🆕

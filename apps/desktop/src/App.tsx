@@ -20,7 +20,7 @@ type Screen = 'activity' | 'settings';
 function useNeedsYou(waiting: AgentState['extension']['waiting'] | undefined) {
   const told = useRef<number | null>(null);
   useEffect(() => {
-    if (!waiting || told.current === waiting.since) return;
+    if (!waiting || waiting.what === 'captcha_agent' || told.current === waiting.since) return;
     told.current = waiting.since;
     void (async () => {
       const allowed = (await isPermissionGranted()) || (await requestPermission()) === 'granted';
@@ -107,7 +107,7 @@ function UpdateNote({ u }: { u: ReturnType<typeof useAppUpdate> }) {
 // Where the machine is, as a dot and a word: green while it works (pulsing), amber when it needs the person.
 function Status({ state }: { state: AgentState }) {
   const [dot, label] = state.extension.waiting
-    ? ['bg-warning', 'Cần bạn']
+    ? ['bg-warning', state.extension.waiting.what === 'captcha_agent' ? 'Đang giải captcha' : 'Cần bạn']
     : state.stopping
       ? ['bg-muted-foreground', 'Đang dừng']
       : state.running

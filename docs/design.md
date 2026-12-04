@@ -151,9 +151,13 @@ affiliate, hoa hồng và còn hàng (hub tự theo dõi, trên).
 
 ## 5. Tốc độ, captcha, mạng
 
+Theo yêu cầu 04/12/2026, crawler gọi Codex CLI khi gặp captcha trong đúng tab Chrome extension đã mở. Agent chỉ
+chụp ảnh/click/kéo chuột; tối đa 3 lượt, mỗi lượt 55 giây và 1 lần kéo. Không qua thì ngắt agent, thả chuột, ngắt
+debugger và đưa tab lên để người dùng giải tay trong 10 phút; giải xong thì đọc trang tiếp, không đổi phiên/IP.
+`pnpm captcha:test` vẫn là lệnh thử riêng, không nhận việc hub; ProxyScrape chỉ có trong lệnh thử này.
 - Hub giới hạn số trang mỗi phút cho từng agent (theo IP) và cho cả tên miền.
-- Captcha: agent thử lại tối đa 3 lần, rồi báo `fail: captcha`, tự nghỉ và hiện cửa sổ cho người ngồi máy giải; việc
-  quay về hàng đợi cho máy khác; máy đó tạm không nhận việc tên miền đó.
+- Captcha: Codex thử tối đa 3 lượt rồi chờ người dùng giải tay. Hết 10 phút vẫn còn captcha mới báo `fail: captcha`;
+  việc quay về hàng đợi, không tính là sản phẩm lỗi. Huỷ việc hay lỗi mạng thì ngắt giải ngay, không chờ giải tay.
 - Bị chặn vùng: hub ngừng phát việc tên miền đó cho máy ấy, báo chọn mạng khác.
 - Mạng do người chọn trong app agent (chưa chọn thì không crawl). Extension đặt proxy cho riêng profile crawl
   (`chrome.proxy`; WARP ở chế độ proxy, SOCKS `127.0.0.1:40000`), và trước mỗi trang kiểm qua `cdn-cgi/trace` rằng mạng

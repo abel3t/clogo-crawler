@@ -1,5 +1,5 @@
 // pdp, refresh and search in a real Chrome: the extension (apps/extension) opens the page in this computer's Chrome
-// profile, and the extractor (packages/pipeline) reads it. A captcha waits for the person; the hub gets the outcome.
+// profile, and the extractor (packages/pipeline) reads it. Captchas get three agent attempts, then a manual handover.
 import { AgentFailure, type Executor } from '@clogo-crawler/agent-core';
 import type { SearchResult } from '@clogo-crawler/protocol';
 import { type Bridge, PageFailed, type RawPage } from '../browser/bridge.ts';

@@ -85,7 +85,9 @@ pnpm agent run --hub local                         # nhận việc
 
 - Việc trình duyệt (`search`, `pdp`, `refresh`) chạy qua extension **Clogo crawler** (`apps/extension`, nạp bằng "Load
   unpacked" trong một profile Chrome riêng). Extension chỉ nói chuyện với agent ở `127.0.0.1:47823`; gặp captcha thì
-  mở tab lên và chờ người giải.
+  cho Codex thử captcha tối đa 3 lượt, rồi đưa tab lên để bạn giải tay trong 10 phút. Giải xong crawler tự tiếp tục.
+  Cần Codex CLI đăng nhập ChatGPT; extension bản **0.2.7** thêm quyền `debugger` để chụp ảnh và điều khiển đúng tab
+  captcha. Nếu Chrome tắt extension sau cập nhật, mở `chrome://extensions`, tải lại và chấp nhận quyền mới.
 - **Mạng** cho việc trình duyệt (Thiết lập hoặc Cài đặt → Mạng): _Mạng của máy_ (nên dùng; chọn sẵn ở bước thiết lập
   nhưng phải bấm "Dùng mạng này" mới có hiệu lực), _WARP_ (chế độ proxy, `127.0.0.1:40000`; chỉ hiện khi máy có cài;
   TikTok đôi lúc chặn vùng vì IP của WARP đổi), _Proxy_ (link lưu trong Keychain). Chưa chọn thì profile crawl bị chặn
@@ -98,10 +100,49 @@ pnpm agent run --hub local                         # nhận việc
   (mô hình ảnh), `tokens.json` (chỉ máy không có Keychain). Xoá app thì xoá thư mục này là sạch.
 - **Không bao giờ crawl bằng tài khoản TikTok** (một tài khoản đã bị khoá vì vậy, 02/12/2026). Extension cài vào một
   profile Chrome riêng, không đăng nhập TikTok; profile đang đăng nhập thì agent không giao trang nào và extension cũng
-  không mở. Gặp captcha thì chờ người giải, không bao giờ bảo đăng nhập.
+  không mở. Gặp captcha thì agent thử 3 lượt rồi chờ bạn giải; không bao giờ bảo đăng nhập. Mỗi lượt tối đa 55 giây
+  và 1 lần kéo; log ở `<workDir>/captcha/<lượt>/agent.jsonl`. Agent được ngắt trước khi giao tab cho bạn; nếu việc
+  bị huỷ hoặc mạng hỏng thì dừng cả luồng captcha.
+  Kết quả hiện trong nhật ký Hoạt động và `~/.clogo-crawler/logs/agent.log` của app: `captcha: đã qua sau lượt agent
+  2/3; crawler tiếp tục`, hoặc `captcha: đã giải tay; crawler tiếp tục`, kèm URL. Chỉ ghi đã qua sau khi Chrome đọc
+  được trang; lỗi hoặc hết giờ ghi `captcha: chưa qua (…)`. CLI in các dòng này ra terminal.
 - **Nhịp mở trang** (`apps/agent/src/browser/pace.ts`): khoảng cách giữa hai trang từ `pageGapMs` đến 2,4 lần, ngẫu
   nhiên; cứ 25–40 trang nghỉ 3–8 phút; tối đa `pagesPerDay` trang mỗi ngày (mặc định 400, đếm theo ngày trên máy, giữ
   qua khởi động lại). Đổi ở Cài đặt → Nâng cao.
+
+### Thử agent giải captcha bằng Chrome
+
+Bản thử riêng, không lấy việc hay ghi dữ liệu lên hub. Dùng Chrome thật với profile mới mỗi lượt trong
+`data/captcha-trial/`, Codex CLI đăng nhập bằng ChatGPT (`codex login`); không cần API key hay dịch vụ giải captcha.
+Lượt agent dùng hạn mức gói ChatGPT đang có. Chrome chạy có cửa sổ để xem thao tác; không cần extension hay giả dấu
+vân tay. Có thể đổi đường dẫn Chrome bằng `CLOGO_CHROME` trên Linux/Windows.
+
+```sh
+pnpm captcha:test --fixture                     # bài kéo chuột nội bộ, chỉ mở trang localhost
+pnpm captcha:test --url 'https://shop.tiktok.com/vn/s?q=ao%20dai' --network direct
+pnpm captcha:test --url 'https://shop.tiktok.com/vn/s?q=ao%20dai' --network proxyscrape
+```
+
+Chọn `direct` là cho phép mạng trực tiếp. `proxyscrape` lấy danh sách Việt Nam miễn phí từ [nguồn bạn cung cấp](https://vi.proxyscrape.com/danh-s%C3%A1ch-proxy-mi%E1%BB%85n-ph%C3%AD/vi%E1%BB%87t-nam)
+qua API v4, kiểm kết nối tối đa 8 proxy trước khi mở trang, rồi kiểm IP thật bằng trang trace trong Chrome: phải
+khác IP máy và thuộc VN. Danh sách rỗng, không có proxy kết nối được hoặc không kiểm được IP thì dừng; không đổi
+sang direct, không đổi IP khi đang giải captcha. Mỗi 10 giây kiểm lại kết nối trong Chrome. Có thể chọn `warp`, hoặc `proxy` lấy từ
+cấu hình hiện tại; proxy riêng không mật khẩu qua biến `CLOGO_TRIAL_PROXY`.
+
+Gặp captcha, Codex chỉ có bốn công cụ của cầu nối thử: ảnh chụp, click, kéo chuột và đọc trạng thái; chúng được cấp
+quyền cho đúng phiên thử, đúng tab. Shell và các app connector bị tắt. Tối đa 40 thao tác, 3 lần kéo, mặc định
+180 giây (`--timeout 60` để đổi); Ctrl-C dừng agent và Chrome. Không đăng nhập TikTok; phát hiện cookie đăng nhập
+thì dừng. Dùng `--manual` để tự giải và so sánh. Mỗi trang TikTok vẫn tính vào giới hạn ngày của crawler.
+
+Kết quả ở `data/captcha-trial/<thời-gian>/result.json`, `agent.jsonl`, `final.png`:
+- `cleared`: đã gặp thử thách, sau đó Chrome thấy trang sẵn sàng 3 lần liên tiếp.
+- `no_captcha`: trang đã mở được mà không gặp captcha; không tính là agent giải thành công.
+- `agent_stopped_unsolved`, `timeout`, `region_blocked`, `error`: chưa qua; xem log và ảnh cuối.
+
+Đã kiểm chứng bài nội bộ bằng một lần kéo. **Chưa xác nhận captcha TikTok thật**; agent có thể giải sai hoặc từ
+chối. Claude in Chrome không được nối vào bản thử vì [tài liệu chính thức](https://code.claude.com/docs/en/chrome)
+ghi rõ gặp CAPTCHA thì dừng để người dùng xử lý. Crawler chính dùng cùng bốn công cụ này qua extension, với ba lượt
+agent riêng biệt trước khi chuyển cho bạn giải tay.
 - `packages/pipeline`: `./page` (đọc trang TikTok, luật lọc) cho mọi máy; `./pictures` (tách nền SegFormer, vector
   FashionSigLIP, khoảng 600 MB mô hình tải một lần vào `~/.clogo-crawler/models`, Codex với gói ChatGPT để vẽ,
   Claude Code để chấm và đọc bảng size, try-on) chỉ nạp ở máy làm các bước ảnh.

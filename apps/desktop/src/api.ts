@@ -41,7 +41,7 @@ export type AgentState = {
     connected: boolean;
     version: string | null;
     loggedIn: boolean;
-    waiting: { url: string; what: string; since: number } | null;
+    waiting: { url: string; what: string; since: number; attempt?: number } | null;
   }; // Pages opened today, the day's most, and a break under way (agent pace.ts).
   pace: { today: number; perDay: number; resting: string | null };
 

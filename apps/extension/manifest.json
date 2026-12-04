@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Clogo crawler",
-  "version": "0.2.6",
-  "description": "Opens TikTok Shop pages for this computer's Clogo crawler agent and hands their data to it. Captchas are left for you to solve.",
+  "version": "0.2.10",
+  "description": "Opens TikTok Shop pages for Clogo crawler. Codex tries a CAPTCHA three times before asking you to solve it.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArlc1DPIdJvc3/1BrJTqDChbYaQFGJ4fJOWR0YknWUiuzmPC/xRmOE4V5eO5R4BenNi2CNqBcSjLcHke3L0+EHseTy8mt45ONdFCdhLmeTydsgMTBfrpbZ6Qmdd4MyrGuemup7BMLBZQqLsb9yp+vOfl9PxeESeuGPGhMvir1cg4fI3EEkqi6vrlqiBdm2p1lwBuyfzaWx9tcPj62Go/OMdnbldw2vahQW4nRrmdVdxJP0iYtQvu5eWMnxgdzcZ20EUXFc5bZfN1bC9t5ciqmHsoVs8icmCZUxO3IUk4WcF1ykNfc+82pDqyVJ3ko4qoUJ3z7ndj9524QGM0DmmjDLwIDAQAB",
   "minimum_chrome_version": "116",
   "background": {
@@ -15,6 +15,7 @@
   "permissions": [
     "tabs",
     "scripting",
+    "debugger",
     "alarms",
     "notifications",
     "cookies",

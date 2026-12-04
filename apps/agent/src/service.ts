@@ -21,6 +21,7 @@ import {
 import type { AgentKind } from '@clogo-crawler/protocol';
 import { AGENT_VERSION, assembleRunner, BROWSER_KINDS, browserNow, machineChecks } from './assemble.ts';
 import { Bridge, EXTENSION_ID } from './browser/bridge.ts';
+import { codexCaptchaSolver } from './browser/captcha-solver.ts';
 import { Pace } from './browser/pace.ts';
 import { type Capability, checkTools, type Tools } from './capabilities.ts';
 import { type AgentConfig, DEFAULT_HUB, EXTENSION_SOURCE, HUBS, loadConfig, saveConfig } from './config.ts';
@@ -122,6 +123,7 @@ function openChromeExtensions() {
 
 let onConnect = () => {};
 const bridge = new Bridge(log, () => onConnect(), SHIPPED);
+bridge.solveCaptcha = codexCaptchaSolver(config.workDir, log);
 const net = new NetworkGuard(() => config.network, log);
 bridge.plan = () => net.plan();
 bridge.pageGapMs = config.pageGapMs;
