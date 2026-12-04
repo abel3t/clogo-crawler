@@ -382,13 +382,25 @@ describe('chấm gu', () => {
     assert.doesNotMatch(sys, /Váy dạ tweed/);
     assert.match(sys, /ignore the model's body, pose/);
     assert.match(sys, /- alluring: .*NOT alluring/);
-    assert.match(sys, /will not be shown: give an empty name and no styles/);
-    assert.deepEqual(STYLE_SCHEMA.required, ['looks', 'fit', 'trend', 'functional', 'why', 'name', 'styles']);
+    assert.match(sys, /will not be shown: give an empty name, no styles\n?\s*and no occasions/);
+    assert.deepEqual(STYLE_SCHEMA.required, [
+      'looks',
+      'fit',
+      'trend',
+      'functional',
+      'why',
+      'name',
+      'styles',
+      'occasions',
+    ]);
+    assert.match(sys, /- beach: clothing for the beach/);
+    assert.match(sys, /suit a beach trip even\s+when the shop does not say so/);
   });
 
-  it('mọi phong cách app có đều có dấu hiệu nhận biết, và Claude chỉ được chọn trong danh sách đó', () => {
+  it('mọi phong cách app có đều có dấu hiệu nhận biết; phong cách và dịp mặc chỉ được chọn trong danh sách của app', () => {
     assert.deepEqual(Object.keys(STYLE_CUES).sort(), keysOf('style').sort());
     assert.deepEqual(STYLE_SCHEMA.properties.styles.items.properties.key.enum, keysOf('style'));
+    assert.deepEqual(STYLE_SCHEMA.properties.occasions.items.properties.key.enum, keysOf('occasion'));
   });
 
   it('tên gọn một dòng, không dấu chấm; mỗi phong cách một lần (giữ điểm cao), mạnh trước', () => {
@@ -404,7 +416,16 @@ describe('chấm gu', () => {
         { key: 'minimal', score: 0.8 },
         { key: 'korean', score: 0.9 },
       ],
+      occasions: [
+        { key: 'daily', score: 0.6 },
+        { key: 'beach', score: 0.9 },
+        { key: 'daily', score: 0.3 },
+      ],
     });
+    assert.deepEqual(t.occasions, [
+      { key: 'beach', score: 0.9 },
+      { key: 'daily', score: 0.6 },
+    ]);
     assert.equal(t.name, 'Áo sơ mi đũi cộc tay');
     assert.deepEqual(t.styles, [
       { key: 'korean', score: 0.9 },

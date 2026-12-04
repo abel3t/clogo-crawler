@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import { Keywords } from '../src/db/schema.ts';
 import { groupPriority, inSeason, parseKeywordsFile } from '../src/features/work/keywords-file.ts';
+import { TET_BADGE_BONUS } from '../src/features/work/schema.ts';
 import { addKeywordsSchema, addKeywordsUseCase } from '../src/features/work/usecases/add-keywords.ts';
 import { runGateUseCase } from '../src/features/work/usecases/run-gate.ts';
 import { syncKeywordsUseCase } from '../src/features/work/usecases/sync-keywords.ts';
@@ -67,6 +68,7 @@ describe('từ khoá từ reference/keywords.txt', () => {
       ['đồ tết', [11, 2]],
       ['đồ tết thêm', [11, 2]],
       ['thu đông', [9, 2]],
+      ['đi biển, du lịch', [1, 12]],
       ['xuân hè', [3, 8]],
       ['quanh năm', null],
       ['bỏ', null],
@@ -74,13 +76,19 @@ describe('từ khoá từ reference/keywords.txt', () => {
     expect(groups[0]?.keywords).toContain('áo dài cách tân nữ');
     expect(inSeason([11, 2], 1)).toBe(true);
     expect(inSeason([11, 2], 6)).toBe(false);
-    const [tet, , autumn, summer, always] = groups;
-    if (!tet || !autumn || !summer || !always) throw new Error('groups');
-    // December.
-    expect([groupPriority(tet, 0, 12), groupPriority(autumn, 2, 12), groupPriority(summer, 3, 12)]).toEqual([
-      300, 280, 0,
-    ]);
-    expect(groupPriority(always, 4, 12)).toBe(100);
+    const [tet, , autumn, beach, summer, always] = groups;
+    if (!tet || !autumn || !beach || !summer || !always) throw new Error('groups');
+    expect(beach.keywords).toContain('set đi biển nữ');
+    expect(summer.keywords).not.toContain('set đi biển nữ');
+    // December: beach trips after Tết and autumn, before the all-year basics; and in June too.
+    expect([
+      groupPriority(tet, 0, 12),
+      groupPriority(autumn, 2, 12),
+      groupPriority(beach, 3, 12),
+      groupPriority(summer, 4, 12),
+    ]).toEqual([300, 280, 270, 0]);
+    expect(groupPriority(always, 5, 12)).toBe(100);
+    expect(groupPriority(beach, 3, 6)).toBeGreaterThan(groupPriority(always, 5, 6));
   });
 
   it('đồng bộ: thêm từ khoá mới; chạy lại không đổi gì thì không ghi dòng nào; sang mùa khác thì đổi ưu tiên', async () => {
@@ -131,6 +139,34 @@ describe('từ khoá từ reference/keywords.txt', () => {
     await syncKeywordsUseCase(db, `${kept}áo giữ nhiệt nam\n`, NOW + 2 * DAY);
     const [back] = await db.select().from(Keywords).where(eq(Keywords.keyword, 'áo giữ nhiệt nam'));
     expect(back).toMatchObject({ keywordGroup: 'quanh năm', status: 'ready' });
+    await close();
+  });
+
+  it('đổi nhóm hay sang mùa: món từ khoá tìm được mà chưa đọc trang dịch ưu tiên theo, giữ phần cộng huy hiệu Tết', async () => {
+    const { db, close } = await openTestDb();
+    const a = await connectAgent(db, 'mac');
+    // December (NOW): spring/summer is out of season, its keyword at 0.
+    const summer = '[xuân hè: 3-8]\nset đi biển nữ\n[quanh năm]\náo len nữ\n';
+    await syncKeywordsUseCase(db, summer, NOW);
+    const search = (await lease(db, a, 'search', 5)).find(
+      (t) => (t.input as { keyword: string }).keyword === 'set đi biển nữ',
+    );
+    if (!search) throw new Error('search');
+    await done(db, a, search, { items: [card('140001'), card('140002', { badges: ['Đồ Tết'] })] }, NOW);
+    expect(await itemRow(db, '140001')).toMatchObject({ priority: 0 });
+    expect(await itemRow(db, '140002')).toMatchObject({ priority: TET_BADGE_BONUS });
+
+    // The beach keyword made all-year (Nha Trang has beach weather in December).
+    const moved = await syncKeywordsUseCase(db, '[quanh năm]\nset đi biển nữ\náo len nữ\n', NOW + DAY);
+    expect(moved?.moved).toBe(2);
+    expect(await itemRow(db, '140001')).toMatchObject({ priority: 100 });
+    expect(await itemRow(db, '140002')).toMatchObject({ priority: 100 + TET_BADGE_BONUS });
+
+    // Nothing changed: nothing moves.
+    expect(await syncKeywordsUseCase(db, '[quanh năm]\nset đi biển nữ\náo len nữ\n', NOW + 2 * DAY)).toMatchObject({
+      changed: 0,
+      moved: 0,
+    });
     await close();
   });
 

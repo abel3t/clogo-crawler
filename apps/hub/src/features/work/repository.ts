@@ -404,6 +404,39 @@ export const workRepository = {
     return { changed: written };
   },
 
+  async keywordPriorities(db: Db, region: string, marketplace: string) {
+    const k = Keywords;
+    return db
+      .select({ keyword: k.keyword, priority: k.priority })
+      .from(k)
+      .where(and(eq(k.region, region), eq(k.marketplace, marketplace)));
+  },
+
+  // Products `keywords` found that wait for their first page, moved by `delta` with their keyword (a group comes
+  // into season, goes out, or the file moves a keyword to another group). Past the page step a product goes by what
+  // it is worth (flow.ts drawPriority), not by its keyword.
+  async shiftFoundBy(db: Db, region: string, marketplace: string, keywords: string[], delta: number, now: string) {
+    const t = CrawlItems;
+    let moved = 0;
+    for (let i = 0; i < keywords.length; i += 90) {
+      const done = await db
+        .update(t)
+        .set({ priority: sql`max(0, ${t.priority} + ${delta})`, updatedAt: now })
+        .where(
+          and(
+            eq(t.region, region),
+            eq(t.marketplace, marketplace),
+            inArray(t.keyword, keywords.slice(i, i + 90)),
+            eq(t.itemState, 'candidate'),
+            inArray(t.step, ['gate', 'pdp']),
+          ),
+        )
+        .returning({ itemId: t.itemId });
+      moved += done.length;
+    }
+    return moved;
+  },
+
   // Products `keywords` found that wait for their first page (at the AccessTrade gate or the page step): turned down
   // for good, as a keyword taken off the list (keywords.txt [bỏ]). Products already crawled go by their own rules.
   async dropFoundBy(db: Db, region: string, marketplace: string, keywords: string[], now: string) {

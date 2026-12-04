@@ -116,6 +116,26 @@ set len nữ
 bộ đồ thu đông nữ
 set đồ nỉ nam nữ
 
+# Đi biển, du lịch: Nha Trang, Phú Quốc, Vũng Tàu và cả miền Nam nắng quanh năm, tháng 12 vẫn đi biển. Người dùng
+# hay tìm theo dịp ("đi biển nha trang"), nên nhóm này search mọi tháng, sau đồ Tết, trước nhóm quanh năm.
+[đi biển, du lịch: 1-12]
+set đi biển nữ
+đầm maxi đi biển
+váy đi biển
+đầm đi biển
+áo đi biển nữ
+áo sơ mi hawaii
+áo sơ mi đi biển nam
+set đi biển nam
+đồ đôi đi biển
+quần short đi biển nam
+quần đi biển nữ
+chân váy maxi đi biển
+váy maxi hoa
+áo khoác kimono đi biển
+set đồ du lịch nữ
+quần nam du lịch
+
 [xuân hè: 3-8]
 áo hai dây nữ
 áo ba lỗ nam
@@ -128,23 +148,17 @@ set đồ nỉ nam nữ
 áo sơ mi linen nam
 áo sơ mi linen nữ
 áo đũi nữ
-áo sơ mi hawaii
-áo đi biển nữ
 áo thun thoáng mát nam
 áo croptop mùa hè
 quần đũi nam
 quần đũi nữ
 quần linen nữ
 quần linen nam
-quần short đi biển nam
-quần đi biển nữ
 quần short nữ mùa hè
 váy hai dây
-đầm maxi đi biển
 đầm babydoll
 váy linen nữ
 đầm đũi
-set đi biển nữ
 bộ đũi nam
 set linen nữ
 set áo croptop quần short
@@ -222,7 +236,6 @@ quần cargo streetwear
 quần túi hộp nam
 quần dù nam
 quần unisex
-quần nam du lịch
 quần ống rộng phong cách hàn quốc
 quần short nam
 quần short nữ

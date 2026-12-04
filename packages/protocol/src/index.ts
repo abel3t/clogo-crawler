@@ -206,6 +206,11 @@ export const StyleScore = z.object({
     .array(z.object({ key: text(30), score: z.number().min(0).max(1) }))
     .max(3)
     .optional(),
+  // Where people would wear it (occasion keys of the app's list), strongest first. Absent from agents before 0.3.7.
+  occasions: z
+    .array(z.object({ key: text(30), score: z.number().min(0).max(1) }))
+    .max(4)
+    .optional(),
 });
 export type StyleScore = z.infer<typeof StyleScore>;
 

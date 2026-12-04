@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { runClaude } from '../claude.ts';
-import { keysOf } from '../taxonomy.ts';
+import { keysOf, taxonomy } from '../taxonomy.ts';
 
 // What each look is, by what the garment shows: the filter in the app is only as good as these. A key the app offers
 // (taxonomy.yaml `style`, the same list as faclother-be packages/core styles.ts) must have a cue here (a test checks).
@@ -37,11 +37,19 @@ export const STYLE_CUES: Record<string, string> = {
   couple: 'sold as a matching pair for two people (the listing is a couple set)',
 };
 const STYLE_MAX = 3;
+const OCCASION_MAX = 4;
+
+// The occasions to choose from: the app's list (taxonomy.yaml `occasion`, the same as faclother-be packages/core
+// occasions.ts) with the description each already has.
+const occasionCues = () =>
+  taxonomy()
+    .occasion.values.map((v) => `  - ${v.key}: ${v.en ?? v.label}`)
+    .join('\n');
 
 export const STYLE_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['looks', 'fit', 'trend', 'functional', 'why', 'name', 'styles'],
+  required: ['looks', 'fit', 'trend', 'functional', 'why', 'name', 'styles', 'occasions'],
   properties: {
     looks: { type: 'integer', minimum: 1, maximum: 5 },
     fit: { type: 'integer', minimum: 1, maximum: 5 },
@@ -49,6 +57,19 @@ export const STYLE_SCHEMA = {
     functional: { type: 'boolean' },
     why: { type: 'string' },
     name: { type: 'string', maxLength: 70 },
+    occasions: {
+      type: 'array',
+      maxItems: OCCASION_MAX,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['key', 'score'],
+        properties: {
+          key: { type: 'string', enum: keysOf('occasion') },
+          score: { type: 'number', minimum: 0, maximum: 1 },
+        },
+      },
+    },
     styles: {
       type: 'array',
       maxItems: STYLE_MAX,
@@ -67,8 +88,8 @@ export const STYLE_SCHEMA = {
 
 // looks: how good it looks to a young Vietnamese shopper; fit: how well it fits an outfit app (not functional wear);
 // trend: how much it is in style this season; functional: worn for a function (thermal base layer, gym…), not style.
-// name: the short Vietnamese name the app shows instead of the shop's title; styles: its looks (taxonomy keys) with how
-// sure, strongest first.
+// name: the short Vietnamese name the app shows instead of the shop's title; styles: its looks and occasions: where
+// people would wear it (taxonomy keys), each with how sure, strongest first.
 export type StyleScore = {
   looks: number;
   fit: number;
@@ -77,6 +98,7 @@ export type StyleScore = {
   why: string;
   name?: string;
   styles?: { key: string; score: number }[];
+  occasions?: { key: string; score: number }[];
 };
 
 export type StyleInput = {
@@ -123,7 +145,14 @@ judge the garment, not the photo editing) and its title, price and type. Score t
 ${Object.entries(STYLE_CUES)
   .map(([k, v]) => `  - ${k}: ${v}`)
   .join('\n')}
-When functional is true, or looks or trend is below 3, the product will not be shown: give an empty name and no styles.
+- occasions: at most ${OCCASION_MAX} occasions from the list below that a Vietnamese shopper would wear this garment
+  to, strongest first, each with a score from 0 to 1 for how sure you are. Judge by the garment (fabric, cut, how
+  dressy or relaxed it is), not by the title alone: a linen shirt, shorts or a floral maxi dress suit a beach trip even
+  when the shop does not say so, and one garment can suit everyday wear and a trip at once. Leave out any you are not
+  sure of.
+${occasionCues()}
+When functional is true, or looks or trend is below 3, the product will not be shown: give an empty name, no styles
+and no occasions.
 Judge only what the photos show; the title is the shop's sales talk. Reply only with the structured output.
 
 The app's taste and this season's trends (Vietnamese, kept by the catalog's editors):
@@ -136,19 +165,23 @@ export function styleAsk(i: Pick<StyleInput, 'title' | 'price' | 'category' | 'g
 Price: ${i.price == null ? 'unknown' : `${Math.round(i.price).toLocaleString('vi-VN')}đ`} · type: ${i.category} · for: ${i.gender ?? 'unknown'}`;
 }
 
-// The name as one clean line (no full stop), each look once, strongest first.
+// Each key once, keeping its higher score (sorted before dropping repeats), strongest first.
+function strongest(tags: { key: string; score: number }[], max: number) {
+  const seen = new Set<string>();
+  return [...tags]
+    .sort((a, b) => b.score - a.score)
+    .filter((x) => !seen.has(x.key) && seen.add(x.key))
+    .slice(0, max);
+}
+
+// The name as one clean line (no full stop), each look and occasion once, strongest first.
 export function tidyScore(s: StyleScore): StyleScore {
   const name = s.name
     ?.replace(/\s+/g, ' ')
     .trim()
     .replace(/[.。]+$/, '');
-  // Sorted before dropping repeats, so a look named twice keeps its higher score.
-  const seen = new Set<string>();
-  const styles = [...(s.styles ?? [])]
-    .sort((a, b) => b.score - a.score)
-    .filter((x) => !seen.has(x.key) && seen.add(x.key))
-    .slice(0, STYLE_MAX);
-  return { ...s, ...(name ? { name } : {}), styles };
+  const styles = strongest(s.styles ?? [], STYLE_MAX);
+  return { ...s, ...(name ? { name } : {}), styles, occasions: strongest(s.occasions ?? [], OCCASION_MAX) };
 }
 
 // `log`: what Claude said when it gave no score (out of uses, no connection…), for the caller to tell which.
