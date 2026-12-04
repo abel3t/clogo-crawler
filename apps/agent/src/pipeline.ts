@@ -35,7 +35,8 @@ export type RenderOut = {
 };
 export type Models = { siglip: { image(file: string): Promise<Float32Array> }; segment: unknown };
 export type SizeChart = { sizes: unknown[] };
-export type Cut = { w: number; h: number; plain: number; pieces: { area: number }[] };
+export type Box = { x0: number; y0: number; x1: number; y1: number };
+export type Cut = { w: number; h: number; plain: number; pieces: { area: number; box: Box }[] };
 export type Placed = { problems: string[]; [field: string]: unknown };
 
 // The TikTok Shop extractor (packages/pipeline/src/sources/tiktok-shop.mjs): page data in, a product record or a list
@@ -90,7 +91,11 @@ export type Pipeline = {
   cutPieces(raw: string): Promise<Cut>;
   // The pieces a try-on picture is made of, and whether they are the whole garment (ml/tryon.ts).
   usedPieces(cut: Cut, category: string): Cut['pieces'];
-  cutQuality(raw: string, category: string, cut?: Cut): Promise<{ share: number; kept: number; many: boolean }>;
+  cutQuality(
+    raw: string,
+    category: string,
+    cut?: Cut,
+  ): Promise<{ share: number; kept: number; pieceKept: number; many: boolean }>;
   placePiece(
     cut: Cut,
     piece: Cut['pieces'][number],
@@ -99,8 +104,8 @@ export type Pipeline = {
     lengthCm: number,
     out: string,
   ): Promise<Placed>;
-  defaultLength(title: string, slot: string, gender: 'women' | 'men'): number;
-  TRYON: { frames: Record<string, unknown>; minShare: number; minKept: number };
+  defaultLength(title: string, slot: string, gender: 'women' | 'men', box?: Box): number;
+  TRYON: { frames: Record<string, unknown>; minShare: number; minKept: number; minPieceKept: number };
 };
 
 // Whether this install has the picture steps' code and libraries: the repository's packages, or (the app's bundle)

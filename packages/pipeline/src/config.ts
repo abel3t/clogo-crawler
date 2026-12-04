@@ -210,15 +210,26 @@ export const TRYON = {
     { re: /chân váy.*(midi)/i, slot: 'bottom', women: 75, men: 75 },
     { re: /chân váy/i, slot: 'bottom', women: 40, men: 40 },
     { re: /short|đùi|lửng/i, slot: 'bottom', women: 35, men: 45 },
-    { re: /./, slot: 'bottom', women: 95, men: 100 },
+    // A bottom the title does not say the length of goes by its drawn shape (bottomByShape), then this.
+    { re: /./, slot: 'bottom', women: 95, men: 100, byShape: true },
     { re: /./, slot: 'dress', women: 105, men: 105 },
     { re: /./, slot: 'outerwear', women: 68, men: 74 },
     { re: /./, women: 60, men: 70 }, // áo thun and any other top
-  ] as { re: RegExp; slot?: string; women: number; men: number }[],
+  ] as { re: RegExp; slot?: string; women: number; men: number; byShape?: boolean }[],
+  // A drawn bottom's height over its width: shorts and short skirts 0.64-1.04, trousers 1.44-2.82 (105 staging
+  // drawings, 04/12). A velvet set's shorts, its title silent on length, took trousers' 95 cm and stood as wide as
+  // the frame (04/12).
+  bottomByShape: [
+    { below: 1.2, women: 35, men: 45 },
+    { below: 1.4, women: 65, men: 70 },
+  ],
   minShare: 0.05, // a garment smaller than this share of its drawing is a bad cut: needs review
   // The cut must keep this much of what the recolour's mask calls garment (ml/tryon.ts cutQuality): whole cuts kept
   // ≥ 0.85, ghosts and shreds ≤ 0.47 (366 staging drawings, 03/12).
   minKept: 0.75,
+  // Each used piece must keep this much of the garment in its box (ml/tryon.ts cutQuality): whole cuts 0.90 and more,
+  // broken pieces 0.84 and less (83 drawings, 04/12).
+  minPieceKept: 0.88,
   // A second piece at least this share of the biggest: the garment is drawn more than once (not a set).
   manyMin: 0.3,
 };

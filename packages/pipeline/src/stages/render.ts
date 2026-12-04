@@ -16,14 +16,14 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { runClaude } from '../claude.ts';
 import { runCodex } from '../codex.ts';
-import { dataPath, RENDER, TRYON } from '../config.ts';
+import { dataPath, RENDER } from '../config.ts';
 import { gap, type Look, look, rgbHex } from '../ml/fidelity.ts';
 import { readText, textOnFabric } from '../ml/ocr.ts';
 import { backgroundFor, isPlain, mainColour, recolor, recolorable } from '../ml/recolor.ts';
 import { backgroundMask, cutout, type Segmenter, writeCutout } from '../ml/segment.ts';
 import { isWhiteGarment, withShadow } from '../ml/shadow.ts';
 import type { Siglip } from '../ml/siglip.ts';
-import { type Cut, cutPieces, cutQuality } from '../ml/tryon.ts';
+import { type Cut, cutPieces, cutQuality, cutWhole } from '../ml/tryon.ts';
 import type { Category, Entry } from '../types.ts';
 import { dot } from '../util.ts';
 import type { ImagesData, Photo } from './images.ts';
@@ -250,7 +250,7 @@ const NO_CONTRAST = 'Nền gần trùng màu món đồ: không tách được m
 const MANY = 'Ảnh vẽ có nhiều món: chỉ vẽ đúng một món';
 export async function cutProblems(raw: string, category: Category): Promise<Problem[] | undefined> {
   const q = await cutQuality(raw, category);
-  if (q.share >= TRYON.minShare && q.kept >= TRYON.minKept) return undefined;
+  if (cutWhole(q)) return undefined;
   return [{ severity: 'major', text: q.many ? MANY : NO_CONTRAST }];
 }
 

@@ -14,7 +14,7 @@ import { deltaE, toLab } from '../src/ml/fidelity.ts';
 import { hasWatermark } from '../src/ml/ocr.ts';
 import { backgroundFor, recolor } from '../src/ml/recolor.ts';
 import { backgroundMask, fillHoles, maskIou } from '../src/ml/segment.ts';
-import { cutPieces, cutQuality, defaultLength, placePiece } from '../src/ml/tryon.ts';
+import { cutPieces, cutQuality, cutWhole, defaultLength, placePiece } from '../src/ml/tryon.ts';
 import { chartLength } from '../src/sizes.ts';
 import { type BrowserPage, fromBrowserPage, fromExtractor } from '../src/sources/normalize.ts';
 import {
@@ -801,6 +801,18 @@ describe('try-on pictures', () => {
     assert.equal(defaultLength('Set croptop quần short', 'bottom', 'women'), 35);
     assert.equal(defaultLength('Áo dài cách tân nam', 'dress', 'men'), 105);
     assert.equal(defaultLength('Áo croptop nữ', 'top', 'women'), 42);
+    // A set whose top lost its ruffle is not whole, though the set as a whole kept enough (its shorts are whole).
+    assert.equal(cutWhole({ share: 0.4, kept: 0.87, pieceKept: 0.83, many: false }), false);
+    assert.equal(cutWhole({ share: 0.4, kept: 0.95, pieceKept: 0.94, many: false }), true);
+    // The title silent on length: the drawn shape says shorts or trousers; a title that says wins.
+    const box = (w: number, h: number) => ({ x0: 0, y0: 0, x1: w, y1: h });
+    const velvet = 'Sét Bộ Nhung Thu Đông, Chất Nhung Mềm Mịn';
+    assert.equal(defaultLength(velvet, 'bottom', 'women', box(400, 260)), 35);
+    assert.equal(defaultLength(velvet, 'bottom', 'men', box(400, 260)), 45);
+    assert.equal(defaultLength(velvet, 'bottom', 'women', box(300, 390)), 65);
+    assert.equal(defaultLength(velvet, 'bottom', 'women', box(300, 600)), 95);
+    assert.equal(defaultLength('Quần short jean', 'bottom', 'women', box(300, 600)), 35);
+    assert.equal(defaultLength(velvet, 'top', 'women', box(400, 260)), 60);
   });
 });
 

@@ -99,7 +99,7 @@ export function usedPieces(cut: Cut, category: string): Piece[] {
   return category === 'set' ? cut.pieces.slice(0, 2) : [...cut.pieces].sort((a, b) => b.area - a.area).slice(0, 1);
 }
 
-export type CutQuality = { share: number; kept: number; many: boolean };
+export type CutQuality = { share: number; kept: number; pieceKept: number; many: boolean };
 
 // Background between the two boxes, at least `gap` px (a shirt cut in two along its placket has its halves touch).
 const apart = (a: Box, b: Box, gap: number) =>
@@ -121,9 +121,21 @@ export async function cutQuality(raw: string, category: string, cut?: Cut): Prom
   // A background that is not one colour (checked on its own) says nothing about the cut.
   const keptOf = (area: number) => (bg.plain && garment ? Math.min(1, area / garment) : 1);
   const all = c.pieces.reduce((s, p) => s + p.area, 0);
+  // Each used piece against the garment within its own box: a set's top that lost its cream ruffle (0.83) hid
+  // behind its whole shorts (0.96) in `kept` (0.87, 04/12).
+  let pieceKept = 1;
+  if (bg.plain)
+    for (const p of usedPieces(c, category)) {
+      if (!p) continue;
+      let g = 0;
+      for (let y = p.box.y0; y <= p.box.y1; y++)
+        for (let x = p.box.x0; x <= p.box.x1; x++) g += bg.garment[y * c.w + x] as number;
+      if (g) pieceKept = Math.min(pieceKept, p.area / g);
+    }
   return {
     share: used / (c.w * c.h),
     kept: keptOf(used),
+    pieceKept: Math.min(1, pieceKept),
     // Several garments of a size, apart from each other, that together are whole. The shreds of a garment cut
     // into pieces lie within its outline, their boxes overlapping.
     many:
@@ -135,6 +147,10 @@ export async function cutQuality(raw: string, category: string, cut?: Cut): Prom
       keptOf(all) >= TRYON.minKept,
   };
 }
+
+// Whether a drawing cuts out whole enough for try-on pictures.
+export const cutWhole = (q: CutQuality) =>
+  q.share >= TRYON.minShare && q.kept >= TRYON.minKept && q.pieceKept >= TRYON.minPieceKept;
 
 // Where a piece meets the next garment, in the drawing's pixels.
 //   topX     centre of the piece's top edge: a top's neck, a bottom's waistband (not the box's centre, which a
@@ -271,8 +287,14 @@ export async function placePiece(
 }
 
 // The garment's length in cm when the size chart gives none (TRYON.defaultLengths), by its title and slot.
-export function defaultLength(title: string, slot: string, gender: 'women' | 'men'): number {
+// `box`: the piece as drawn, for a bottom whose title does not say how long it is.
+export function defaultLength(title: string, slot: string, gender: 'women' | 'men', box?: Box): number {
   const t = title.toLowerCase();
   const hit = TRYON.defaultLengths.find((d) => (!d.slot || d.slot.split('|').includes(slot)) && d.re.test(t));
+  if (hit?.byShape && box) {
+    const ratio = (box.y1 - box.y0) / Math.max(1, box.x1 - box.x0);
+    const shape = TRYON.bottomByShape.find((b) => ratio < b.below);
+    if (shape) return shape[gender];
+  }
   return (hit ?? { women: 60, men: 70 })[gender];
 }

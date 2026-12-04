@@ -41,13 +41,14 @@ export function tryonExecutor(p: Pipeline): Executor {
       // several drawn garments: every picture from it is checked by a person.
       const quality = await p.cutQuality(r.raw, category, cut);
       if (quality.kept < p.TRYON.minKept) problems.push(quality.many ? 'cut_many' : 'cut_partial');
+      else if (quality.pieceKept < p.TRYON.minPieceKept) problems.push('cut_partial');
       const pieces = p.usedPieces(cut, category);
       for (const [k, piece] of pieces.entries()) {
         const group = groups[k] as string;
         if (!piece || !(group in p.TRYON.frames)) continue;
         const fromChart = p.chartLength(chart, partOf(group));
         for (const gender of genders) {
-          const lengthCm = fromChart?.cm ?? p.defaultLength(product.title, group, gender);
+          const lengthCm = fromChart?.cm ?? p.defaultLength(product.title, group, gender, piece.box);
           mkdirSync(join(out, gender), { recursive: true });
           const file = join(out, gender, `${product.itemId}_${group}_${r.color || 'default'}.png`);
           const placed = await p.placePiece(cut, piece, group, gender, lengthCm, file);
