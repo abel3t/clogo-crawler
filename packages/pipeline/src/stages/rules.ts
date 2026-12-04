@@ -5,11 +5,11 @@
 import { classifyProduct } from '../classify.ts';
 import { MARKETPLACES, MVP, outsidePrice, RULES } from '../config.ts';
 import { type Reason, reason } from '../reasons.ts';
+import { prohibitedTitle } from '../title-policy.ts';
 import type { Product } from '../types.ts';
 
-// Prohibited (§3): counterfeit signals, adult, uniforms, bulk / wholesale lots → policy_flag.
-export const PROHIBITED =
-  /(đồng phục|rep 1:1|hàng rep|like auth|super fake|replica|fake 1|sỉ|bán buôn|combo \d+|nội y|đồ lót|áo lót|áo ngực|quần lót|quần chip|bra\b|sexy|gợi cảm 18)/iu;
+export { PROHIBITED } from '../title-policy.ts';
+
 // Outside the catalog: no slot a FaClother outfit has (kids' and family sets — "áo dài đôi mẹ và bé" —, maternity, sleep and shapewear, fabric by the metre,
 // livestream order slots, warranty cards) → missing_tag.
 export const OUT_OF_SCOPE =
@@ -42,12 +42,13 @@ export function checkRules(p: Product): RulesData {
   const unknown: string[] = [];
   if (MARKETPLACES[p.marketplace]?.imagePolicy === 'exclude')
     reasons.push(reason('policy_flag', 'sàn đang bị loại (image_policy)'));
-  const cls = classifyProduct(p.title, p.categories);
-  if (PROHIBITED.test(p.title)) reasons.push(reason('policy_flag', 'tiêu đề có từ bị cấm'));
-  if (OUT_OF_SCOPE.test(p.title)) reasons.push(reason('missing_tag', 'không thuộc slot nào của catalog'));
-  if (FUNCTIONAL.test(p.title)) reasons.push(reason('missing_tag', 'đồ chức năng (khẩu trang liền áo, bó cơ)'));
+  const title = p.title.normalize('NFC');
+  const cls = classifyProduct(title, p.categories);
+  if (prohibitedTitle(title)) reasons.push(reason('policy_flag', 'tiêu đề có từ bị cấm'));
+  if (OUT_OF_SCOPE.test(title)) reasons.push(reason('missing_tag', 'không thuộc slot nào của catalog'));
+  if (FUNCTIONAL.test(title)) reasons.push(reason('missing_tag', 'đồ chức năng (khẩu trang liền áo, bó cơ)'));
   if (!cls) reasons.push(reason('missing_tag', 'không xếp được slot (hoặc là set nhiều món)'));
-  else if (!MVP.slots.includes(cls.category) || MVP.exclude?.test(p.title))
+  else if (!MVP.slots.includes(cls.category) || MVP.exclude?.test(title))
     reasons.push(
       reason('missing_tag', `ngoài phạm vi catalog (${cls.category}): chỉ áo, quần, chân váy, váy đầm, áo khoác, set`),
     );

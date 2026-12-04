@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { runClaude } from '../claude.ts';
+import { distinctStylePhotos } from '../style-photos.ts';
 import { keysOf, taxonomy } from '../taxonomy.ts';
 
 // What each look is, by what the garment shows: the filter in the app is only as good as these. A key the app offers
@@ -191,7 +192,7 @@ export async function judgeStyle(
 ): Promise<{ score: StyleScore | null; tokens: number; log: string }> {
   mkdirSync(dir, { recursive: true });
   const photos: string[] = [];
-  for (const [k, f] of i.photos.slice(0, STYLE_PHOTOS).entries()) {
+  for (const [k, f] of distinctStylePhotos(i.photos, STYLE_PHOTOS).entries()) {
     const out = join(dir, `photo-${k + 1}.jpg`);
     await sharp(f)
       .resize(PHOTO_PX, PHOTO_PX, { fit: 'inside', withoutEnlargement: true })
