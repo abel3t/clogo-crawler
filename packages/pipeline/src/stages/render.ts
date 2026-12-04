@@ -368,7 +368,7 @@ export async function review(dir: string, sourceFile: string, drawnJpg: string, 
   mkdirSync(job, { recursive: true });
   copyFileSync(sourceFile, join(job, 'shop.jpg'));
   copyFileSync(drawnJpg, join(job, 'drawn.jpg'));
-  const prompt = `Read ./shop.jpg (the shop's real photo of one ${thing(category)}, maybe worn by a person) and ./drawn.jpg (a redrawn
+  const prompt = `Compare ./shop.jpg (the shop's real photo of one ${thing(category)}, maybe worn by a person) and ./drawn.jpg (a redrawn
 catalog picture of it, laid flat). List every difference from what the shopper would receive, each graded:
 - major: another garment type; a different cut (silhouette, length, width, neckline/collar, sleeves); missing, added
   or moved pockets, buttons, zips or seams; a different color or graphic; any changed, missing, added or misspelt
@@ -380,7 +380,13 @@ The drawing shows the garment as sold: pressed, fastened and laid flat, from the
 undone buttons in the photo, the way it drapes on a body, a detail the photo shows only from the back or side, the
 background, lighting, pose and the person are not problems. An empty list means it matches. Write each problem briefly
 in Vietnamese.`;
-  const r = await runClaude({ dir: job, prompt, schema: REVIEW_SCHEMA, timeoutMin: 10 });
+  const r = await runClaude({
+    dir: job,
+    prompt,
+    images: [join(job, 'shop.jpg'), join(job, 'drawn.jpg')],
+    schema: REVIEW_SCHEMA,
+    timeoutMin: 10,
+  });
   writeFileSync(join(job, 'answer.json'), JSON.stringify(r.output ?? null, null, 2));
   const problems = (r.output as { problems?: Problem[] } | null)?.problems ?? null;
   return { tokens: r.tokens ?? 0, problems };
@@ -520,7 +526,7 @@ export async function reviewColours(job: string, pairs: { name: string; shop: st
     copyFileSync(p.shop, join(job, `shop-${i + 1}.jpg`));
     copyFileSync(p.drawn, join(job, `drawn-${i + 1}.jpg`));
   }
-  const prompt = `For n = 1 to ${pairs.length}, read ./shop-n.jpg (the shop's photo of one color variant of a garment, maybe worn by
+  const prompt = `For n = 1 to ${pairs.length}, compare ./shop-n.jpg (the shop's photo of one color variant of a garment, maybe worn by
 a person) and ./drawn-n.jpg (our flat-lay drawing of that variant). The variants are: ${pairs.map((p, i) => `${i + 1} "${p.name}"`).join(', ')}.
 For each n, list what is wrong in the drawing, each graded:
 - major: a part in another color than in the photo (body, collar, cuffs, trim, print), a contrast part missing or
@@ -528,7 +534,13 @@ For each n, list what is wrong in the drawing, each graded:
 - minor: a slightly different shade or brightness, small details.
 Ignore the person, skin, hair, jewellery, watermarks, background, lighting, shadows, wrinkles and pose; judge the
 color under the photo's light. An empty list means it matches. Write each problem briefly in Vietnamese.`;
-  const r = await runClaude({ dir: job, prompt, schema: COLOURS_SCHEMA, timeoutMin: 10 });
+  const r = await runClaude({
+    dir: job,
+    prompt,
+    images: pairs.flatMap((_, i) => [join(job, `shop-${i + 1}.jpg`), join(job, `drawn-${i + 1}.jpg`)]),
+    schema: COLOURS_SCHEMA,
+    timeoutMin: 10,
+  });
   writeFileSync(join(job, 'answer.json'), JSON.stringify(r.output ?? null, null, 2));
   const got = (r.output as { colours?: { n: number; problems: Problem[] }[] } | null)?.colours;
   return {

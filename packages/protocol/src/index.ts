@@ -199,6 +199,13 @@ export const StyleScore = z.object({
   trend: z.number().int().min(1).max(5),
   functional: z.boolean(),
   why: text(600),
+  // The short name the app shows instead of the shop's title, and the garment's looks (style keys of the app's list,
+  // with how sure, strongest first). Absent from agents before 0.3.6.
+  name: text(80).optional(),
+  styles: z
+    .array(z.object({ key: text(30), score: z.number().min(0).max(1) }))
+    .max(3)
+    .optional(),
 });
 export type StyleScore = z.infer<typeof StyleScore>;
 

@@ -35,7 +35,7 @@ export const SIZE_SCHEMA = {
 export async function readSizeChart(dir: string, url: string): Promise<{ chart: SizeChart | null; tokens: number }> {
   mkdirSync(dir, { recursive: true });
   if (!(await download(url, join(dir, 'size.jpg')))) return { chart: null, tokens: 0 };
-  const prompt = `Read ./size.jpg: a shop's size chart for one garment (Vietnamese, sometimes English or Chinese). For each size
+  const prompt = `./size.jpg is a shop's size chart for one garment (Vietnamese, sometimes English or Chinese). For each size
 row, give the garment's length in cm, measured top to hem:
 - topLengthCm: the top's length ("dài áo", "chiều dài áo", "length"),
 - bottomLengthCm: trousers' or a skirt's length ("dài quần", "dài váy" of a skirt, "chiều dài quần"),
@@ -43,7 +43,7 @@ row, give the garment's length in cm, measured top to hem:
 A set's chart may give both a top and a bottom length. Convert inches to cm. Use null for a length the chart does not
 give. Body measures (height, weight, bust, waist, hip) are not garment lengths: ignore them. If the picture is not a
 size chart with garment lengths, answer an empty list.`;
-  const r = await runClaude({ dir, prompt, schema: SIZE_SCHEMA, timeoutMin: 5 });
+  const r = await runClaude({ dir, prompt, images: [join(dir, 'size.jpg')], schema: SIZE_SCHEMA, timeoutMin: 5 });
   writeFileSync(join(dir, 'answer.json'), JSON.stringify(r.output ?? null, null, 2));
   const chart = (r.output as SizeChart | null) ?? null;
   return { chart: chart?.sizes ? chart : null, tokens: r.tokens ?? 0 };

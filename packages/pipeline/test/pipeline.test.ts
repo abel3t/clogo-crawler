@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, it } from 'vitest';
 import { classifyTitle } from '../src/classify.ts';
+import { mediaType } from '../src/claude.ts';
 import { RENDER, RULES, TRYON } from '../src/config.ts';
 import { deltaE, toLab } from '../src/ml/fidelity.ts';
 import { hasWatermark } from '../src/ml/ocr.ts';
@@ -25,7 +26,7 @@ import {
   worstMiss,
 } from '../src/stages/render.ts';
 import { checkRules } from '../src/stages/rules.ts';
-import { STYLE_SCHEMA, stylePrompt } from '../src/stages/style.ts';
+import { STYLE_CUES, STYLE_SCHEMA, styleAsk, styleSystem, tidyScore } from '../src/stages/style.ts';
 import { cropCells, groupsFor, kindOf, layoutFor, variantsToDraw } from '../src/stages/variants.ts';
 import { keysOf } from '../src/taxonomy.ts';
 import { Category, type Product } from '../src/types.ts';
@@ -362,17 +363,53 @@ describe('render', () => {
   });
 });
 
+describe('gọi Claude', () => {
+  it('ảnh gửi kèm mang đúng loại theo nội dung file, không theo đuôi tên', async () => {
+    const px = { create: { width: 2, height: 2, channels: 3 as const, background: '#fff' } };
+    assert.equal(mediaType(await sharp(px).png().toBuffer()), 'image/png');
+    assert.equal(mediaType(await sharp(px).webp().toBuffer()), 'image/webp');
+    assert.equal(mediaType(await sharp(px).jpeg().toBuffer()), 'image/jpeg');
+  });
+});
+
 describe('chấm gu', () => {
-  it('Claude xem ảnh shop, chấm đẹp / hợp app / trend theo file xu hướng; mọi câu trả lời có đủ điểm và lý do', () => {
-    const p = stylePrompt(
-      { title: 'Váy dạ tweed dài tay', price: 516369, category: 'dress', gender: 'women', trends: '- Tweed đang lên' },
-      3,
-    );
-    assert.match(p, /\.\/photo-1\.jpg to \.\/photo-3\.jpg/);
-    assert.match(p, /Product: Váy dạ tweed dài tay/);
-    assert.match(p, /516\.369đ/);
-    assert.match(p, /- Tweed đang lên$/);
-    assert.deepEqual(STYLE_SCHEMA.required, ['looks', 'fit', 'trend', 'functional', 'why']);
+  it('Claude xem ảnh shop, chấm đẹp / hợp app / trend theo file xu hướng; phần cố định nằm ở system để được cache', () => {
+    const sys = styleSystem('- Tweed đang lên');
+    const ask = styleAsk({ title: 'Váy dạ tweed dài tay', price: 516369, category: 'dress', gender: 'women' });
+    assert.match(ask, /Product: Váy dạ tweed dài tay/);
+    assert.match(ask, /516\.369đ/);
+    assert.match(sys, /- Tweed đang lên$/);
+    assert.doesNotMatch(sys, /Váy dạ tweed/);
+    assert.match(sys, /ignore the model's body, pose/);
+    assert.match(sys, /- alluring: .*NOT alluring/);
+    assert.match(sys, /will not be shown: give an empty name and no styles/);
+    assert.deepEqual(STYLE_SCHEMA.required, ['looks', 'fit', 'trend', 'functional', 'why', 'name', 'styles']);
+  });
+
+  it('mọi phong cách app có đều có dấu hiệu nhận biết, và Claude chỉ được chọn trong danh sách đó', () => {
+    assert.deepEqual(Object.keys(STYLE_CUES).sort(), keysOf('style').sort());
+    assert.deepEqual(STYLE_SCHEMA.properties.styles.items.properties.key.enum, keysOf('style'));
+  });
+
+  it('tên gọn một dòng, không dấu chấm; mỗi phong cách một lần (giữ điểm cao), mạnh trước', () => {
+    const t = tidyScore({
+      looks: 4,
+      fit: 4,
+      trend: 3,
+      functional: false,
+      why: '',
+      name: '  Áo sơ mi   đũi cộc tay. ',
+      styles: [
+        { key: 'korean', score: 0.5 },
+        { key: 'minimal', score: 0.8 },
+        { key: 'korean', score: 0.9 },
+      ],
+    });
+    assert.equal(t.name, 'Áo sơ mi đũi cộc tay');
+    assert.deepEqual(t.styles, [
+      { key: 'korean', score: 0.9 },
+      { key: 'minimal', score: 0.8 },
+    ]);
   });
 });
 
