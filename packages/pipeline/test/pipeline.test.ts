@@ -167,6 +167,15 @@ describe('taxonomy', () => {
 });
 
 describe('rules', () => {
+  it('keeps animal prints and flags underwear and wholesale shorthand', () => {
+    for (const title of ['Áo thun zebra', 'Áo sơ mi in hình cobra']) {
+      assert.deepEqual(checkRules(product({ title })).reasons, [], title);
+    }
+    for (const title of ['Áo sportbra', 'Áo sportsbra', 'Áo NuBra', 'Áo BRA-ren', 'Áo thun giá sỉ10'.normalize('NFD')]) {
+      assert.ok(checkRules(product({ title })).reasons.some((r) => r.code === 'policy_flag'), title);
+    }
+  });
+
   it('xếp nam/nữ và loại đồ như backend', () => {
     assert.deepEqual(classifyTitle('Chân váy jean dáng A'), { gender: 'women', category: 'bottom' });
     assert.deepEqual(classifyTitle('Áo khoác dù nam chống nước'), { gender: 'men', category: 'outerwear' });
