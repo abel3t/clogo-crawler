@@ -1,6 +1,6 @@
 [package]
 name = "clogo-agent"
-version = "0.3.5"
+version = "0.3.6"
 description = "Clogo crawler agent"
 edition = "2021"
 
