@@ -115,6 +115,15 @@ thêm từ khoá mới và đặt ưu tiên theo tháng: nhóm đúng mùa 300, 
 trái mùa 0. Deploy lần đầu cũng tự nạp. Không có gì mới thì mỗi lượt cron chỉ đọc 1 dòng, không ghi gì.
 `POST /admin/keywords/sync` nạp lại ngay khi cần.
 
+**Từ khoá từ xu hướng bên Trung** (05/12): đồ trên TikTok Shop VN phần lớn là hàng Trung, kiểu hot bên Douyin,
+Xiaohongshu, Taobao vài tuần sau về VN. Người lưu ảnh món hot bên đó vào một thư mục rồi chạy
+`pnpm trend:keywords <thư mục> --group "xuân trung quốc: 1-4" [--write]`: Claude (gói Claude Code, như bước chấm gu)
+đọc ảnh, kể cả chữ Trung trên ảnh chụp màn hình, ra 1–3 từ khoá tiếng Việt mỗi món. Công cụ bỏ từ khoá file đã có và
+từ khoá luật hub sẽ loại (`PROHIBITED`, `OUT_OF_SCOPE`); `--write` thêm vào nhóm đó (nhóm mới đặt trên `[quanh năm]`,
+sau các nhóm mùa có sẵn), và in các kiểu đang lên để người chép vào `trends.txt`. Người xem `git diff` rồi mới deploy.
+Món vẫn phải qua search và lọc như mọi từ khoá, nên chỉ món có người VN mua thật mới lên app. Không crawl trang Trung
+(đăng nhập, chống bot); search TikTok bằng ảnh chưa kiểm, mà cần đăng nhập thì không làm.
+
 **Món bị loại (`rejected`) lùi lịch theo mức tệ** (`features/work/rules.ts`), để crawler không tốn công cho món dở:
 
 | Mức        | Ví dụ                                                 | Xem lại           |

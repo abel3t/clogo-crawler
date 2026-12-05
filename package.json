@@ -11,6 +11,7 @@
     "test": "vitest run",
     "dev:hub": "pnpm --filter @clogo-crawler/hub dev",
     "dev:agent-app": "pnpm --filter @clogo-crawler/desktop tauri dev",
+    "trend:keywords": "node --no-warnings --import tsx packages/pipeline/src/tools/trend-keywords.ts",
     "lint": "biome check .",
     "format": "biome check --write .",
     "prepare": "lefthook install"
